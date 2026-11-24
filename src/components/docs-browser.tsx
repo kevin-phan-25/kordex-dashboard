@@ -45,7 +45,7 @@ const docs: Doc[] = [
       },
       {
         title: "Current qualification",
-        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. Host package and reboot execution and GKE node-pool upgrades are not production-qualified.",
+        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only, and GKE upgrades are deferred until M3 evidence is accepted.",
       },
     ],
   },
@@ -130,6 +130,23 @@ const docs: Doc[] = [
       {
         title: "Production configuration",
         body: "Production listeners require OIDC and verified database TLS. Ingress, request limits, external secret handling, and immutable retention need explicit operational configuration.",
+      },
+    ],
+  },
+  {
+    id: "gated-control-plane-deployment",
+    category: "Management plane",
+    title: "Gated control-plane deployment",
+    summary: "Understand the customer-operated deployment controller and its unverified status.",
+    source: "docs/m3-control-plane-deployment.md",
+    sections: [
+      {
+        title: "Fail-closed preflight",
+        body: "The controller checks a customer-operated Kubernetes target, signed immutable release provenance, database backup and restore evidence, OIDC, TLS, permissions, and capacity before deployment. Deployment requires target-bound approval.",
+      },
+      {
+        title: "Current evidence boundary",
+        body: "The workflow has not been run against a customer target. No customer deployment, migration application, production authentication, or backup restore is claimed.",
       },
     ],
   },
@@ -372,6 +389,23 @@ const docs: Doc[] = [
     ],
   },
   {
+    id: "m3-host-qualification",
+    category: "Operations",
+    title: "M3 host upgrade qualification",
+    summary: "Review required Debian 13 and RHEL 9.8+ scenarios and their current evidence state.",
+    source: "docs/production-upgrade-requirements.md",
+    sections: [
+      {
+        title: "Required profiles",
+        body: "M3 requires all 11 canonical cases on Debian 13 Trixie and genuine RHEL 9.8 or later. Ubuntu 24.04 is supplemental only and cannot substitute for either profile.",
+      },
+      {
+        title: "Qualification state",
+        body: "All 22 real-host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. The controller validates evidence inputs and emits the matrix but does not invoke hosts or accept caller-supplied results. Fixtures, simulators, and envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted. Tooling implementation is not real-host qualification; execution gates remain off.",
+      },
+    ],
+  },
+  {
     id: "security-overview",
     category: "Security",
     title: "Security architecture",
@@ -389,6 +423,24 @@ const docs: Doc[] = [
       {
         title: "Residual work",
         body: "Provider-backed identity review, key rotation, ingress-level controls, customer PKI, immutable retention, and live network-policy evidence remain deployment or qualification work.",
+      },
+    ],
+  },
+  {
+    id: "customer-trust-state",
+    category: "Security",
+    title: "Customer trust-state integration",
+    summary:
+      "Understand Kordex's signed receipt contract and the missing customer service qualification.",
+    source: "docs/m3-trust-state-adapter.md",
+    sections: [
+      {
+        title: "Implemented client contract",
+        body: "Kordex provides customer-rooted signed-receipt verification, a compare-and-swap client contract, root-signed backend configuration binding, and synthetic conformance tests.",
+      },
+      {
+        title: "Customer implementation is absent",
+        body: "No customer backend has been selected or independently verified, and a durable replay registry remains unimplemented as a customer service. Synthetic tests are not customer integration evidence.",
       },
     ],
   },

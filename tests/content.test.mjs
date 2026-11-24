@@ -50,3 +50,26 @@ test("product maturity copy keeps upgrade paths unqualified", async () => {
   assert.match(`${overview}\n${content}`, /not production-qualified/i);
   assert.match(content, /No host upgrade executor is production-qualified/);
 });
+
+test("qualification copy keeps real-host evidence and later milestones gated", async () => {
+  const roadmap = await source("src/app/roadmap/page.tsx");
+  const docs = await source("src/components/docs-browser.tsx");
+  const platform = await source("src/app/platform/page.tsx");
+  const about = await source("src/app/about/page.tsx");
+  const content = await source("src/lib/content.ts");
+  const all = `${roadmap}\n${docs}\n${platform}\n${about}\n${content}`;
+  assert.match(all, /M3 is NOT COMPLETE/);
+  assert.match(all, /0\/22/);
+  assert.match(all, /Debian 13/);
+  assert.match(all, /genuine RHEL 9\.8/);
+  assert.match(all, /Ubuntu 24\.04 is supplemental only/);
+  assert.match(
+    all,
+    /fixtures, simulators, and (Kubernetes )?envtest results do not count as real-host qualification/i,
+  );
+  assert.match(
+    all,
+    /M4, M5, and M6 remain gated until their required preceding milestones are accepted/,
+  );
+  assert.match(all, /not real-host qualification/i);
+});

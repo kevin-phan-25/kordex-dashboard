@@ -114,9 +114,11 @@ export default function ArchitecturePage() {
             <Eyebrow>DEPLOYMENT ARCHITECTURE</Eyebrow>
             <h2>Self-managed components, with deployment-specific responsibilities.</h2>
             <p>
-              Helm and Kustomize packaging supports a self-managed hub and spoke layout. TLS
-              termination, certificates, DNS, secret management, retention, backup/restore, and
-              network policy enforcement must be configured and validated for each environment.
+              Helm and Kustomize packaging supports a self-managed hub and spoke layout. A gated,
+              target-bound control-plane deployment workflow adds strict preflight and approval
+              checks, but has not been run against a customer target. TLS termination, certificates,
+              DNS, secret management, retention, backup/restore, and network policy enforcement must
+              still be configured and validated for each environment.
             </p>
           </div>
           <div className="deployment-boundaries">
@@ -143,8 +145,11 @@ export default function ArchitecturePage() {
             <h2>Architecture is not qualification.</h2>
             <p>
               Existing interfaces and integration contracts do not make a driver production-ready.
-              Host package/reboot and GKE node-pool upgrades are gated and remain unqualified; no
-              live disposable upgrade failure matrix has been completed.
+              Host package/reboot upgrades require all 11 scenarios on Debian 13 and genuine RHEL
+              9.8+. All 22 required host rows are NOT RUN, 0/22 are accepted, and M3 is NOT
+              COMPLETE. GKE node-pool upgrade qualification is deferred until that evidence is
+              accepted. The qualification controller and test tooling do not constitute real-host
+              qualification.
             </p>
             <Link className="text-link" href="/roadmap">
               Review qualification status

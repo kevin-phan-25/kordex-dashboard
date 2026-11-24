@@ -81,7 +81,9 @@ export default function RoadmapPage() {
             <Eyebrow>QUALIFICATION PRINCIPLE</Eyebrow>
             <h2>A simulator pass is not production upgrade evidence.</h2>
             <p>
-              The current authoritative matrix records no production-qualified upgrade executor.
+              M3 is NOT COMPLETE: 0/22 real-host qualification scenarios are accepted. Fixtures,
+              simulators, and Kubernetes envtest results do not count as real-host qualification.
+              M4, M5, and M6 remain gated until their required preceding milestones are accepted.
               Real package changes, reboots, interruption behavior, and recovery need disposable
               environment evidence and independent review.
             </p>

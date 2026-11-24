@@ -7,7 +7,12 @@ The standalone enterprise website for Kordex Fleet Platform. This repository con
 The adjacent `kordex` repository was inspected read-only as the product source of truth. Current site copy reflects its implementation and qualification records:
 
 - Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented.
-- Host package/reboot and GKE node-pool upgrade paths are opt-in, disabled by default, and not production-qualified.
+- M3 host upgrade qualification requires 11 scenarios each on Debian 13 Trixie and genuine RHEL 9.8 or later. All 22 real-host rows remain NOT RUN, 0/22 scenarios are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Ubuntu 24.04 is supplemental only.
+- Fixtures, simulators, and Kubernetes envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted.
+- GKE node-pool upgrade qualification is deferred until the Debian and RHEL M3 evidence is accepted; it is not production-qualified.
+- A target-bound, fail-closed control-plane deployment workflow is implemented for a customer-operated Kubernetes environment, but it requires an immutable signed release and customer inputs and has not been run against a customer target.
+- Kordex-side customer trust-state verification and compare-and-swap client tooling have synthetic conformance coverage. No customer backend or durable replay-registry service has been selected or independently verified.
+- Private networking, customer PKI and network-policy enforcement, disconnected installation, offline dependency closure, and production deployment still require deployment-specific evidence.
 - Agent requests use enrolled Ed25519 signatures over HTTPS. User OIDC identity and organization authorization are enforced by the management API. The Kubernetes operator retains local safety and recovery responsibilities.
 - The product tour uses fictional sample records and local state only. It sends no requests to Kordex services.
 - The contact form does not claim delivery unless a configured contact endpoint returns a successful response.
@@ -35,11 +40,16 @@ The contact integration must accept JSON `{ "name", "email", "inquiry", "message
 ## Development
 
 ```sh
+cd /home/cyanide/dev/github/kordex-dashboard
 npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:3000`.
+Run the command from this standalone repository root, not from the internal dashboard directory in the core repository. Open `http://localhost:3000` or `http://127.0.0.1:3000`. If that port is occupied, choose another explicitly:
+
+```sh
+npm run dev -- --port 3001
+```
 
 ## Verification
 
@@ -54,6 +64,17 @@ npm run test:e2e
 `test:e2e` builds the site and runs Playwright against the production server on port 3100 in desktop, tablet, and mobile Chromium viewports. Playwright's Chromium browser must be installed once with `npx playwright install chromium`.
 
 The E2E suite covers every requested public route, 404 handling, navigation, architecture selection, documentation search, the isolated product tour, contact submission behavior, canonical metadata and sitemap/robots endpoints, internal links, responsive horizontal overflow, and axe checks on key pages.
+
+### Recorded result for this branch — 2026-11-23
+
+- `npm ci` completed; npm reported 0 vulnerabilities.
+- `npm run format:check`, `npm run typecheck`, `npm run lint`, and `npm test` passed; the unit suite reported 4/4 passing.
+- `npm run test:e2e` completed the production build and passed all 36 Playwright checks across desktop, tablet, and mobile.
+- The browser suite verified routes, navigation, internal links, SEO endpoints, responsive overflow, documentation search, the isolated demo, and contact form behavior. Axe reported no critical or serious violations on the scanned key pages.
+- The standalone development server was started on port 3001 while port 3000 remained occupied. All seven requested routes returned HTTP 200 with their updated content; browser checks on `localhost` and `127.0.0.1` found no console or page errors.
+- `git diff --check` passed during the final audit.
+
+These are local verification results, not a deployment or certification claim.
 
 ## Production build and deployment
 

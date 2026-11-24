@@ -44,6 +44,12 @@ const controls = [
     body: "Local operator checks and Kubernetes authorization remain authoritative. Missing or stale policy and capability evidence blocks admission.",
   },
   {
+    status: "IMPLEMENTED",
+    icon: Fingerprint,
+    title: "Customer trust-state verifier tooling",
+    body: "Kordex provides a customer-rooted signed-receipt verifier, compare-and-swap client contract, and synthetic conformance tests. No customer backend or durable replay-registry service has been selected or independently verified.",
+  },
+  {
     status: "IN DEVELOPMENT",
     icon: Network,
     title: "Private transport qualification",
@@ -53,7 +59,7 @@ const controls = [
     status: "NOT YET QUALIFIED",
     icon: CircleAlert,
     title: "Production upgrade recovery",
-    body: "No host or provider upgrade executor is production-qualified. Real disposable package, reboot, interruption, and verified recovery evidence remains outstanding.",
+    body: "No host or provider upgrade executor is production-qualified. The M3 matrix requires 11 scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Controller and test implementation is not real-host qualification.",
   },
 ];
 

@@ -83,8 +83,9 @@ export default function AboutPage() {
             <h2>Confidence comes from evidence, not labels.</h2>
             <p>
               Current Kordex implementation supports fleet inventory, signed approval-driven
-              campaigns, and constrained stateless-worker drain/recovery. Host package/reboot and
-              GKE node-pool upgrade execution remain gated and unqualified.
+              campaigns, and constrained stateless-worker drain/recovery. M3 is NOT COMPLETE: all 22
+              required Debian 13 and genuine RHEL 9.8+ host rows remain NOT RUN, 0/22 are accepted,
+              and host/provider upgrade gates remain off.
             </p>
           </div>
           <Link className="button button-secondary" href="/roadmap">

@@ -49,8 +49,9 @@ export default function PlatformPage() {
             <h2>Implemented capability and production qualification are different questions.</h2>
             <p>
               Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker
-              drain/recovery are implemented. Host package/reboot execution and GKE node-pool
-              upgrades are opt-in, disabled by default, and not production-qualified.
+              drain/recovery are implemented. M3 is NOT COMPLETE: all 22 required Debian 13 and
+              genuine RHEL 9.8+ host rows remain NOT RUN, 0/22 are accepted, and host/provider
+              upgrade gates remain off.
             </p>
             <Link className="text-link" href="/roadmap">
               See the maturity matrix

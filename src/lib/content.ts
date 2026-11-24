@@ -116,7 +116,7 @@ export const platformPages: DetailPage[] = [
       },
     ],
     status:
-      "Host package and reboot execution and GKE node-pool upgrades are opt-in, disabled by default, and not production-qualified.",
+      "M3 is NOT COMPLETE: all 22 required Debian 13 and genuine RHEL 9.8+ host rows remain NOT RUN, 0/22 are accepted, and host/provider upgrade gates remain off.",
   },
   {
     slug: "recovery",
@@ -221,7 +221,7 @@ export const solutionPages: DetailPage[] = [
     description:
       "Understand node identity and policy readiness, then evaluate gated Linux maintenance workflows with explicit safety and qualification boundaries.",
     summary:
-      "Debian/Ubuntu and RPM-family host package/reboot paths are opt-in and unqualified. No disposable VM upgrade failure matrix has been completed.",
+      "Host package and reboot execution is opt-in and not production-qualified. Current M3 requires all 11 scenarios on Debian 13 and genuine RHEL 9.8+; all 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE.",
     sections: [
       {
         title: "Discover before mutation",
@@ -229,10 +229,11 @@ export const solutionPages: DetailPage[] = [
       },
       {
         title: "Treat qualification as a release gate",
-        body: "Contract tests and simulators are useful but do not substitute for real package transactions, reboot, interruption, and verified recovery on disposable systems.",
+        body: "Fixtures, simulators, contract tests, and Kubernetes envtest results do not count as real-host qualification. They do not substitute for real package transactions, reboot, interruption, and verified recovery on disposable systems.",
         points: [
-          "Ubuntu LTS is the next qualification milestone",
-          "RPM-family paths are deferred",
+          "Debian 13 Trixie and genuine RHEL 9.8+ are the required M3 profiles",
+          "All 22 required OS/scenario rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE",
+          "Ubuntu 24.04 is supplemental only; GKE upgrades are deferred until M3 evidence is accepted",
           "Offline artifacts and transfer workflows remain under qualification",
         ],
       },
@@ -250,11 +251,11 @@ export const solutionPages: DetailPage[] = [
     description:
       "Explore self-managed and private-network deployment paths with clear boundaries around what has been tested and what still needs site qualification.",
     summary:
-      "Self-managed, private-network, restricted-egress, and offline packaging paths are documented; customer network enforcement and disconnected upgrade workflows are not fully qualified.",
+      "A gated control-plane deployment workflow and private/offline packaging paths are documented. The deployment workflow has not run against a customer target; customer network enforcement and disconnected upgrade workflows are not qualified.",
     sections: [
       {
         title: "Self-managed control plane",
-        body: "Kordex includes Kubernetes-based self-managed hub packaging through Helm and Kustomize. The dashboard uses a same-origin API proxy and receives no Kubernetes credentials.",
+        body: "Kordex includes Kubernetes-based self-managed hub packaging through Helm and Kustomize, plus a gated target-bound deployment controller. It requires customer inputs and an immutable signed release; no customer deployment has been run. The dashboard receives no Kubernetes credentials.",
       },
       {
         title: "Private and restricted connectivity",
@@ -262,7 +263,7 @@ export const solutionPages: DetailPage[] = [
       },
       {
         title: "Offline workflows need evidence",
-        body: "Signed image bundle and offline artifact tooling exist, but disconnected customer installation and host-upgrade qualification remain incomplete.",
+        body: "Signed image bundle and offline artifact tooling exist, but disconnected customer installation, package dependency closure, network enforcement, and host-upgrade qualification remain unverified.",
       },
     ],
     status:
@@ -340,19 +341,37 @@ export const maturityItems = [
     status: "IN QUALIFICATION",
     title: "Linux host package and reboot",
     detail:
-      "Opt-in and disabled by default. No disposable host upgrade matrix evidence is recorded.",
+      "Opt-in and disabled by default. M3 requires 11 scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 rows are NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only.",
   },
   {
     status: "IN QUALIFICATION",
     title: "GKE node-pool upgrades",
     detail:
-      "Separately gated, requiring fresh provider plans and local Workload Identity configuration; not production-qualified.",
+      "Separately gated and not production-qualified. Expansion is deferred until Debian 13 and RHEL 9.8+ M3 evidence is accepted.",
+  },
+  {
+    status: "IN QUALIFICATION",
+    title: "M3 host evidence and qualification controller",
+    detail:
+      "The controller validates evidence dependencies and emits the canonical 22-row matrix as NOT RUN. 0/22 required real-host scenarios are accepted; M3 is NOT COMPLETE. Controller and test implementation is not real-host qualification.",
+  },
+  {
+    status: "IN QUALIFICATION",
+    title: "Self-managed control-plane deployment workflow",
+    detail:
+      "A strict preflight and target-bound deployment workflow exists for customer-operated Kubernetes, but it requires a signed release and customer inputs and has not been run against a customer target.",
+  },
+  {
+    status: "IN QUALIFICATION",
+    title: "Customer trust-state integration",
+    detail:
+      "Kordex-side signed-receipt verification and CAS client tooling have synthetic conformance coverage. No customer backend or durable replay-registry service has been selected or independently verified.",
   },
   {
     status: "IN QUALIFICATION",
     title: "Private and offline deployment",
     detail:
-      "Packaging and deployment guides exist; customer connectivity, enforcement, and disconnected operation need site evidence.",
+      "Packaging, offline tooling, and a gated deployment controller exist; customer connectivity, enforcement, disconnected operation, and target deployment remain unverified.",
   },
   {
     status: "PLANNED",
@@ -361,9 +380,9 @@ export const maturityItems = [
       "Additional operating systems, infrastructure types, and providers need typed implementations and qualification evidence.",
   },
   {
-    status: "PLANNED",
+    status: "IN QUALIFICATION",
     title: "Production upgrade qualification",
     detail:
-      "Disposable Ubuntu LTS failure and recovery evidence is the next milestone; no delivery date is published.",
+      "M3 requires 11 real-host scenarios on Debian 13 and 11 on genuine RHEL 9.8+. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
   },
 ];

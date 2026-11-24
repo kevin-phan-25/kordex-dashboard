@@ -23,3 +23,22 @@ The sibling core `kordex` repository was present locally and used read-only. Its
 ## Product-claim safeguards
 
 The marketing product interface is marked illustrative and uses fictional data. The product tour states “DEMO ENVIRONMENT / SAMPLE DATA / NOT CONNECTED TO LIVE INFRASTRUCTURE.” The tour has no backend calls. Contact form feedback reflects HTTP submission outcome and explicitly reports no send when unconfigured. The public site does not add protected console routes or alter core auth.
+
+## Core status refresh — 2026-11-23
+
+The adjacent `kordex` repository was reviewed again in read-only mode. The current M3 qualification requirements supersede older Ubuntu-focused roadmap copy: all eleven real-host scenarios are required on Debian 13 Trixie and all eleven on genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN; 0/22 scenarios are accepted, M3 is NOT COMPLETE, and host/provider execution gates remain off. Ubuntu 24.04 is supplemental only; GKE node-pool upgrade qualification is deferred until M3 evidence is accepted.
+
+The core now includes an evidence-manifest qualification controller that emits the rows as NOT RUN; customer-rooted trust-state verifier/client tooling with synthetic conformance tests; and a fail-closed, target-bound control-plane deployment workflow. These are implementation increments, not real-host qualification: no customer trust backend or durable replay-registry service is verified, and no customer control-plane deployment or real-host matrix has been run. The dashboard copy was refreshed to reflect these boundaries without changing the core repository.
+
+Fixtures, simulators, and Kubernetes envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted.
+
+## Recorded verification — 2026-11-23
+
+- `npm ci` completed with 0 reported vulnerabilities.
+- Formatting, TypeScript, and ESLint checks passed.
+- Unit tests passed: 4/4.
+- `npm run test:e2e` built the production site and passed all 36 Playwright checks across desktop, tablet, and mobile. Axe scans reported no critical or serious violations on the key pages tested.
+- The standalone dev server returned HTTP 200 with updated content on the seven requested routes at port 3001; localhost and loopback browser checks had no console or page errors.
+- `git diff --check` passed in the final audit.
+
+These local checks do not represent a production deployment, real-host qualification, or certification.

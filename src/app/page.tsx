@@ -179,8 +179,9 @@ export default function HomePage() {
           <div className="capability-footnote">
             <CircleAlert size={15} />
             <span>
-              Host package/reboot and GKE node-pool upgrade paths remain gated and are not
-              production-qualified.
+              M3 requires 11 host scenarios each on Debian 13 and genuine RHEL 9.8+. All 22 rows
+              remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. GKE upgrades are deferred
+              until M3 evidence is accepted.
             </span>
             <Link href="/roadmap">
               Review current maturity
@@ -242,7 +243,9 @@ export default function HomePage() {
               </span>
               <div>
                 <b>Production qualification</b>
-                <small>Real host and provider upgrade evidence is still required.</small>
+                <small>
+                  All 22 host rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE.
+                </small>
               </div>
               <span className="qualification-chip">IN PROGRESS</span>
             </div>
@@ -271,8 +274,11 @@ export default function HomePage() {
                 <Workflow size={18} />
               </span>
               <h3>Self-managed control plane</h3>
-              <p>Deploy Kordex hub components in a Kubernetes-based environment you operate.</p>
-              <span className="maturity-inline">DOCUMENTED PATH</span>
+              <p>
+                A gated target-bound workflow can deploy a signed release to customer-operated
+                Kubernetes after preflight and approval. No customer deployment has been run.
+              </p>
+              <span className="maturity-inline qualification">GATED WORKFLOW</span>
             </article>
             <article>
               <span className="deployment-icon">
