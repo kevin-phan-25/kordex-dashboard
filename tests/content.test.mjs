@@ -44,12 +44,12 @@ test("edition messaging keeps safety shared and commercial features proposed", a
   const all = `${editions}\n${home}`.replace(/\s+/g, " ");
   assert.match(all, /Community Edition/);
   assert.match(all, /Enterprise Edition/);
-  assert.match(all, /Intended to be free/);
-  assert.match(all, /Commercial direction only/);
+  assert.match(all, /INTENDED FREE/);
+  assert.match(all, /COMMERCIAL DIRECTION/);
   assert.match(all, /Production safety is never a paid feature/);
   assert.match(all, /M3 remains NOT COMPLETE, with 0\/22/);
   assert.match(all, /No arbitrary node or cluster cap/);
-  assert.match(all, /not been published/);
+  assert.match(all, /not finalized/);
 });
 
 test("demo labels isolate it from live infrastructure", async () => {

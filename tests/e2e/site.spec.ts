@@ -45,9 +45,7 @@ test("editions explain the shared safety rule and proposed commercial boundary",
   page,
 }) => {
   await page.goto("/editions");
-  await expect(
-    page.getByRole("heading", { name: "One Kordex core. Two ways to operate." }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "One core. Two editions." })).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Production safety is never a paid feature." }),
   ).toBeVisible();
@@ -90,7 +88,7 @@ test("editions navigation opens the comparison on desktop and mobile", async ({
       .click();
   }
   await expect(page).toHaveURL(/\/editions$/);
-  await expect(page.locator("main h1")).toContainText("Two ways to operate");
+  await expect(page.locator("main h1")).toContainText("One core. Two editions.");
 });
 
 test("architecture component selection updates its trust boundary details", async ({ page }) => {
