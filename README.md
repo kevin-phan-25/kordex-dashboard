@@ -95,7 +95,7 @@ These local verification results do not change the M3 qualification status.
 - `npm audit` reported 0 vulnerabilities. The transitive `cross-spawn` advisory found during clean install was resolved in the lockfile; no direct dependency or package manifest change was needed.
 - `npm run test:e2e` built the production application and passed all 48 Playwright checks across desktop, tablet, and mobile Chromium viewports. The checks include all public routes, new Features and Integrations pages, internal links, navigation, demo isolation, metadata, responsive overflow, and axe WCAG 2.0/2.1/2.2 A/AA scans on nine key pages. Axe found no violations in those scanned states.
 - The E2E server uses port 3111 with reuse disabled. This avoids accidentally checking a stale server from the separate internal dashboard checkout.
-- No Vercel preview has been verified yet. The branch push may trigger the existing Git integration; deployment status must be checked after push. No production deployment or real-host qualification was performed.
+- Vercel completed the feature-branch preview deployment at `https://kordex-dashboard-git-dashboard-web-001-publ-5eb631-kphan25-6763.vercel.app/`. An anonymous HTTP request redirects to Vercel SSO, so the preview requires authorized Vercel access. No production deployment or real-host qualification was performed.
 
 These checks establish frontend behavior for this branch only. They do not qualify infrastructure operations or change M3 status.
 
@@ -109,7 +109,7 @@ npm run start -- --port 3000
 
 Deploy as a Node.js Next.js application. The current production hostname is `https://kordex-dashboard.vercel.app/`; the production deployment and domain are not changed by this work. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS origin and set `NEXT_PUBLIC_CONSOLE_URL` only when an existing console URL is available. The safe unset fallback is `/product-tour`. A public contact destination is optional and must be configured before the form can deliver messages.
 
-The website is statically rendered where possible. It has no database, authentication system, or backend service. No Vercel project configuration or deployment credentials are stored in this repository. Feature-branch previews depend on the existing Vercel Git integration and must be verified from deployment checks after push.
+The website is statically rendered where possible. It has no database, authentication system, or backend service. No Vercel project configuration or deployment credentials are stored in this repository. The WEB-001 feature-branch preview completed through the existing Git integration; it redirects anonymous requests to Vercel SSO.
 
 ## Architecture
 

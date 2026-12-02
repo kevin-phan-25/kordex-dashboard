@@ -49,7 +49,7 @@ The standalone repository does not contain the authenticated operations console.
 
 ## Deployment boundary
 
-The public production URL returned HTTP 200 during the WEB-001 audit. The dashboard repository contains no tracked `vercel.json`, `.vercel` project link, Vercel CLI configuration, or deployment credential. A preview URL is therefore only reported after the branch push produces a verifiable Vercel deployment status; production aliases and DNS are not changed.
+The public production URL returned HTTP 200 during the WEB-001 audit. The dashboard repository contains no tracked `vercel.json`, `.vercel` project link, Vercel CLI configuration, or deployment credential. The WEB-001 feature-branch preview completed through the existing Git integration. Anonymous HTTP access redirects to Vercel SSO, so the preview requires authorized Vercel access; production aliases and DNS are not changed.
 
 The product tour contains no `fetch` or API client. It uses fictional organization, cluster, node, campaign, approval, operation, recovery, and audit values held in React state. Advancing the tour never records a real approval or sends an operation.
 
