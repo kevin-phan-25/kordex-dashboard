@@ -208,7 +208,7 @@ export const solutionPages: DetailPage[] = [
       },
       {
         title: "Know the deployment boundary",
-        body: "Kordex does not require the web dashboard to hold Kubernetes credentials. The management UI calls the organization-scoped API; execution happens through deployed agents and operators.",
+        body: "The Operations Console does not hold Kubernetes credentials. The management UI calls the organization-scoped API; execution happens through deployed agents and operators.",
       },
     ],
     status:
@@ -255,7 +255,7 @@ export const solutionPages: DetailPage[] = [
     sections: [
       {
         title: "Self-managed control plane",
-        body: "Kordex includes Kubernetes-based self-managed hub packaging through Helm and Kustomize, plus a gated target-bound deployment controller. It requires customer inputs and an immutable signed release; no customer deployment has been run. The dashboard receives no Kubernetes credentials.",
+        body: "Kordex includes Kubernetes-based self-managed hub packaging through Helm and Kustomize, plus a gated target-bound deployment controller. It requires customer inputs and an immutable signed release; no customer deployment has been run. The Operations Console receives no Kubernetes credentials.",
       },
       {
         title: "Private and restricted connectivity",

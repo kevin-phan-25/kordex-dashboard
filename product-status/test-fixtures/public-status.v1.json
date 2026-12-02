@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "publicationState": "TEST_FIXTURE",
+  "provenance": {
+    "repository": "https://github.com/kevin-phan-25/kordex",
+    "sourceCommit": "180551e63199b5479ed5999086b922058d894989",
+    "sourceDocument": "TEST_FIXTURE",
+    "generatedAt": "2026-12-02T00:00:00Z"
+  },
+  "qualification": {
+    "m3": {
+      "status": "NOT_COMPLETE",
+      "requiredScenarios": 22,
+      "acceptedScenarios": 0,
+      "notRunScenarios": 22
+    }
+  },
+  "capabilities": [
+    { "id": "fleet.inventory", "maturity": "IMPLEMENTED" },
+    { "id": "campaign.approval", "maturity": "IMPLEMENTED" },
+    { "id": "linux.host-upgrade", "maturity": "QUALIFICATION_PENDING" },
+    { "id": "kubernetes.gke-upgrade", "maturity": "QUALIFICATION_PENDING" },
+    { "id": "kubernetes.eks-aks-upgrade", "maturity": "PLANNED" }
+  ]
+}

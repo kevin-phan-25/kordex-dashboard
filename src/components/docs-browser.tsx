@@ -44,6 +44,14 @@ const docs: Doc[] = [
         body: "The management plane coordinates work. The Kubernetes operator performs local safety checks and recovery reconciliation. Unknown evidence remains unknown.",
       },
       {
+        title: "Public website and Operations Console",
+        body: "This site presents public product information and a simulated product tour. The authenticated Operations Console is a separate frontend in the core repository. The public site does not connect to customer clusters or live Kordex APIs.",
+      },
+      {
+        title: "Evaluate the simulated tour",
+        body: "Open the product tour from navigation. Its Acme Infrastructure inventory, campaigns, approvals, blockers, and audit events are fictional browser state. Reset demo returns every view to its original sample state; no command or API request is sent.",
+      },
+      {
         title: "Current qualification",
         body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; all 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only, and GKE node-pool upgrade qualification is deferred until M3 evidence is accepted.",
       },
@@ -59,7 +67,7 @@ const docs: Doc[] = [
     sections: [
       {
         title: "Console and management API",
-        body: "The dashboard uses OIDC and organization-scoped access. It does not receive Kubernetes credentials. The API and scheduler use PostgreSQL for durable inventory, campaigns, reservations, and audit.",
+        body: "The Operations Console uses OIDC and organization-scoped access. It does not receive Kubernetes credentials. The API and scheduler use PostgreSQL for durable inventory, campaigns, reservations, and audit.",
       },
       {
         title: "Agent and operator",
@@ -125,7 +133,7 @@ const docs: Doc[] = [
     sections: [
       {
         title: "Control plane services",
-        body: "The hub includes the API, scheduler, PostgreSQL-backed state, and dashboard. Dashboard and API deployment settings are documented in the repository deployment guides.",
+        body: "The hub includes the API, scheduler, PostgreSQL-backed state, and Operations Console. Console and API deployment settings are documented in the repository deployment guides.",
       },
       {
         title: "Production configuration",
@@ -177,7 +185,7 @@ const docs: Doc[] = [
     sections: [
       {
         title: "OIDC authentication",
-        body: "The default management bearer contract uses OIDC ID tokens. An RFC 9068 JWT access-token mode is also implemented when API and dashboard are configured together.",
+        body: "The default management bearer contract uses OIDC ID tokens. An RFC 9068 JWT access-token mode is also implemented when API and Operations Console are configured together.",
       },
       {
         title: "Organization authorization",
@@ -219,7 +227,7 @@ const docs: Doc[] = [
       },
       {
         title: "Authorization",
-        body: "The API validates user credentials, organization membership, role requirements, and payloads independently of the dashboard.",
+        body: "The API validates user credentials, organization membership, role requirements, and payloads independently of the Operations Console.",
       },
     ],
   },
@@ -363,7 +371,7 @@ const docs: Doc[] = [
     sections: [
       {
         title: "Durable state",
-        body: "Operation history contains durable phase and checkpoint context and can be inspected through the organization-scoped dashboard.",
+        body: "Operation history contains durable phase and checkpoint context and can be inspected through the organization-scoped Operations Console.",
       },
       {
         title: "Blocked outcomes",
@@ -423,7 +431,7 @@ const docs: Doc[] = [
       },
       {
         title: "Credentials stay bounded",
-        body: "Dashboard tokens are stored in encrypted HTTP-only sessions. The dashboard receives no Kubernetes credentials. Enrollment tokens expire and are returned once.",
+        body: "Operations Console tokens are stored in encrypted HTTP-only sessions. The Console receives no Kubernetes credentials. Enrollment tokens expire and are returned once.",
       },
       {
         title: "Residual work",
@@ -458,7 +466,7 @@ const docs: Doc[] = [
     sections: [
       {
         title: "Distinct paths",
-        body: "Browser-to-dashboard, dashboard-to-API, agent-to-management, operator-to-Kubernetes API, and optional relay paths have separate purposes.",
+        body: "Browser-to-Operations-Console, Operations-Console-to-API, agent-to-management, operator-to-Kubernetes API, and optional relay paths have separate purposes.",
       },
       {
         title: "Deployment validation",

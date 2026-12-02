@@ -43,6 +43,9 @@ export default function IntegrationsPage() {
               <i className="implemented" /> Implemented
             </span>
             <span>
+              <i className="demonstrated" /> Demonstrated
+            </span>
+            <span>
               <i className="in-qualification" /> In qualification
             </span>
             <span>
@@ -50,6 +53,9 @@ export default function IntegrationsPage() {
             </span>
             <span>
               <i className="planned" /> Planned
+            </span>
+            <span>
+              <i className="unsupported" /> Unsupported
             </span>
           </div>
           <CapabilityCatalog groups={integrationGroups} />

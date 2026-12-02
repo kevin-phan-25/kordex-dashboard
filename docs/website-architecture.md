@@ -35,7 +35,7 @@ The editions page presents Community/Enterprise as a proposed commercial archite
 
 The architecture content describes:
 
-- Browser dashboard access through configured OIDC and organization-scoped API authorization.
+- Authenticated Operations Console access through configured OIDC and organization-scoped API authorization.
 - PostgreSQL-backed inventory, campaign, scheduler, operation, and audit state.
 - Enrolled agent Ed25519 signatures over HTTPS and durable signed operation delivery.
 - Local operator checks and Kubernetes API reconciliation.
@@ -43,15 +43,21 @@ The architecture content describes:
 
 The homepage source link goes to the public core repository. Public source availability is not presented as an open-source license grant.
 
-The standalone repository does not contain the authenticated operations console. The existing authenticated dashboard remains in the core repository and is not moved, proxied, or reimplemented here. WEB-001 adds public pages only; it preserves the core dashboard's `/api/auth/callback` and OIDC deployment boundary by not changing that application.
+This repository is the Kordex Fleet Platform — Public Website, not the authenticated Kordex Operations Console. The Operations Console remains in the core repository and is not moved, proxied, or reimplemented here. WEB-001 adds public pages only; it preserves the Operations Console `/api/auth/callback` and OIDC deployment boundary by not changing that application.
 
 `src/lib/product-catalog.ts` is the public-safe feature and integration catalog. It distinguishes implemented code from qualification, unverified distribution identity, and planned work. No target is shown as production-qualified without evidence.
 
+## Public status synchronization
+
+`product-status/schema.v1.json` defines the versioned public-safe product-status contract. A refresh pins a full core Git commit and approved document path; validation checks schema and provenance before writing a candidate. Candidate data is never rendered or promoted automatically. A reviewer must explicitly update `product-status/public-status.approved.json` and reconcile website copy. The build fails on M3 claim mismatches when an approved snapshot exists. Until the core publishes this contract, the fixture is test-only and the deterministic build guards the verified M3 state: NOT COMPLETE, 0/22 accepted, and 22 NOT RUN. Workflow details are in `product-status/README.md`.
+
+The theme selector supports system preference, light, and dark. An early page bootstrap applies the saved preference to avoid a theme flash or hydration mismatch; the selection stays in browser storage. Both palettes use semantic CSS tokens and honor reduced motion.
+
 ## Deployment boundary
 
-The public production URL returned HTTP 200 during the WEB-001 audit. The dashboard repository contains no tracked `vercel.json`, `.vercel` project link, Vercel CLI configuration, or deployment credential. The WEB-001 feature-branch preview completed through the existing Git integration. Anonymous HTTP access redirects to Vercel SSO, so the preview requires authorized Vercel access; production aliases and DNS are not changed.
+The public production URL returned HTTP 200 during the WEB-001 audit. The website repository contains no tracked `vercel.json`, `.vercel` project link, Vercel CLI configuration, or deployment credential. The WEB-001 feature-branch preview completed through the existing Git integration. Anonymous HTTP access redirects to Vercel SSO, so the preview requires authorized Vercel access; production aliases and DNS are not changed.
 
-The product tour contains no `fetch` or API client. It uses fictional organization, cluster, node, campaign, approval, operation, recovery, and audit values held in React state. Advancing the tour never records a real approval or sends an operation.
+The product tour contains no `fetch` or API client. It uses fictional organization, cluster, node, campaign, approval, operation, recovery, and audit values held in React state. Campaign planning, policy resolution, approval, blocking scenarios, execution, and recovery are simulated locally. Advancing the tour never records a real approval or sends an operation; reset restores the original sample state.
 
 ## Contact delivery
 

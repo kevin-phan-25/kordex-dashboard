@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/kevin-phan-25/kordex-dashboard/product-status/schema.v1.json",
+  "title": "Kordex public product status snapshot",
+  "type": "object",
+  "required": ["schemaVersion", "publicationState", "provenance", "qualification", "capabilities"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "publicationState": { "enum": ["TEST_FIXTURE", "PENDING_REVIEW", "APPROVED"] },
+    "provenance": {
+      "type": "object",
+      "required": ["repository", "sourceCommit", "sourceDocument", "generatedAt"],
+      "properties": {
+        "repository": { "const": "https://github.com/kevin-phan-25/kordex" },
+        "sourceCommit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "sourceDocument": { "type": "string", "minLength": 1 },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "qualification": {
+      "type": "object",
+      "required": ["m3"],
+      "properties": {
+        "m3": {
+          "type": "object",
+          "required": ["status", "requiredScenarios", "acceptedScenarios", "notRunScenarios"],
+          "properties": {
+            "status": { "enum": ["NOT_COMPLETE", "COMPLETE"] },
+            "requiredScenarios": { "type": "integer", "minimum": 0 },
+            "acceptedScenarios": { "type": "integer", "minimum": 0 },
+            "notRunScenarios": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "maturity"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "maturity": {
+            "enum": [
+              "IMPLEMENTED",
+              "DEMONSTRATED",
+              "QUALIFICATION_PENDING",
+              "PLANNED",
+              "UNSUPPORTED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

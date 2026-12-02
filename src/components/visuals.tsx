@@ -235,8 +235,8 @@ const architectureComponents = [
     icon: Layers3,
     boundary: "User and browser boundary",
     description:
-      "A server-rendered web dashboard uses OIDC authentication and organization-scoped API access. It holds no Kubernetes credentials; session tokens stay in an encrypted, HTTP-only cookie.",
-    flow: "User session → same-origin dashboard API proxy",
+      "The server-rendered Operations Console uses OIDC authentication and organization-scoped API access. It holds no Kubernetes credentials; session tokens stay in an encrypted, HTTP-only cookie.",
+    flow: "User session → same-origin Operations Console API proxy",
     link: "/docs",
   },
   {
@@ -371,8 +371,8 @@ export function ArchitectureDiagram() {
         <div className="arch-note">
           <LockKeyhole size={14} />
           <span>
-            Trust boundaries differ by request path. The dashboard, agent, and operator do not use
-            one shared protocol.
+            Trust boundaries differ by request path. The Operations Console, agent, and operator do
+            not use one shared protocol.
           </span>
         </div>
       </div>

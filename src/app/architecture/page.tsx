@@ -50,7 +50,7 @@ export default function ArchitecturePage() {
                   The console uses OIDC and organization-scoped API access. User roles and tenant
                   membership are checked by the management API on requests.
                 </p>
-                <small>Console → API · no Kubernetes credentials in the dashboard</small>
+                <small>Operations Console → API · no Kubernetes credentials in the browser</small>
               </div>
               <KeyRound size={18} />
             </article>
@@ -124,7 +124,7 @@ export default function ArchitecturePage() {
           <div className="deployment-boundaries">
             <div>
               <span>CONTROL PLANE</span>
-              <b>API · scheduler · PostgreSQL · dashboard</b>
+              <b>API · scheduler · PostgreSQL · Operations Console</b>
               <small>Customer-operated Kubernetes environment</small>
             </div>
             <div className="boundary-connector">

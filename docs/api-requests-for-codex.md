@@ -2,9 +2,9 @@
 
 ## Scope
 
-This is a bounded handoff for WEB-003, the future authenticated operational application. WEB-001 remains a static public website and synthetic product tour. It does not call the Kordex API, add Next.js proxy routes, or implement infrastructure behavior.
+This is a bounded handoff for WEB-003, the future authenticated Operations Console. WEB-001 remains a static public website and synthetic product tour. It does not call the Kordex API, add Next.js proxy routes, or implement infrastructure behavior.
 
-The current contract was read from `api/openapi/v1.json` in the core repository (OpenAPI 0.7.0). Existing APIs already cover organization summary, fleet/site/cluster lists, node inventory, cluster nodes and policies, campaigns, campaign previews, approvals, campaign events, operations, audit, and the Kubernetes compatibility catalog. Do not duplicate those APIs for the dashboard.
+The current contract was read from `api/openapi/v1.json` in the core repository (OpenAPI 0.7.0). Existing APIs already cover organization summary, fleet/site/cluster lists, node inventory, cluster nodes and policies, campaigns, campaign previews, approvals, campaign events, operations, audit, and the Kubernetes compatibility catalog. Do not duplicate those APIs for the Operations Console.
 
 ## API-1: Read-only workload and storage observations
 
@@ -50,4 +50,4 @@ The current contract was read from `api/openapi/v1.json` in the core repository 
 
 ## Explicit non-request
 
-The core contract already exposes node capacity, allocatable resources, labels, taints, conditions, OS/kernel/Kubernetes version, inventory freshness, campaign events, operation phases, audit pages, and compatibility status. WEB-003 should consume those existing schemas through the supported authenticated dashboard architecture; this document does not request a second endpoint for them.
+The core contract already exposes node capacity, allocatable resources, labels, taints, conditions, OS/kernel/Kubernetes version, inventory freshness, campaign events, operation phases, audit pages, and compatibility status. WEB-003 should consume those existing schemas through the supported authenticated Operations Console architecture; this document does not request a second endpoint for them.

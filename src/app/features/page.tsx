@@ -45,6 +45,9 @@ export default function FeaturesPage() {
               <i className="implemented" /> Implemented
             </span>
             <span>
+              <i className="demonstrated" /> Demonstrated
+            </span>
+            <span>
               <i className="in-qualification" /> In qualification
             </span>
             <span>
@@ -52,6 +55,9 @@ export default function FeaturesPage() {
             </span>
             <span>
               <i className="planned" /> Planned
+            </span>
+            <span>
+              <i className="unsupported" /> Unsupported
             </span>
           </div>
           <CapabilityCatalog groups={featureGroups} />

@@ -36,6 +36,41 @@ test("all public routes render meaningful page content", async ({ page }) => {
   }
 });
 
+test("theme selection persists and system preference changes without hydration errors", async ({
+  page,
+}, testInfo) => {
+  const pageErrors: string[] = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const openMobileTheme = async () => {
+    if (testInfo.project.name !== "desktop") {
+      await page.getByRole("button", { name: "Open navigation menu" }).click();
+    }
+  };
+  await openMobileTheme();
+  const theme = page.getByRole("combobox", { name: "Color theme preference" }).last();
+  await theme.selectOption("light");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect
+    .poll(() => page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor))
+    .toBe("rgb(245, 248, 252)");
+  await page.reload();
+  await openMobileTheme();
+  await expect(page.getByRole("combobox", { name: "Color theme preference" }).last()).toHaveValue(
+    "light",
+  );
+  await page.getByRole("combobox", { name: "Color theme preference" }).last().selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page
+    .getByRole("combobox", { name: "Color theme preference" })
+    .last()
+    .selectOption("system");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 18, 32)");
+  expect(pageErrors).toEqual([]);
+});
+
 test("unknown routes show a useful 404 page", async ({ page }) => {
   const response = await page.goto("/this-route-does-not-exist");
   expect(response?.status()).toBe(404);
@@ -149,6 +184,21 @@ test("product tour walks an isolated simulated campaign without network calls", 
     await page.getByRole("button", { name: label, exact: true }).click();
   };
   await goTo("Campaigns");
+  await expect(page.getByRole("heading", { name: "Resolved sample policy" })).toBeVisible();
+  await goTo("Campaign planning");
+  await page.getByLabel("Campaign name").fill("West site kernel window");
+  await page.getByLabel("Target cluster").selectOption("production-west");
+  await expect(page.getByLabel("Target worker")).toHaveValue("worker-03");
+  await page.getByRole("button", { name: "Create simulated campaign" }).click();
+  await expect(page.getByRole("heading", { name: "West site kernel window" })).toBeVisible();
+  await expect(page.getByText("production-west", { exact: true }).first()).toBeVisible();
+  await goTo("Safety scenarios");
+  await page.getByRole("button", { name: /PodDisruptionBudget blocks the drain/ }).click();
+  await expect(page.getByText("IMPLEMENTED CONTROL", { exact: true }).last()).toBeVisible();
+  await expect(page.getByText(/blocked before disruption/)).toBeVisible();
+  await page.getByRole("button", { name: /Required affinity has no valid placement/ }).click();
+  await expect(page.getByText("ILLUSTRATIVE WORKFLOW", { exact: true }).last()).toBeVisible();
+  await expect(page.getByText(/without claiming a general placement solver/)).toBeVisible();
   await goTo("Approval review");
   await page.getByRole("button", { name: /Simulate independent approval/ }).click();
   await goTo("Execution timeline");
@@ -161,61 +211,57 @@ test("product tour walks an isolated simulated campaign without network calls", 
     page.getByText("All audit entries in this tour are generated in the browser"),
   ).toBeVisible();
   expect(externalRequests).toEqual([]);
+  await page.getByRole("button", { name: "Reset demo" }).click();
+  await expect(page.getByRole("heading", { name: "Fleet overview" })).toBeVisible();
 });
 
-test("contact form reports that no submission occurred without an endpoint", async ({ page }) => {
+test("contact page disables collection when delivery has no reviewed endpoint", async ({
+  page,
+}) => {
   await page.goto("/contact");
-  await page.getByLabel("Name").fill("Sample User");
-  await page.getByLabel("Work email").fill("sample@example.test");
-  await page.getByLabel("What would you like to discuss?").selectOption("Technical evaluation");
-  await page
-    .getByLabel("Message")
-    .fill("I would like to learn more about a Kordex technical evaluation.");
-  await page.getByRole("button", { name: "Send inquiry" }).click();
-  await expect(page.getByRole("status")).toContainText("Your message was not sent");
-});
-
-test("contact form requires valid fields before submission", async ({ page }) => {
-  await page.goto("/contact");
-  await page.getByRole("button", { name: "Send inquiry" }).click();
-  await expect(page.getByLabel("Name")).toBeFocused();
-  await expect(page.getByLabel("Name")).toHaveAttribute("required", "");
-  await page.getByLabel("Name").fill("Sample User");
-  await page.getByLabel("Work email").fill("not-an-email");
-  await expect
-    .poll(() =>
-      page
-        .getByLabel("Work email")
-        .evaluate((element) => (element as HTMLInputElement).validity.valid),
-    )
-    .toBe(false);
+  await expect(page.getByRole("status")).toContainText("Message delivery is unavailable");
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Send inquiry" })).toHaveCount(0);
 });
 
 test("key public pages have no critical or serious axe violations", async ({ page }) => {
-  for (const route of [
-    "/",
-    "/architecture",
-    "/security",
-    "/docs",
-    "/contact",
-    "/product-tour",
-    "/editions",
-    "/features",
-    "/integrations",
-  ]) {
-    await page.goto(route);
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    const details = results.violations.flatMap((violation) =>
-      violation.nodes.map((node) => ({
-        id: violation.id,
-        impact: violation.impact,
-        target: node.target,
-        summary: node.failureSummary,
-      })),
-    );
-    expect(details, `${route} axe findings: ${JSON.stringify(details, null, 2)}`).toEqual([]);
+  test.setTimeout(120_000);
+  for (const colorScheme of ["dark", "light"] as const) {
+    await page.emulateMedia({ colorScheme });
+    for (const route of [
+      "/",
+      "/architecture",
+      "/security",
+      "/docs",
+      "/contact",
+      "/product-tour",
+      "/editions",
+      "/features",
+      "/integrations",
+    ]) {
+      await page.goto(route);
+      let theme = page.getByRole("combobox", { name: "Color theme preference" }).first();
+      if (!(await theme.isVisible())) {
+        await page.getByRole("button", { name: "Open navigation menu" }).click();
+        theme = page.getByRole("combobox", { name: "Color theme preference" }).last();
+      }
+      await theme.selectOption(colorScheme);
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      const details = results.violations.flatMap((violation) =>
+        violation.nodes.map((node) => ({
+          id: violation.id,
+          impact: violation.impact,
+          target: node.target,
+          summary: node.failureSummary,
+        })),
+      );
+      expect(
+        details,
+        `${colorScheme} ${route} axe findings: ${JSON.stringify(details, null, 2)}`,
+      ).toEqual([]);
+    }
   }
 });
 

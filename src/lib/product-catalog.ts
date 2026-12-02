@@ -1,6 +1,8 @@
-export type CatalogStatus = "IMPLEMENTED" | "IN QUALIFICATION" | "UNVERIFIED" | "PLANNED";
+export type CatalogStatus =
+  "IMPLEMENTED" | "DEMONSTRATED" | "IN QUALIFICATION" | "UNVERIFIED" | "PLANNED" | "UNSUPPORTED";
 
 export type CatalogEntry = {
+  id?: string;
   name: string;
   status: CatalogStatus;
   detail: string;
@@ -18,12 +20,14 @@ export const featureGroups: CatalogGroup[] = [
     context: "Implemented in the current platform",
     entries: [
       {
+        id: "fleet.inventory",
         name: "Fleet inventory",
         status: "IMPLEMENTED",
         detail:
           "Organization-scoped clusters and nodes, agent heartbeats, identity hints, and freshness.",
       },
       {
+        id: "campaign.approval",
         name: "Campaign planning and approvals",
         status: "IMPLEMENTED",
         detail:
@@ -54,12 +58,14 @@ export const featureGroups: CatalogGroup[] = [
           "Worker drain checks include PDB and target-local volume blockers. Unknown evidence fails closed.",
       },
       {
+        id: "linux.host-upgrade",
         name: "Linux package and reboot",
         status: "IN QUALIFICATION",
         detail:
           "Opt-in and disabled by default. Required Debian 13 and genuine RHEL 9.8+ real-host evidence is not accepted.",
       },
       {
+        id: "kubernetes.gke-upgrade",
         name: "GKE node-pool update",
         status: "IN QUALIFICATION",
         detail:
@@ -112,12 +118,14 @@ export const integrationGroups: CatalogGroup[] = [
           "Distribution, version, operating system, and architecture have no qualified matrix entry.",
       },
       {
+        id: "kubernetes.gke-upgrade",
         name: "GKE",
         status: "IN QUALIFICATION",
         detail:
           "Node-pool update is opt-in and unqualified; provider identity hints do not establish support.",
       },
       {
+        id: "kubernetes.eks-aks-upgrade",
         name: "EKS · AKS",
         status: "PLANNED",
         detail: "EKS and AKS node-group executors are not implemented.",

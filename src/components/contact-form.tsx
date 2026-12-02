@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 
-export function ContactForm() {
+export function ContactForm({ enabled }: { enabled: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "unconfigured">(
     "idle",
   );
@@ -38,6 +38,24 @@ export function ContactForm() {
           : "Your inquiry was not sent. Please try again.",
       );
     }
+  }
+  if (!enabled) {
+    return (
+      <div className="contact-unavailable" role="status">
+        <CircleAlert size={18} aria-hidden="true" />
+        <div>
+          <b>Message delivery is unavailable</b>
+          <p>
+            This website has no approved contact destination configured. No inquiry form is shown
+            and no visitor information is collected here.
+          </p>
+          <small>
+            Delivery requires a reviewed <code>NEXT_PUBLIC_CONTACT_ENDPOINT</code> and a matching
+            privacy disclosure.
+          </small>
+        </div>
+      </div>
+    );
   }
   return (
     <form className="contact-form" onSubmit={submit}>

@@ -66,13 +66,13 @@ export default function ContactPage() {
           <div>
             <Eyebrow>GET IN TOUCH</Eyebrow>
             <h2>Send an inquiry</h2>
-            <p>We only report success if the configured contact service confirms it.</p>
+            <p>
+              {process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim()
+                ? "Use this form to send an inquiry to the configured contact service."
+                : "A contact service is not configured for this website."}
+            </p>
           </div>
-          <ContactForm />
-          <div className="contact-config-note">
-            Form delivery requires <code>NEXT_PUBLIC_CONTACT_ENDPOINT</code>. With no endpoint
-            configured, the form reports that your message was not sent.
-          </div>
+          <ContactForm enabled={Boolean(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT?.trim())} />
         </div>
       </section>
     </>

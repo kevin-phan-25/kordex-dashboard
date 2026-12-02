@@ -7,14 +7,16 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run status:validate && next build",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "status:validate": "node scripts/validate-public-status.mjs",
+    "status:refresh": "node scripts/refresh-public-status.mjs"
   },
   "dependencies": {
     "lucide-react": "1.73.0",

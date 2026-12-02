@@ -167,7 +167,7 @@ export default function SecurityPage() {
           <div className="security-limits-list">
             <p>
               <Check size={15} />
-              Encrypted HTTP-only dashboard session cookies
+              Encrypted HTTP-only Operations Console session cookies
             </p>
             <p>
               <Check size={15} />

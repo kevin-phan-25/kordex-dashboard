@@ -30,7 +30,7 @@ const editions = [
     features: [
       "Fleet inventory and core workflows",
       "Kubernetes and Linux operations, where qualified",
-      "CLI, API, dashboard, and self-hosted deployment",
+      "CLI, API, Operations Console, and self-hosted deployment",
       "No arbitrary node or cluster cap proposed",
     ],
     tone: "community",

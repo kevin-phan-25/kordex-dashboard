@@ -2,7 +2,80 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+
+type ThemePreference = "system" | "light" | "dark";
+const themeStorageKey = "kordex-public-theme";
+
+function readThemePreference(): ThemePreference {
+  try {
+    const stored = window.localStorage.getItem(themeStorageKey);
+    return stored === "light" || stored === "dark" ? stored : "system";
+  } catch {
+    return "system";
+  }
+}
+
+function applyThemePreference(preference: ThemePreference) {
+  document.documentElement.dataset.theme = preference;
+  const mediaPrefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+  const useLight = preference === "light" || (preference === "system" && mediaPrefersLight);
+  document
+    .querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    ?.setAttribute("content", useLight ? "#f5f8fc" : "#0b1220");
+}
+
+function ThemeControl() {
+  const [preference, setPreference] = useState<ThemePreference>("system");
+
+  useEffect(() => {
+    const syncPreference = () => setPreference(readThemePreference());
+    const onSystemThemeChange = () => {
+      if (readThemePreference() === "system") applyThemePreference("system");
+    };
+    syncPreference();
+    window.addEventListener("storage", syncPreference);
+    window.addEventListener("kordex-theme-change", syncPreference);
+    const media = window.matchMedia("(prefers-color-scheme: light)");
+    media.addEventListener("change", onSystemThemeChange);
+    return () => {
+      window.removeEventListener("storage", syncPreference);
+      window.removeEventListener("kordex-theme-change", syncPreference);
+      media.removeEventListener("change", onSystemThemeChange);
+    };
+  }, []);
+
+  function changePreference(value: ThemePreference) {
+    setPreference(value);
+    try {
+      window.localStorage.setItem(themeStorageKey, value);
+    } catch {
+      // The in-page selection still works when storage is unavailable.
+    }
+    applyThemePreference(value);
+    window.dispatchEvent(new Event("kordex-theme-change"));
+  }
+
+  return (
+    <label className="theme-control">
+      {preference === "dark" ? (
+        <Moon size={14} aria-hidden="true" />
+      ) : (
+        <Sun size={14} aria-hidden="true" />
+      )}
+      <span className="visually-hidden">Color theme</span>
+      <select
+        aria-label="Color theme preference"
+        value={preference}
+        onChange={(event) => changePreference(event.target.value as ThemePreference)}
+      >
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  );
+}
 
 const navGroups = [
   {
@@ -58,6 +131,9 @@ export function MarketingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
   const consoleHref = process.env.NEXT_PUBLIC_CONSOLE_URL || "/product-tour";
+  const consoleLabel = process.env.NEXT_PUBLIC_CONSOLE_URL
+    ? "Operations Console"
+    : "Try Product Tour";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -116,6 +192,7 @@ export function MarketingNavbar() {
           ))}
         </nav>
         <div className="nav-actions">
+          <ThemeControl />
           <Link className="nav-docs" href={docsHref}>
             <BookOpen size={15} aria-hidden="true" />
             Documentation
@@ -125,11 +202,11 @@ export function MarketingNavbar() {
             href={consoleHref}
             title={
               process.env.NEXT_PUBLIC_CONSOLE_URL
-                ? "Open the configured Kordex console"
-                : "Open the isolated sample product tour until a console URL is configured"
+                ? "Open the configured Kordex Operations Console"
+                : "Explore the simulated product tour"
             }
           >
-            Open Console
+            {consoleLabel}
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
@@ -162,6 +239,7 @@ export function MarketingNavbar() {
               </section>
             ))}
             <div className="mobile-nav-ctas">
+              <ThemeControl />
               <Link
                 className="button button-secondary"
                 href={docsHref}
@@ -174,7 +252,7 @@ export function MarketingNavbar() {
                 href={consoleHref}
                 onClick={() => setMobileOpen(false)}
               >
-                Open Console
+                {consoleLabel}
               </Link>
             </div>
           </div>

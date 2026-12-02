@@ -11,7 +11,7 @@ The sibling core `kordex` repository was present locally and used read-only. Its
 - Agent machine identity uses enrolled Ed25519 signatures over HTTPS; browser OIDC identity is distinct.
 - PostgreSQL owns inventory, plans, approvals, scheduling reservations, operations, and audit. The local Kubernetes operator owns disruption veto and recovery verification.
 - Helm/Kustomize, private relay, restricted egress, and offline packaging paths exist but do not themselves prove a qualified customer deployment.
-- No customer screenshots were present in core dashboard public assets; the website therefore labels its product interface as illustrative.
+- No customer screenshots were present in Operations Console public assets; the website therefore labels its product interface as illustrative.
 
 ## Execution plan
 
@@ -28,7 +28,7 @@ The marketing product interface is marked illustrative and uses fictional data. 
 
 The adjacent `kordex` repository was reviewed again in read-only mode. The current M3 qualification requirements supersede older Ubuntu-focused roadmap copy: all eleven real-host scenarios are required on Debian 13 Trixie and all eleven on genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN; 0/22 scenarios are accepted, M3 is NOT COMPLETE, and host/provider execution gates remain off. Ubuntu 24.04 is supplemental only; GKE node-pool upgrade qualification is deferred until M3 evidence is accepted.
 
-The core now includes an evidence-manifest qualification controller that emits the rows as NOT RUN; customer-rooted trust-state verifier/client tooling with synthetic conformance tests; and a fail-closed, target-bound control-plane deployment workflow. These are implementation increments, not real-host qualification: no customer trust backend or durable replay-registry service is verified, and no customer control-plane deployment or real-host matrix has been run. The dashboard copy was refreshed to reflect these boundaries without changing the core repository.
+The core now includes an evidence-manifest qualification controller that emits the rows as NOT RUN; customer-rooted trust-state verifier/client tooling with synthetic conformance tests; and a fail-closed, target-bound control-plane deployment workflow. These are implementation increments, not real-host qualification: no customer trust backend or durable replay-registry service is verified, and no customer control-plane deployment or real-host matrix has been run. The public website copy was refreshed to reflect these boundaries without changing the core repository.
 
 Fixtures, simulators, and Kubernetes envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted.
 
@@ -59,4 +59,16 @@ Added a public Editions page and homepage summary describing the proposed free C
 
 Expanded the public site with `/features` and `/integrations`, backed by a typed catalog whose implementation, qualification, unverified, and planned labels are derived from the core compatibility registry and current implementation documents. Updated the homepage to the owner-provided “Maintain any infrastructure. With confidence.” positioning, clarified that the public GitHub source link does not imply an approved open-source license, and made the product name configurable for metadata and social cards. Added bounded read-only API requests for future operational UI work in `docs/api-requests-for-codex.md`; no backend routes or operational functions were added.
 
-Preserved the public-only standalone app boundary and did not modify the authenticated dashboard in the core repository. The Playwright production server now uses its own port 3111 and does not reuse an already-running server, preventing tests from silently validating the internal dashboard or a stale build. Browser, accessibility, responsive, and route evidence is recorded in the README after the final verification run.
+Preserved the public-only standalone app boundary and did not modify the authenticated Operations Console in the core repository. The Playwright production server now uses its own port 3111 and does not reuse an already-running server, preventing tests from silently validating the Operations Console or a stale build. Browser, accessibility, responsive, and route evidence is recorded in the README after the final verification run.
+
+## WEB-002 guided product tour — 2026-12-02
+
+Expanded the existing local-only product tour instead of replacing it. Visitors can draft a synthetic campaign by selecting its name, cluster, target worker, and operation; inspect a resolved sample policy and preflight; follow independent approval and a ValidateOnly-to-recovery timeline; review selectable safety scenarios; and reset all sample state. Scenario labels separate implemented controls from qualification-pending and illustrative workflows. The campaign planner blocks a stale sample cluster and all interactions stay in browser memory. Browser tests confirm the tour makes no external requests.
+
+Added explicit visual labels and explanatory steps for enrollment identity, maintenance-window expiry, host mismatch, PDB/local-volume blockers, host-network and placement illustrations, storage uncertainty, reservation conflict, stale package plan, execution failure, recovery verification, and proposed enterprise governance. These simulated outcomes are not qualification evidence.
+
+## WEB-001/WEB-002 themes and product-status contract — 2026-12-02
+
+Added system/light/dark themes with pre-hydration preference application, local persistence, accessible selection, semantic tokens, reduced-motion compatibility, and contrast adjustments verified by axe in both palettes. Added a versioned public status schema and pinned refresh command that writes a candidate only; no source status document from Codex is currently published. A reviewed local snapshot is therefore not present. Builds validate the clearly labeled test fixture contract, keep the M3 NOT COMPLETE / 0 of 22 accepted / 22 NOT RUN guard, reject fixture data in rendered source, and compare public capability catalog maturity with the approved snapshot when one is explicitly checked in.
+
+The WEB-001 branch is already based directly on the standalone website `main`, preserving commits `82f4214` and `b2c53e9`; no merge conflict or merge commit was needed. An actual GitHub pull request and owner-approved merge are still pending. Vercel preview deployments are branch-triggered and require Vercel SSO; production was not changed.
