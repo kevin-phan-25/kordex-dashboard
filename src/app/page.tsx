@@ -179,9 +179,11 @@ export default function HomePage() {
           <div className="capability-footnote">
             <CircleAlert size={15} />
             <span>
-              M3 requires 11 host scenarios each on Debian 13 and genuine RHEL 9.8+. All 22 rows
-              remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. GKE upgrades are deferred
-              until M3 evidence is accepted.
+              M3 requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point
+              release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved
+              exact image/minor. All 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT
+              COMPLETE. GKE node-pool upgrade qualification is deferred until M3 evidence is
+              accepted.
             </span>
             <Link href="/roadmap">
               Review current maturity
@@ -247,7 +249,7 @@ export default function HomePage() {
                   All 22 host rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE.
                 </small>
               </div>
-              <span className="qualification-chip">IN PROGRESS</span>
+              <span className="qualification-chip">NOT RUN</span>
             </div>
           </div>
         </div>

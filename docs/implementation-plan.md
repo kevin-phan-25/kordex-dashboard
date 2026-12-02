@@ -42,3 +42,11 @@ Fixtures, simulators, and Kubernetes envtest results do not count as real-host q
 - `git diff --check` passed in the final audit.
 
 These local checks do not represent a production deployment, real-host qualification, or certification.
+
+## Core source refresh — 2026-12-01
+
+The public GitHub repository and adjacent local core checkout were reviewed as read-only references. The current core README and production-upgrade requirements agree with the feature boundaries described above: inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented; host package/reboot and GKE node-pool upgrade paths are opt-in, disabled by default, and not production-qualified. Provider-upgrade qualification follows M3.
+
+The current qualification controller reports 22 canonical rows: 11 scenarios for Debian 13 and 11 for genuine RHEL 9.8 or later. All 22 execution and final row states are NOT RUN, with no accepted reviewer decisions. The platform handoff specifies Debian 13.8 but requires the exact guest release and image identity to be bound and independently verified; the current matrix records neither exact OS releases nor selected images. RHEL also requires an approved exact image/minor. M3 therefore remains NOT COMPLETE, with 0/22 scenarios accepted. Ubuntu 24.04 is supplemental only. Fixtures, simulators, and envtest do not count as real-host qualification. M4, M5, and M6 remain gated behind their preceding acceptance requirements.
+
+The docs browser now exposes the canonical scenario IDs and qualification identity requirements. Qualification labels on the homepage state NOT RUN to match the controller. No core files, cloud resources, hosts, or qualification evidence were modified or created.

@@ -61,6 +61,8 @@ test("qualification copy keeps real-host evidence and later milestones gated", a
   assert.match(all, /M3 is NOT COMPLETE/);
   assert.match(all, /0\/22/);
   assert.match(all, /Debian 13/);
+  assert.match(all, /approved exact point release/);
+  assert.match(all, /current handoff[^\n]*13\.8|current handoff: 13\.8/i);
   assert.match(all, /genuine RHEL 9\.8/);
   assert.match(all, /Ubuntu 24\.04 is supplemental only/);
   assert.match(
@@ -72,4 +74,19 @@ test("qualification copy keeps real-host evidence and later milestones gated", a
     /M4, M5, and M6 remain gated until their required preceding milestones are accepted/,
   );
   assert.match(all, /not real-host qualification/i);
+  for (const scenario of [
+    "clean-upgrade",
+    "cancel-during-executing",
+    "cancel-during-reboot",
+    "operator-restart-during-executing",
+    "ssh-loss-during-apply",
+    "partial-package-application",
+    "reboot-never-returns",
+    "ssh-loss-after-reboot-request",
+    "wrong-machine-id",
+    "node-replaced-during-recovery",
+    "wrong-kernel-after-reboot",
+  ]) {
+    assert.ok(docs.includes(scenario), `${scenario} is listed in the M3 documentation`);
+  }
 });

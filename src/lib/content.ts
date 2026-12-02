@@ -116,7 +116,7 @@ export const platformPages: DetailPage[] = [
       },
     ],
     status:
-      "M3 is NOT COMPLETE: all 22 required Debian 13 and genuine RHEL 9.8+ host rows remain NOT RUN, 0/22 are accepted, and host/provider upgrade gates remain off.",
+      "M3 is NOT COMPLETE: all 22 required real-host rows remain NOT RUN and 0/22 are accepted. M3 requires Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; those exact guest/image identities are not recorded in the current matrix. Host/provider upgrade gates remain off.",
   },
   {
     slug: "recovery",
@@ -221,7 +221,7 @@ export const solutionPages: DetailPage[] = [
     description:
       "Understand node identity and policy readiness, then evaluate gated Linux maintenance workflows with explicit safety and qualification boundaries.",
     summary:
-      "Host package and reboot execution is opt-in and not production-qualified. Current M3 requires all 11 scenarios on Debian 13 and genuine RHEL 9.8+; all 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE.",
+      "Host package and reboot execution is opt-in and not production-qualified. M3 requires all 11 scenarios on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved exact image/minor. All 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE.",
     sections: [
       {
         title: "Discover before mutation",
@@ -231,9 +231,9 @@ export const solutionPages: DetailPage[] = [
         title: "Treat qualification as a release gate",
         body: "Fixtures, simulators, contract tests, and Kubernetes envtest results do not count as real-host qualification. They do not substitute for real package transactions, reboot, interruption, and verified recovery on disposable systems.",
         points: [
-          "Debian 13 Trixie and genuine RHEL 9.8+ are the required M3 profiles",
+          "Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor are required",
           "All 22 required OS/scenario rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE",
-          "Ubuntu 24.04 is supplemental only; GKE upgrades are deferred until M3 evidence is accepted",
+          "Ubuntu 24.04 is supplemental only; GKE node-pool upgrade qualification is deferred until M3 evidence is accepted",
           "Offline artifacts and transfer workflows remain under qualification",
         ],
       },
@@ -341,13 +341,13 @@ export const maturityItems = [
     status: "IN QUALIFICATION",
     title: "Linux host package and reboot",
     detail:
-      "Opt-in and disabled by default. M3 requires 11 scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 rows are NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only.",
+      "Opt-in and disabled by default. M3 requires 11 scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; all 22 rows are NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only.",
   },
   {
     status: "IN QUALIFICATION",
     title: "GKE node-pool upgrades",
     detail:
-      "Separately gated and not production-qualified. Expansion is deferred until Debian 13 and RHEL 9.8+ M3 evidence is accepted.",
+      "Separately gated and not production-qualified. Core qualification requirements defer expansion until Debian 13 and genuine RHEL 9.8+ M3 evidence is accepted.",
   },
   {
     status: "IN QUALIFICATION",
@@ -383,6 +383,6 @@ export const maturityItems = [
     status: "IN QUALIFICATION",
     title: "Production upgrade qualification",
     detail:
-      "M3 requires 11 real-host scenarios on Debian 13 and 11 on genuine RHEL 9.8+. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
+      "M3 requires 11 real-host scenarios on Debian 13 Trixie at the explicitly approved exact point release (current handoff: 13.8) and 11 on genuine RHEL 9.8+ at its approved exact image/minor. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
   },
 ];

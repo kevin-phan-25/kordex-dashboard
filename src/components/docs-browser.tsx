@@ -45,7 +45,7 @@ const docs: Doc[] = [
       },
       {
         title: "Current qualification",
-        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only, and GKE upgrades are deferred until M3 evidence is accepted.",
+        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; all 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only, and GKE node-pool upgrade qualification is deferred until M3 evidence is accepted.",
       },
     ],
   },
@@ -392,12 +392,17 @@ const docs: Doc[] = [
     id: "m3-host-qualification",
     category: "Operations",
     title: "M3 host upgrade qualification",
-    summary: "Review required Debian 13 and RHEL 9.8+ scenarios and their current evidence state.",
+    summary:
+      "Review the required Debian 13.8 and genuine RHEL 9.8+ scenario sets and their current evidence state.",
     source: "docs/production-upgrade-requirements.md",
     sections: [
       {
         title: "Required profiles",
-        body: "M3 requires all 11 canonical cases on Debian 13 Trixie and genuine RHEL 9.8 or later. Ubuntu 24.04 is supplemental only and cannot substitute for either profile.",
+        body: "M3 requires all 11 canonical cases on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8 or later at an approved exact image/minor. The exact guest and image identities are not recorded in the current qualification matrix. Ubuntu 24.04 is supplemental only and cannot substitute for either profile.",
+      },
+      {
+        title: "Required scenario set",
+        body: "clean-upgrade; cancel-during-executing; cancel-during-reboot; operator-restart-during-executing; ssh-loss-during-apply; partial-package-application; reboot-never-returns; ssh-loss-after-reboot-request; wrong-machine-id; node-replaced-during-recovery; wrong-kernel-after-reboot.",
       },
       {
         title: "Qualification state",

@@ -145,11 +145,12 @@ export default function ArchitecturePage() {
             <h2>Architecture is not qualification.</h2>
             <p>
               Existing interfaces and integration contracts do not make a driver production-ready.
-              Host package/reboot upgrades require all 11 scenarios on Debian 13 and genuine RHEL
-              9.8+. All 22 required host rows are NOT RUN, 0/22 are accepted, and M3 is NOT
-              COMPLETE. GKE node-pool upgrade qualification is deferred until that evidence is
-              accepted. The qualification controller and test tooling do not constitute real-host
-              qualification.
+              Host package/reboot upgrades require all 11 real-host scenarios on Debian 13 Trixie at
+              an approved exact point release (the current handoff specifies 13.8) and all 11 on
+              genuine RHEL 9.8+ at an approved exact image/minor. All 22 rows are NOT RUN, 0/22 are
+              accepted, and M3 is NOT COMPLETE. GKE node-pool upgrade qualification is deferred
+              until that evidence is accepted. The qualification controller and test tooling do not
+              constitute real-host qualification.
             </p>
             <Link className="text-link" href="/roadmap">
               Review qualification status

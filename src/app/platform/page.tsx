@@ -49,9 +49,10 @@ export default function PlatformPage() {
             <h2>Implemented capability and production qualification are different questions.</h2>
             <p>
               Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker
-              drain/recovery are implemented. M3 is NOT COMPLETE: all 22 required Debian 13 and
-              genuine RHEL 9.8+ host rows remain NOT RUN, 0/22 are accepted, and host/provider
-              upgrade gates remain off.
+              drain/recovery are implemented. M3 is NOT COMPLETE: 11 real-host scenarios are
+              required on Debian 13 Trixie at an approved exact point release (current handoff:
+              13.8) and 11 on genuine RHEL 9.8+ at an approved exact image/minor. All 22 rows remain
+              NOT RUN, 0/22 are accepted, and host/provider upgrade gates remain off.
             </p>
             <Link className="text-link" href="/roadmap">
               See the maturity matrix

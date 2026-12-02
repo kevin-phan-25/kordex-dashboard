@@ -7,9 +7,9 @@ The standalone enterprise website for Kordex Fleet Platform. This repository con
 The adjacent `kordex` repository was inspected read-only as the product source of truth. Current site copy reflects its implementation and qualification records:
 
 - Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented.
-- M3 host upgrade qualification requires 11 scenarios each on Debian 13 Trixie and genuine RHEL 9.8 or later. All 22 real-host rows remain NOT RUN, 0/22 scenarios are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Ubuntu 24.04 is supplemental only.
+- M3 host upgrade qualification requires 11 scenarios each on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8 or later at an approved exact image/minor. No exact guest/image identities are recorded in the qualification matrix. All 22 real-host rows remain NOT RUN, 0/22 scenarios are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Ubuntu 24.04 is supplemental only.
 - Fixtures, simulators, and Kubernetes envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted.
-- GKE node-pool upgrade qualification is deferred until the Debian and RHEL M3 evidence is accepted; it is not production-qualified.
+- GKE node-pool upgrade qualification remains deferred until the Debian and RHEL M3 evidence is accepted; it is not production-qualified.
 - A target-bound, fail-closed control-plane deployment workflow is implemented for a customer-operated Kubernetes environment, but it requires an immutable signed release and customer inputs and has not been run against a customer target.
 - Kordex-side customer trust-state verification and compare-and-swap client tooling have synthetic conformance coverage. No customer backend or durable replay-registry service has been selected or independently verified.
 - Private networking, customer PKI and network-policy enforcement, disconnected installation, offline dependency closure, and production deployment still require deployment-specific evidence.
@@ -75,6 +75,15 @@ The E2E suite covers every requested public route, 404 handling, navigation, arc
 - `git diff --check` passed during the final audit.
 
 These are local verification results, not a deployment or certification claim.
+
+### Core status refresh verification — 2026-12-01
+
+- `npm run format:check`, `npm run typecheck`, and `npm run lint` passed.
+- `npm test` passed all 4 unit/content checks.
+- `npm run test:e2e` completed the production build and passed all 36 Playwright checks across desktop, tablet, and mobile, including route, navigation, documentation search, isolated-demo, contact-form, responsive overflow, and axe checks.
+- `git diff --check` passed. No dependencies were installed and no production deployment or real-host qualification was performed.
+
+These local verification results do not change the M3 qualification status.
 
 ## Production build and deployment
 

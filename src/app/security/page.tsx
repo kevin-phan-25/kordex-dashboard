@@ -59,7 +59,7 @@ const controls = [
     status: "NOT YET QUALIFIED",
     icon: CircleAlert,
     title: "Production upgrade recovery",
-    body: "No host or provider upgrade executor is production-qualified. The M3 matrix requires 11 scenarios each on Debian 13 and genuine RHEL 9.8+; all 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Controller and test implementation is not real-host qualification.",
+    body: "No host or provider upgrade executor is production-qualified. M3 requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor. All 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Controller and test implementation is not real-host qualification.",
   },
 ];
 
