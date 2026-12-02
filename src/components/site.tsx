@@ -16,6 +16,14 @@ const navGroups = [
     ],
   },
   {
+    label: "Editions",
+    links: [
+      ["Compare editions", "/editions"],
+      ["Community Edition", "/editions#community"],
+      ["Enterprise Edition", "/editions#enterprise"],
+    ],
+  },
+  {
     label: "Solutions",
     links: [
       ["Enterprise infrastructure", "/solutions/enterprise"],
@@ -206,6 +214,7 @@ export function MarketingFooter() {
           </div>
           <div>
             <h2>Explore</h2>
+            <Link href="/editions">Community & Enterprise</Link>
             <Link href="/architecture">Architecture</Link>
             <Link href="/security">Security</Link>
             <Link href="/docs">Documentation</Link>

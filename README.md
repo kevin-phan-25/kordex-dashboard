@@ -8,6 +8,7 @@ The adjacent `kordex` repository was inspected read-only as the product source o
 
 - Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented.
 - M3 host upgrade qualification requires 11 scenarios each on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8 or later at an approved exact image/minor. No exact guest/image identities are recorded in the qualification matrix. All 22 real-host rows remain NOT RUN, 0/22 scenarios are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Ubuntu 24.04 is supplemental only.
+- The proposed product direction is a free, useful Community Edition and a commercial Enterprise Edition sharing one core. Production safety, trust, recovery, and emergency operations are never paid features. This website does not announce finalized software license terms, pricing, or available edition packages; Enterprise feature boundaries remain proposed.
 - Fixtures, simulators, and Kubernetes envtest results do not count as real-host qualification. M4, M5, and M6 remain gated until their required preceding milestones are accepted.
 - GKE node-pool upgrade qualification remains deferred until the Debian and RHEL M3 evidence is accepted; it is not production-qualified.
 - A target-bound, fail-closed control-plane deployment workflow is implemented for a customer-operated Kubernetes environment, but it requires an immutable signed release and customer inputs and has not been run against a customer target.

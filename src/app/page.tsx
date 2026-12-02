@@ -254,6 +254,43 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <section className="section-pad edition-preview-section">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="PRODUCT EDITIONS"
+            title="Two editions. One safety standard."
+            description="Community is intended to stay useful on its own. Enterprise adds fleet scale and organizational capabilities; essential operational safety remains shared."
+          />
+          <div className="edition-preview-grid">
+            <article>
+              <span className="edition-kicker">PLANNED · FREE</span>
+              <h3>Community Edition</h3>
+              <p>
+                A self-managed foundation for infrastructure visibility and lifecycle operations,
+                without arbitrary node or cluster limits in the proposed model.
+              </p>
+            </article>
+            <article>
+              <span className="edition-kicker enterprise">PROPOSED · COMMERCIAL</span>
+              <h3>Enterprise Edition</h3>
+              <p>
+                Advanced fleet coordination, governance, integrations, reporting, and operational
+                services built on the same Kordex core.
+              </p>
+            </article>
+          </div>
+          <div className="edition-preview-footer">
+            <p>
+              Production safety, recovery, trust, and emergency controls are never edition-gated.
+              The edition model is proposed; packages and licensing terms are not yet published.
+            </p>
+            <Link className="text-link" href="/editions">
+              Compare the proposed editions
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+        </div>
+      </section>
       <section className="deployment-section section-pad">
         <div className="shell">
           <div className="deployment-header">

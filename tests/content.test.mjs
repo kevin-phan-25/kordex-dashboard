@@ -17,6 +17,7 @@ test("all required product routes are represented in the App Router", async () =
     "privacy",
     "terms",
     "product-tour",
+    "editions",
   ];
   await source("src/app/page.tsx");
   await source("src/app/not-found.tsx");
@@ -35,6 +36,20 @@ test("all required product routes are represented in the App Router", async () =
     "private-infrastructure",
   ])
     assert.ok(content.includes(`slug: "${slug}"`), `${slug} content exists`);
+});
+
+test("edition messaging keeps safety shared and commercial features proposed", async () => {
+  const editions = await source("src/app/editions/page.tsx");
+  const home = await source("src/app/page.tsx");
+  const all = `${editions}\n${home}`.replace(/\s+/g, " ");
+  assert.match(all, /Community Edition/);
+  assert.match(all, /Enterprise Edition/);
+  assert.match(all, /Intended to be free/);
+  assert.match(all, /Commercial direction only/);
+  assert.match(all, /Production safety is never a paid feature/);
+  assert.match(all, /M3 remains NOT COMPLETE, with 0\/22/);
+  assert.match(all, /No arbitrary node or cluster cap/);
+  assert.match(all, /not been published/);
 });
 
 test("demo labels isolate it from live infrastructure", async () => {

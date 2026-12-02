@@ -12,6 +12,7 @@ The site uses the Next.js App Router, React Server Components for static marketi
 | ------------------------------------------ | ---------------------------------------------------------------------------- |
 | `/`                                        | Marketing homepage with an illustrative product view                         |
 | `/platform`, `/platform/[slug]`            | Overview and four structured capability pages                                |
+| `/editions`                                | Proposed free Community and commercial Enterprise product boundaries         |
 | `/solutions`, `/solutions/[slug]`          | Solutions overview and four audience/environment pages                       |
 | `/architecture`, `/security`, `/roadmap`   | Technical and product-maturity reference pages                               |
 | `/docs`                                    | Searchable documentation summaries with category navigation and source links |
@@ -25,6 +26,8 @@ The site uses the Next.js App Router, React Server Components for static marketi
 ## Product data and trust boundaries
 
 Platform claims in `src/lib/content.ts`, security content, and roadmap items were checked against the core repository README, enterprise architecture, security model, implementation roadmap, and production upgrade requirements. Status labels intentionally distinguish implemented code from qualification evidence.
+
+The editions page presents Community/Enterprise as a proposed commercial architecture, not shipped builds or license enforcement. Safety, trust, recovery, and emergency operations are stated as shared product policy. Enterprise-only items are explicitly proposed; software licensing terms, prices, packages, and feature entitlements are not announced.
 
 The architecture content describes:
 

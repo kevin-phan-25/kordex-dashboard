@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 const routes = [
   "/",
   "/platform",
+  "/editions",
   "/platform/fleet-management",
   "/platform/orchestration",
   "/platform/execution-safety",
@@ -40,6 +41,22 @@ test("unknown routes show a useful 404 page", async ({ page }) => {
   await expect(page.getByRole("link", { name: /return home/i })).toHaveAttribute("href", "/");
 });
 
+test("editions explain the shared safety rule and proposed commercial boundary", async ({
+  page,
+}) => {
+  await page.goto("/editions");
+  await expect(
+    page.getByRole("heading", { name: "One Kordex core. Two ways to operate." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Production safety is never a paid feature." }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("No pricing, trial, or orderable Enterprise package is published."),
+  ).toBeVisible();
+  await expect(page.getByText(/M3 remains NOT COMPLETE, with 0\/22/)).toBeVisible();
+});
+
 test("desktop and mobile navigation expose working links", async ({ page }, testInfo) => {
   await page.goto("/");
   if (testInfo.project.name !== "desktop") {
@@ -56,6 +73,24 @@ test("desktop and mobile navigation expose working links", async ({ page }, test
     await expect(page).toHaveURL(/\/platform\/fleet-management$/);
     await expect(page.locator("main h1")).toContainText("fleet");
   }
+});
+
+test("editions navigation opens the comparison on desktop and mobile", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/");
+  if (testInfo.project.name === "desktop") {
+    await page.getByRole("button", { name: "Editions" }).click();
+    await page.getByRole("menuitem", { name: "Compare editions" }).click();
+  } else {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Compare editions" })
+      .click();
+  }
+  await expect(page).toHaveURL(/\/editions$/);
+  await expect(page.locator("main h1")).toContainText("Two ways to operate");
 });
 
 test("architecture component selection updates its trust boundary details", async ({ page }) => {
@@ -136,7 +171,15 @@ test("contact form requires valid fields before submission", async ({ page }) =>
 });
 
 test("key public pages have no critical or serious axe violations", async ({ page }) => {
-  for (const route of ["/", "/architecture", "/security", "/docs", "/contact", "/product-tour"]) {
+  for (const route of [
+    "/",
+    "/architecture",
+    "/security",
+    "/docs",
+    "/contact",
+    "/product-tour",
+    "/editions",
+  ]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -162,6 +205,7 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
     "/docs",
     "/contact",
     "/product-tour",
+    "/editions",
   ]) {
     await page.goto(route);
     const width = await page.evaluate(() => ({
