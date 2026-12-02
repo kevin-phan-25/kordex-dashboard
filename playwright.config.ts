@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
   reporter: "list",
-  use: { baseURL: "http://127.0.0.1:3100", trace: "retain-on-failure" },
+  use: { baseURL: "http://127.0.0.1:3111", trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1440, height: 1000 } } },
     {
@@ -27,9 +27,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run start -- --port 3100",
-    url: "http://127.0.0.1:3100",
-    reuseExistingServer: !process.env.CI,
+    command: "npm run start -- --port 3111",
+    url: "http://127.0.0.1:3111",
+    reuseExistingServer: false,
     timeout: 30000,
   },
 });

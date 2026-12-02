@@ -5,6 +5,8 @@ import { platformPages, solutionPages } from "@/lib/content";
 const fixedRoutes = [
   "",
   "/platform",
+  "/features",
+  "/integrations",
   "/editions",
   "/solutions",
   "/architecture",

@@ -9,6 +9,8 @@ const navGroups = [
     label: "Platform",
     links: [
       ["Overview", "/platform"],
+      ["Features", "/features"],
+      ["Integrations", "/integrations"],
       ["Fleet management", "/platform/fleet-management"],
       ["Campaign orchestration", "/platform/orchestration"],
       ["Execution safety", "/platform/execution-safety"],
@@ -199,15 +201,17 @@ export function MarketingFooter() {
             </span>
           </Link>
           <p>
-            Infrastructure operations.
+            Maintain any infrastructure.
             <br />
-            Under control.
+            With confidence.
           </p>
         </div>
         <div className="footer-links">
           <div>
             <h2>Platform</h2>
             <Link href="/platform">Overview</Link>
+            <Link href="/features">Features</Link>
+            <Link href="/integrations">Integrations</Link>
             <Link href="/platform/fleet-management">Fleet management</Link>
             <Link href="/platform/orchestration">Campaigns</Link>
             <Link href="/platform/execution-safety">Execution safety</Link>

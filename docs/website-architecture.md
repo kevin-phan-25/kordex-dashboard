@@ -12,6 +12,8 @@ The site uses the Next.js App Router, React Server Components for static marketi
 | ------------------------------------------ | ---------------------------------------------------------------------------- |
 | `/`                                        | Marketing homepage with an illustrative product view                         |
 | `/platform`, `/platform/[slug]`            | Overview and four structured capability pages                                |
+| `/features`                                | Feature catalog grouped by implementation and qualification status           |
+| `/integrations`                            | Provider, Kubernetes, Linux, and storage integration catalog                 |
 | `/editions`                                | Proposed free Community and commercial Enterprise product boundaries         |
 | `/solutions`, `/solutions/[slug]`          | Solutions overview and four audience/environment pages                       |
 | `/architecture`, `/security`, `/roadmap`   | Technical and product-maturity reference pages                               |
@@ -27,6 +29,8 @@ The site uses the Next.js App Router, React Server Components for static marketi
 
 Platform claims in `src/lib/content.ts`, security content, and roadmap items were checked against the core repository README, enterprise architecture, security model, implementation roadmap, and production upgrade requirements. Status labels intentionally distinguish implemented code from qualification evidence.
 
+Feature and integration claims are grouped in `src/lib/product-catalog.ts` and rendered by `CapabilityCatalog`. The catalog is descriptive only: registry presence does not qualify a target or authorize an operation. The current core compatibility record lists all Kubernetes distribution rows as Unverified. Debian/RHEL host and GKE provider-upgrade paths remain opt-in, disabled by default, and unqualified.
+
 The editions page presents Community/Enterprise as a proposed commercial architecture, not shipped builds or license enforcement. Safety, trust, recovery, and emergency operations are stated as shared product policy. Enterprise-only items are explicitly proposed; software licensing terms, prices, packages, and feature entitlements are not announced.
 
 The architecture content describes:
@@ -36,6 +40,16 @@ The architecture content describes:
 - Enrolled agent Ed25519 signatures over HTTPS and durable signed operation delivery.
 - Local operator checks and Kubernetes API reconciliation.
 - Customer-controlled infrastructure boundaries.
+
+The homepage source link goes to the public core repository. Public source availability is not presented as an open-source license grant.
+
+The standalone repository does not contain the authenticated operations console. The existing authenticated dashboard remains in the core repository and is not moved, proxied, or reimplemented here. WEB-001 adds public pages only; it preserves the core dashboard's `/api/auth/callback` and OIDC deployment boundary by not changing that application.
+
+`src/lib/product-catalog.ts` is the public-safe feature and integration catalog. It distinguishes implemented code from qualification, unverified distribution identity, and planned work. No target is shown as production-qualified without evidence.
+
+## Deployment boundary
+
+The public production URL returned HTTP 200 during the WEB-001 audit. The dashboard repository contains no tracked `vercel.json`, `.vercel` project link, Vercel CLI configuration, or deployment credential. A preview URL is therefore only reported after the branch push produces a verifiable Vercel deployment status; production aliases and DNS are not changed.
 
 The product tour contains no `fetch` or API client. It uses fictional organization, cluster, node, campaign, approval, operation, recovery, and audit values held in React state. Advancing the tour never records a real approval or sends an operation.
 

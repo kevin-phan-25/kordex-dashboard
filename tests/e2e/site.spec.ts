@@ -4,6 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 const routes = [
   "/",
   "/platform",
+  "/features",
+  "/integrations",
   "/editions",
   "/platform/fleet-management",
   "/platform/orchestration",
@@ -53,6 +55,27 @@ test("editions explain the shared safety rule and proposed commercial boundary",
     page.getByText("No pricing, trial, or orderable Enterprise package is published."),
   ).toBeVisible();
   await expect(page.getByText(/M3 remains NOT COMPLETE, with 0\/22/)).toBeVisible();
+});
+
+test("feature catalog separates implemented operations from qualification", async ({ page }) => {
+  await page.goto("/features");
+  await expect(
+    page.getByRole("heading", { name: "Coordinate change. Keep safety close." }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Operational core" })).toBeVisible();
+  await expect(page.getByText("IN QUALIFICATION", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/backend and local operator remain authoritative/)).toBeVisible();
+});
+
+test("integration catalog labels all distribution support status honestly", async ({ page }) => {
+  await page.goto("/integrations");
+  await expect(
+    page.getByRole("heading", { name: "Vendor-neutral by design. Evidence-led by default." }),
+  ).toBeVisible();
+  await expect(page.getByText("No Kubernetes distribution is currently qualified.")).toBeVisible();
+  await expect(page.getByText("Debian 13 Trixie", { exact: true })).toBeVisible();
+  await expect(page.getByText("RHEL 9.8 or later", { exact: true })).toBeVisible();
+  await expect(page.getByText("0/22 are accepted", { exact: false })).toBeVisible();
 });
 
 test("desktop and mobile navigation expose working links", async ({ page }, testInfo) => {
@@ -115,7 +138,7 @@ test("product tour walks an isolated simulated campaign without network calls", 
 }, testInfo) => {
   const externalRequests: string[] = [];
   page.on("request", (request) => {
-    if (request.url().startsWith("http") && !request.url().includes("127.0.0.1:3100"))
+    if (request.url().startsWith("http") && !request.url().includes("127.0.0.1:3111"))
       externalRequests.push(request.url());
   });
   await page.goto("/product-tour");
@@ -177,6 +200,8 @@ test("key public pages have no critical or serious axe violations", async ({ pag
     "/contact",
     "/product-tour",
     "/editions",
+    "/features",
+    "/integrations",
   ]) {
     await page.goto(route);
     const results = await new AxeBuilder({ page })
@@ -204,6 +229,8 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
     "/contact",
     "/product-tour",
     "/editions",
+    "/features",
+    "/integrations",
   ]) {
     await page.goto(route);
     const width = await page.evaluate(() => ({

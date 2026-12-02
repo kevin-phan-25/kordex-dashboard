@@ -7,6 +7,8 @@ const source = async (path) => readFile(new URL(`../${path}`, import.meta.url), 
 test("all required product routes are represented in the App Router", async () => {
   const fixed = [
     "platform",
+    "features",
+    "integrations",
     "solutions",
     "architecture",
     "security",
@@ -36,6 +38,21 @@ test("all required product routes are represented in the App Router", async () =
     "private-infrastructure",
   ])
     assert.ok(content.includes(`slug: "${slug}"`), `${slug} content exists`);
+});
+
+test("feature and integration catalogs distinguish implementation from qualification", async () => {
+  const catalog = await source("src/lib/product-catalog.ts");
+  const features = await source("src/app/features/page.tsx");
+  const integrations = await source("src/app/integrations/page.tsx");
+  assert.match(catalog, /Kubernetes cluster inventory/);
+  assert.match(catalog, /Debian 13 Trixie/);
+  assert.match(catalog, /RHEL 9\.8 or later/);
+  assert.match(catalog, /EKS · AKS/);
+  assert.match(catalog, /Proxmox · VMware · bare metal/);
+  assert.match(catalog, /"UNVERIFIED"/);
+  assert.match(features, /backend and local operator remain authoritative/);
+  assert.match(integrations, /No Kubernetes distribution is currently qualified/);
+  assert.match(integrations, /0\/22 are accepted/);
 });
 
 test("edition messaging keeps safety shared and commercial features proposed", async () => {

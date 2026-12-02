@@ -17,11 +17,12 @@ import {
   SectionHeading,
 } from "@/components/marketing";
 import { ProductScreenshotFrame, WorkflowTimeline } from "@/components/visuals";
+import { siteName } from "@/lib/site";
 
 export const metadata = {
-  title: "Infrastructure operations. Under control. | Kordex Fleet Platform",
+  title: `Maintain any infrastructure. With confidence. | ${siteName}`,
   description:
-    "Discover, coordinate, and govern infrastructure lifecycle operations across distributed environments with Kordex Fleet Platform.",
+    "Kordex is designed to coordinate infrastructure maintenance across Kubernetes, Linux hosts, data centers, and cloud environments, with local safety controls.",
   alternates: { canonical: "/" },
   openGraph: { url: "/" },
 };
@@ -33,23 +34,32 @@ export default function HomePage() {
         <div className="hero-copy">
           <Eyebrow>INFRASTRUCTURE LIFECYCLE ORCHESTRATION</Eyebrow>
           <h1>
-            Infrastructure operations.
+            Maintain any infrastructure.
             <br />
-            <span>Under control.</span>
+            <span>With confidence.</span>
           </h1>
           <p>
-            Discover, coordinate, and govern infrastructure lifecycle operations across distributed
-            environments with independent execution safeguards and verifiable operational outcomes.
+            Kordex is designed to coordinate complex maintenance across Kubernetes, Linux hosts,
+            data centers, and cloud environments. Current implementation and qualification are
+            reported separately for every operation path.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/platform">
               Explore the platform
               <ArrowRight size={16} />
             </Link>
-            <Link className="button button-secondary" href="/architecture">
-              Explore architecture
+            <Link className="button button-secondary" href="/docs">
+              View documentation
               <ArrowUpRight size={15} />
             </Link>
+          </div>
+          <div className="hero-resource-links">
+            <Link href="/product-tour">
+              Explore interactive demo <ArrowUpRight size={13} />
+            </Link>
+            <a href="https://github.com/kevin-phan-25/kordex" target="_blank" rel="noreferrer">
+              View source <ArrowUpRight size={13} />
+            </a>
           </div>
           <div className="hero-assurance">
             <span>

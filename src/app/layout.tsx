@@ -6,7 +6,7 @@ import { defaultDescription, siteName, siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Infrastructure operations. Under control.`,
+    default: `${siteName} | Maintain any infrastructure. With confidence.`,
     template: `%s | ${siteName}`,
   },
   description: defaultDescription,
@@ -15,20 +15,20 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName,
-    title: `${siteName} | Infrastructure operations. Under control.`,
+    title: `${siteName} | Maintain any infrastructure. With confidence.`,
     description: defaultDescription,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Kordex Fleet Platform — Infrastructure operations. Under control.",
+        alt: `${siteName} — Maintain any infrastructure. With confidence.`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | Infrastructure operations. Under control.`,
+    title: `${siteName} | Maintain any infrastructure. With confidence.`,
     description: defaultDescription,
     images: ["/opengraph-image"],
   },

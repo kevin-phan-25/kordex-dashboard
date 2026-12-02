@@ -1,6 +1,6 @@
 # Kordex Fleet Platform website
 
-The standalone enterprise website for Kordex Fleet Platform. This repository contains the public marketing site, product architecture and maturity content, searchable documentation summaries, and an isolated browser-only product tour. It does not contain the authenticated Kordex operations console and does not connect to live infrastructure.
+The standalone public website for Kordex Fleet Platform. This repository contains marketing, feature and integration catalogs, product architecture and maturity content, searchable documentation summaries, and an isolated browser-only product tour. It does not contain the authenticated Kordex operations console and does not connect to live infrastructure.
 
 ## Product accuracy
 
@@ -16,6 +16,7 @@ The adjacent `kordex` repository was inspected read-only as the product source o
 - Private networking, customer PKI and network-policy enforcement, disconnected installation, offline dependency closure, and production deployment still require deployment-specific evidence.
 - Agent requests use enrolled Ed25519 signatures over HTTPS. User OIDC identity and organization authorization are enforced by the management API. The Kubernetes operator retains local safety and recovery responsibilities.
 - The product tour uses fictional sample records and local state only. It sends no requests to Kordex services.
+- The homepage `View source` link points to the public Kordex repository; it does not claim an owner-approved open-source license.
 - The contact form does not claim delivery unless a configured contact endpoint returns a successful response.
 
 No customer metrics, testimonials, company details, or security certifications are claimed.
@@ -32,6 +33,7 @@ Copy `.env.example` to `.env.local` and set only the values used by this deploym
 | Variable                       | Purpose                                                | Default                      |
 | ------------------------------ | ------------------------------------------------------ | ---------------------------- |
 | `NEXT_PUBLIC_SITE_URL`         | Canonical site origin, metadata, and sitemap           | `http://localhost:3000`      |
+| `NEXT_PUBLIC_PRODUCT_NAME`     | Public product name in metadata and social cards       | `Kordex Fleet Platform`      |
 | `NEXT_PUBLIC_CONSOLE_URL`      | Existing console destination for the navigation action | `/product-tour` when unset   |
 | `NEXT_PUBLIC_DOCS_URL`         | Optional documentation destination override            | This site's `/docs`          |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional JSON POST endpoint for contact inquiries      | Unset; messages are not sent |
@@ -62,7 +64,7 @@ npm run build
 npm run test:e2e
 ```
 
-`test:e2e` builds the site and runs Playwright against the production server on port 3100 in desktop, tablet, and mobile Chromium viewports. Playwright's Chromium browser must be installed once with `npx playwright install chromium`.
+`test:e2e` builds the site and runs Playwright against the production server on port 3111 in desktop, tablet, and mobile Chromium viewports. It uses a dedicated port and starts its own server so it cannot accidentally verify a different Kordex checkout. Playwright's Chromium browser must be installed once with `npx playwright install chromium`.
 
 The E2E suite covers every requested public route, 404 handling, navigation, architecture selection, documentation search, the isolated product tour, contact submission behavior, canonical metadata and sitemap/robots endpoints, internal links, responsive horizontal overflow, and axe checks on key pages.
 
@@ -86,6 +88,17 @@ These are local verification results, not a deployment or certification claim.
 
 These local verification results do not change the M3 qualification status.
 
+### WEB-001 verification — 2026-12-02
+
+- `npm run format:check`, `npm run typecheck`, and `npm run lint` passed.
+- `npm test` passed all 6 content and product-boundary checks.
+- `npm audit` reported 0 vulnerabilities. The transitive `cross-spawn` advisory found during clean install was resolved in the lockfile; no direct dependency or package manifest change was needed.
+- `npm run test:e2e` built the production application and passed all 48 Playwright checks across desktop, tablet, and mobile Chromium viewports. The checks include all public routes, new Features and Integrations pages, internal links, navigation, demo isolation, metadata, responsive overflow, and axe WCAG 2.0/2.1/2.2 A/AA scans on nine key pages. Axe found no violations in those scanned states.
+- The E2E server uses port 3111 with reuse disabled. This avoids accidentally checking a stale server from the separate internal dashboard checkout.
+- No Vercel preview has been verified yet. The branch push may trigger the existing Git integration; deployment status must be checked after push. No production deployment or real-host qualification was performed.
+
+These checks establish frontend behavior for this branch only. They do not qualify infrastructure operations or change M3 status.
+
 ## Production build and deployment
 
 ```sh
@@ -94,15 +107,16 @@ npm run build
 npm run start -- --port 3000
 ```
 
-Deploy as a Node.js Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the real canonical HTTPS origin and set `NEXT_PUBLIC_CONSOLE_URL` only when an existing console URL is available. The safe unset fallback is `/product-tour`. A public contact destination is optional and must be configured before the form can deliver messages.
+Deploy as a Node.js Next.js application. The current production hostname is `https://kordex-dashboard.vercel.app/`; the production deployment and domain are not changed by this work. Set `NEXT_PUBLIC_SITE_URL` to the canonical HTTPS origin and set `NEXT_PUBLIC_CONSOLE_URL` only when an existing console URL is available. The safe unset fallback is `/product-tour`. A public contact destination is optional and must be configured before the form can deliver messages.
 
-The website is statically rendered where possible. It has no database, authentication system, or backend service. No production deployment has been performed by this project.
+The website is statically rendered where possible. It has no database, authentication system, or backend service. No Vercel project configuration or deployment credentials are stored in this repository. Feature-branch previews depend on the existing Vercel Git integration and must be verified from deployment checks after push.
 
 ## Architecture
 
 - `src/app/` — public routes, metadata, sitemap, robots, and Open Graph image.
 - `src/components/` — shared navigation, marketing patterns, architecture visualization, documentation browser, contact form, and sample product tour.
 - `src/lib/content.ts` — structured platform, solution, capability, and maturity content.
+- `src/lib/product-catalog.ts` — maintained feature and integration status catalog sourced from the core compatibility registry and implementation docs.
 - `src/app/globals.css` — design tokens, responsive layouts, and reduced-motion styling.
 - `tests/` — Node content checks and Playwright end-to-end/accessibility checks.
 - `docs/website-architecture.md` — route, component, and trust-boundary decisions.

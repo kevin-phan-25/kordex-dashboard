@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { siteName } from "@/lib/site";
 
-export const alt = "Kordex Fleet Platform — Infrastructure operations. Under control.";
+export const alt = `${siteName} — Maintain any infrastructure. With confidence.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,16 +57,16 @@ export default function OpenGraphImage() {
             letterSpacing: -2,
           }}
         >
-          <span>Infrastructure operations.</span>
-          <span style={{ color: "#94A3B8" }}>Under control.</span>
+          <span>Maintain any infrastructure.</span>
+          <span style={{ color: "#94A3B8" }}>With confidence.</span>
         </div>
-        <span style={{ color: "#94A3B8", fontSize: 19 }}>Discover. Coordinate. Govern.</span>
+        <span style={{ color: "#94A3B8", fontSize: 19 }}>Coordinate. Protect. Verify.</span>
       </div>
       <div
         style={{ display: "flex", alignItems: "center", gap: 14, color: "#64748B", fontSize: 13 }}
       >
         <span style={{ width: 32, height: 1, background: "#38BDF8" }} />
-        <span>KORDEX FLEET PLATFORM</span>
+        <span>{siteName.toUpperCase()}</span>
       </div>
     </div>,
     size,

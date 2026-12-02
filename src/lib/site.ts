@@ -2,6 +2,6 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:30
   /\/$/,
   "",
 );
-export const siteName = "Kordex Fleet Platform";
+export const siteName = process.env.NEXT_PUBLIC_PRODUCT_NAME || "Kordex Fleet Platform";
 export const defaultDescription =
-  "Discover, coordinate, and govern infrastructure lifecycle operations with Kordex Fleet Platform.";
+  "Maintain any infrastructure. With confidence. Kordex coordinates infrastructure lifecycle operations with safety controls close to the systems doing the work.";
