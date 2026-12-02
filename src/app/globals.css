@@ -462,19 +462,11 @@ a {
   color: var(--accent);
   display: flex;
   align-items: center;
-  gap: 10px;
   font-size: 10px;
   line-height: 1.4;
   letter-spacing: 0.16em;
   font-weight: 700;
   text-transform: uppercase;
-}
-.eyebrow-line {
-  width: 22px;
-  height: 1px;
-  display: inline-block;
-  background: currentColor;
-  opacity: 0.8;
 }
 .overline,
 .eyebrow-text {
