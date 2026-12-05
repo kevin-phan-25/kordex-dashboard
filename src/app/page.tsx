@@ -62,11 +62,11 @@ const capabilities = [
 ];
 
 const operatingSteps = [
-  ["01", "Discover", "Build a shared view of clusters, nodes, and reported state."],
-  ["02", "Plan", "Choose explicit targets and review the work before it is created."],
-  ["03", "Approve", "Require a separate authorized person to approve the campaign."],
-  ["04", "Execute", "Deliver signed work while local safeguards can stop unsafe changes."],
-  ["05", "Verify", "Follow operation status, blockers, and recovery through a durable record."],
+  ["Discover", "Build a shared view of clusters, nodes, and reported state."],
+  ["Plan", "Choose explicit targets and review the work before it is created."],
+  ["Approve", "Require a separate authorized person to approve the campaign."],
+  ["Execute", "Deliver signed work while local safeguards can stop unsafe changes."],
+  ["Verify", "Follow operation status, blockers, and recovery through a durable record."],
 ];
 
 export default function HomePage() {
@@ -134,7 +134,6 @@ export default function HomePage() {
           </div>
           <div className="home-v2-problem-grid">
             <article>
-              <span className="home-v2-card-index">01</span>
               <h3>Cluster and node context is fragmented</h3>
               <p>
                 Teams piece together fleet identity, freshness, readiness, and workload state across
@@ -142,7 +141,6 @@ export default function HomePage() {
               </p>
             </article>
             <article>
-              <span className="home-v2-card-index">02</span>
               <h3>Ad-hoc maintenance carries avoidable risk</h3>
               <p>
                 Target selection, sequencing, local policy, and recovery checks are easy to miss in
@@ -150,7 +148,6 @@ export default function HomePage() {
               </p>
             </article>
             <article>
-              <span className="home-v2-card-index">03</span>
               <h3>Decisions lose their history</h3>
               <p>
                 Approval and execution records should answer who authorized work, what ran, and what
@@ -172,9 +169,8 @@ export default function HomePage() {
             </p>
           </div>
           <ol className="operating-loop-list">
-            {operatingSteps.map(([number, title, text], index) => (
-              <li key={number}>
-                <span className="operating-loop-number">{number}</span>
+            {operatingSteps.map(([title, text], index) => (
+              <li key={title}>
                 <div className="operating-loop-marker" aria-hidden="true">
                   {index === 0 ? (
                     <Network size={18} />

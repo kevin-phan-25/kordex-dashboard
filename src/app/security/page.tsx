@@ -105,7 +105,6 @@ export default function SecurityPage() {
           />
           <div className="security-boundary-map">
             <div className="security-boundary-item">
-              <span className="boundary-number">01</span>
               <KeyRound size={17} />
               <b>Human user</b>
               <small>Configured OIDC identity</small>
@@ -116,7 +115,6 @@ export default function SecurityPage() {
               <ArrowRight size={14} />
             </div>
             <div className="security-boundary-item">
-              <span className="boundary-number">02</span>
               <LockKeyhole size={17} />
               <b>Management API</b>
               <small>Organization role authorization</small>
@@ -127,7 +125,6 @@ export default function SecurityPage() {
               <ArrowRight size={14} />
             </div>
             <div className="security-boundary-item">
-              <span className="boundary-number">03</span>
               <Fingerprint size={17} />
               <b>Agent identity</b>
               <small>Enrolled Ed25519 key</small>
@@ -138,7 +135,6 @@ export default function SecurityPage() {
               <ArrowRight size={14} />
             </div>
             <div className="security-boundary-item">
-              <span className="boundary-number">04</span>
               <ShieldCheck size={17} />
               <b>Operator & cluster</b>
               <small>Kubernetes API authorization</small>

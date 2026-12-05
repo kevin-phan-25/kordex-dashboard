@@ -63,12 +63,11 @@ export default function AboutPage() {
             description="These principles shape how Kordex represents capabilities, authorizes operations, and reports outcomes."
           />
           <div className="principles-grid">
-            {principles.map(({ icon: Icon, title, body }, index) => (
+            {principles.map(({ icon: Icon, title, body }) => (
               <article key={title}>
                 <span className="principle-icon">
                   <Icon size={19} />
                 </span>
-                <span className="principle-number">0{index + 1}</span>
                 <h2>{title}</h2>
                 <p>{body}</p>
               </article>

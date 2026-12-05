@@ -43,7 +43,6 @@ export default function ArchitecturePage() {
           />
           <div className="data-flow-list">
             <article>
-              <span>01</span>
               <div>
                 <h3>Authenticated user access</h3>
                 <p>
@@ -55,7 +54,6 @@ export default function ArchitecturePage() {
               <KeyRound size={18} />
             </article>
             <article>
-              <span>02</span>
               <div>
                 <h3>Agent reports and operation delivery</h3>
                 <p>
@@ -69,7 +67,6 @@ export default function ArchitecturePage() {
               <Fingerprint size={18} />
             </article>
             <article>
-              <span>03</span>
               <div>
                 <h3>Durable coordination state</h3>
                 <p>
@@ -81,7 +78,6 @@ export default function ArchitecturePage() {
               <Database size={18} />
             </article>
             <article>
-              <span>04</span>
               <div>
                 <h3>Local reconciliation and safety</h3>
                 <p>
@@ -94,7 +90,6 @@ export default function ArchitecturePage() {
               <ShieldCheck size={18} />
             </article>
             <article>
-              <span>05</span>
               <div>
                 <h3>Customer-controlled infrastructure</h3>
                 <p>

@@ -461,7 +461,6 @@ export function WorkflowTimeline({ compact = false }: { compact?: boolean }) {
                 <Icon size={17} />
               </span>
               <span className="workflow-step-content">
-                <span className="workflow-number">0{i + 1} / 05</span>
                 <span className="workflow-step-title">{step.title}</span>
                 <span className="workflow-step-text">{step.text}</span>
               </span>
@@ -470,7 +469,6 @@ export function WorkflowTimeline({ compact = false }: { compact?: boolean }) {
         })}
       </div>
       <div className="workflow-detail-panel" aria-live="polite">
-        <span>STAGE 0{active + 1} / 05</span>
         <b>{workflowSteps[active].title}</b>
         <p>{workflowSteps[active].detail}</p>
       </div>

@@ -196,9 +196,8 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
           <p>{page.summary}</p>
         </div>
         <div className="detail-section-list">
-          {page.sections.map((section, i) => (
+          {page.sections.map((section) => (
             <article className="detail-section" key={section.title}>
-              <span className="detail-index">0{i + 1}</span>
               <div>
                 <h2>{section.title}</h2>
                 <p>{section.body}</p>

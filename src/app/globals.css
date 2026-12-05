@@ -462,17 +462,9 @@ a {
 }
 .detail-section {
   display: grid;
-  grid-template-columns: 65px 1fr;
-  gap: 21px;
+  grid-template-columns: 1fr;
   padding: 27px 0 35px;
   border-bottom: 1px solid var(--border-soft);
-}
-.detail-index {
-  padding-top: 3px;
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  font-weight: 700;
 }
 .detail-section h2 {
   margin: 0 0 10px;
@@ -761,14 +753,6 @@ a {
   color: var(--accent);
   background: rgba(56, 189, 248, 0.07);
 }
-.workflow-number {
-  display: block;
-  margin-top: 11px;
-  color: var(--muted-text);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-}
 .workflow-step-title {
   display: block;
   margin: 4px 0 5px;
@@ -787,13 +771,6 @@ a {
   padding: 12px 14px;
   border-left: 2px solid var(--accent);
   background: rgba(56, 189, 248, 0.045);
-}
-.workflow-detail-panel > span {
-  display: block;
-  color: var(--accent);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  font-weight: 700;
 }
 .workflow-detail-panel > b {
   display: block;
@@ -838,19 +815,11 @@ a {
 }
 .workflow-timeline.compact .workflow-marker {
   z-index: 1;
-  grid-row: span 2;
   width: 27px;
   height: 27px;
 }
-.workflow-timeline.compact .workflow-number {
-  margin: 0;
-  align-self: end;
-}
 .workflow-timeline.compact .workflow-step-title {
   margin: 2px 0;
-}
-.workflow-timeline.compact .workflow-step-text {
-  grid-column: 2;
 }
 .workflow-interactive.compact .workflow-detail-panel {
   margin-left: 31px;
@@ -1992,16 +1961,11 @@ a {
 }
 .data-flow-list article {
   display: grid;
-  grid-template-columns: 38px 1fr 26px;
+  grid-template-columns: minmax(0, 1fr) 26px;
   align-items: start;
   gap: 15px;
   padding: 22px 8px;
   border-bottom: 1px solid var(--border-soft);
-}
-.data-flow-list article > span:first-child {
-  color: var(--accent);
-  padding-top: 4px;
-  font-size: 10px;
 }
 .data-flow-list article > svg {
   margin-top: 3px;
@@ -2231,13 +2195,6 @@ a {
   color: var(--muted-text);
   font-size: 8px;
   line-height: 1.5;
-}
-.boundary-number {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #a3b4c7;
-  font-size: 8px;
 }
 .boundary-arrow {
   display: flex;
@@ -3066,15 +3023,8 @@ a {
   color: var(--accent);
   background: rgba(56, 189, 248, 0.06);
 }
-.principle-number {
-  position: absolute;
-  top: 22px;
-  right: 20px;
-  color: #a3b4c7;
-  font-size: 8px;
-}
 .principles-grid h2 {
-  margin: 18px 0 7px;
+  margin: 12px 0 7px;
   font-size: 14px;
   font-weight: 620;
 }
@@ -5984,12 +5934,6 @@ a {
   border-radius: 10px;
   background: #101b2a;
 }
-.home-v2-card-index {
-  color: #6ec7e8;
-  font-size: 11px;
-  font-weight: 720;
-  letter-spacing: 0.09em;
-}
 .home-v2-problem-grid h3,
 .home-v2-capability-grid h3,
 .home-v2-deploy-grid h3 {
@@ -5999,6 +5943,9 @@ a {
   font-weight: 590;
   letter-spacing: -0.025em;
   line-height: 1.35;
+}
+.home-v2-problem-grid h3 {
+  margin-top: 0;
 }
 .home-v2-problem-grid p,
 .home-v2-capability-grid p,
@@ -6033,14 +5980,6 @@ a {
   content: "";
   background: #34465a;
   transform: translateX(100%);
-}
-.operating-loop-number {
-  display: block;
-  margin-bottom: 13px;
-  color: #8494a6;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
 }
 .operating-loop-marker {
   position: relative;
@@ -6478,7 +6417,7 @@ a {
     padding: 21px;
   }
   .home-v2-problem-grid h3 {
-    margin-top: 14px;
+    margin-top: 0;
   }
   .home-v2-heading-row {
     align-items: flex-start;
@@ -6506,19 +6445,13 @@ a {
     column-gap: 13px;
     padding: 0;
   }
-  .operating-loop-number {
-    grid-column: 1;
-    margin: 0 0 4px;
-  }
   .operating-loop-marker {
     grid-column: 1;
-    grid-row: 2;
     width: 40px;
     height: 40px;
   }
   .operating-loop-list li > div:last-child {
     grid-column: 2;
-    grid-row: 1 / span 2;
     align-self: center;
   }
   .operating-loop-list h3 {
