@@ -2,6 +2,7 @@ import { ArrowUpRight, BookOpen, Boxes, MessagesSquare, ShieldCheck } from "luci
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { Eyebrow, PageHero } from "@/components/marketing";
+import { contactEmail } from "@/lib/contact";
 
 export const metadata = {
   title: "Contact",
@@ -29,7 +30,6 @@ const topics = [
 ];
 
 export default function ContactPage() {
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
   return (
@@ -75,9 +75,7 @@ export default function ContactPage() {
           <div className="contact-config-note">
             {contactEndpoint
               ? "Your inquiry is sent through the configured contact service."
-              : contactEmail
-                ? "Submitting opens your default email application. Send the prepared message there to complete your inquiry."
-                : "Contact delivery is not configured yet. Set NEXT_PUBLIC_CONTACT_ENDPOINT or NEXT_PUBLIC_CONTACT_EMAIL before inviting visitors to submit."}
+              : "Submitting opens your default email application. Send the prepared message there to complete your inquiry."}
           </div>
           {contactEmail && (
             <p className="contact-direct-email">

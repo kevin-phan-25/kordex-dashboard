@@ -2,10 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { contactEmail } from "@/lib/contact";
 
 export function ContactForm() {
   const [state, setState] = useState<
-    "idle" | "sending" | "sent" | "failed" | "handoff" | "unconfigured"
+    "idle" | "sending" | "sent" | "failed" | "handoff"
   >("idle");
   const [notice, setNotice] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -14,12 +15,6 @@ export function ContactForm() {
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form).entries());
     if (!endpoint) {
-      const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
-      if (!contactEmail) {
-        setState("unconfigured");
-        setNotice("No contact destination is configured. Your message was not sent.");
-        return;
-      }
       const subject = `Kordex ${String(values.inquiry)} request`;
       const body = [
         `Name: ${String(values.name)}`,
