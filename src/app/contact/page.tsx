@@ -29,6 +29,9 @@ const topics = [
 ];
 
 export default function ContactPage() {
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+  const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+
   return (
     <>
       <PageHero
@@ -66,13 +69,21 @@ export default function ContactPage() {
           <div>
             <Eyebrow>GET IN TOUCH</Eyebrow>
             <h2>Send an inquiry</h2>
-            <p>We only report success if the configured contact service confirms it.</p>
+            <p>Share what you want to evaluate. We will make the delivery method clear.</p>
           </div>
           <ContactForm />
           <div className="contact-config-note">
-            Form delivery requires <code>NEXT_PUBLIC_CONTACT_ENDPOINT</code>. With no endpoint
-            configured, the form reports that your message was not sent.
+            {contactEndpoint
+              ? "Your inquiry is sent through the configured contact service."
+              : contactEmail
+                ? "Submitting opens your default email application. Send the prepared message there to complete your inquiry."
+                : "Contact delivery is not configured yet. Set NEXT_PUBLIC_CONTACT_ENDPOINT or NEXT_PUBLIC_CONTACT_EMAIL before inviting visitors to submit."}
           </div>
+          {contactEmail && (
+            <p className="contact-direct-email">
+              Prefer email? <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+            </p>
+          )}
         </div>
       </section>
     </>

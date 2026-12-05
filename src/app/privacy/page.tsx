@@ -28,10 +28,12 @@ export default function PrivacyPage() {
         <section>
           <h2>Contact form</h2>
           <p>
-            The contact form does not send or store a message unless{" "}
-            <code>NEXT_PUBLIC_CONTACT_ENDPOINT</code> is configured. When configured, submitted
-            name, email, inquiry type, and message are sent as JSON to that endpoint. The endpoint
-            operator determines how submitted information is handled and retained.
+            With <code>NEXT_PUBLIC_CONTACT_ENDPOINT</code> configured, the form sends the submitted
+            name, email, inquiry type, and message as JSON to that endpoint. With only{" "}
+            <code>NEXT_PUBLIC_CONTACT_EMAIL</code> configured, submission opens a prepared message
+            in the visitor&apos;s email application; the visitor sends it themselves. The website
+            does not receive that email. The endpoint operator and visitor&apos;s email provider
+            determine how submitted information is handled and retained.
           </p>
           <p>
             Do not submit credentials, private keys, enrollment tokens, or sensitive infrastructure

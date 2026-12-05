@@ -31,9 +31,10 @@ Copy `.env.example` to `.env.local` and set only the values used by this deploym
 
 | Variable                       | Purpose                                       | Default                      |
 | ------------------------------ | --------------------------------------------- | ---------------------------- |
-| `NEXT_PUBLIC_SITE_URL`         | Canonical site origin, metadata, and sitemap  | `http://localhost:3000`      |
+| `NEXT_PUBLIC_SITE_URL`         | Canonical site origin, metadata, and sitemap  | Production website URL       |
 | `NEXT_PUBLIC_DOCS_URL`         | Optional documentation destination override   | This site's `/docs`          |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional JSON POST endpoint for contact forms | Unset; messages are not sent |
+| `NEXT_PUBLIC_CONTACT_EMAIL`    | Optional mailto fallback for contact forms    | Unset                        |
 
 The contact integration must accept JSON `{ "name", "email", "inquiry", "message" }` and return a 2xx status for success. Configure it only with a reviewed endpoint and update the privacy disclosure for its actual handling and retention. Do not add credentials, signing keys, OIDC secrets, enrollment tokens, or private certificates to public environment variables.
 
@@ -93,7 +94,7 @@ npm run build
 npm run start -- --port 3000
 ```
 
-Deploy as a Node.js Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the real canonical HTTPS origin. The marketing site links to its isolated sample tour, never to an unconfigured authenticated console. A public contact destination is optional and must be configured with `NEXT_PUBLIC_CONTACT_ENDPOINT` before the form can deliver messages.
+Deploy as a Node.js Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the real canonical HTTPS origin; production defaults to `https://kordex-dashboard.vercel.app` if the variable is missing or set to localhost. The marketing site links to its isolated sample tour, never to an unconfigured authenticated console. Configure `NEXT_PUBLIC_CONTACT_ENDPOINT` for direct form delivery or `NEXT_PUBLIC_CONTACT_EMAIL` for a mailto handoff.
 
 The website is statically rendered where possible. It has no database, authentication system, or backend service. No production deployment has been performed by this project.
 
@@ -113,6 +114,6 @@ The interactive architecture map describes distinct console/API, agent, inbox, o
 
 - The dashboard-style marketing visual is an illustrative interface, not a captured production screenshot. The core dashboard has no supplied public screenshot asset or authenticated screenshot state.
 - Documentation topics summarize verified repository docs and link to their source. This is not a replacement for version-specific deployment runbooks or the OpenAPI specification.
-- The contact form has no delivery backend until `NEXT_PUBLIC_CONTACT_ENDPOINT` is configured.
+- The contact form has no delivery backend until `NEXT_PUBLIC_CONTACT_ENDPOINT` is configured. `NEXT_PUBLIC_CONTACT_EMAIL` opens a prepared message in the visitor's mail app; the visitor must send it.
 - Hosting, TLS termination, ingress policy, contact endpoint privacy, and production deployment remain the deployer's responsibility.
 - The public site does not change or integrate the existing core authentication middleware.

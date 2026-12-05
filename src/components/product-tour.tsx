@@ -47,21 +47,21 @@ const menu: { label: View; icon: typeof Layers3 }[] = [
 ];
 const clusters = [
   {
-    name: "production-east",
+    name: "example-east-01",
     version: "Kubernetes 1.30.4",
     nodes: 4,
     site: "East region",
     status: "Healthy",
   },
   {
-    name: "production-west",
+    name: "example-west-02",
     version: "Kubernetes 1.29.8",
     nodes: 3,
     site: "West region",
     status: "Healthy",
   },
   {
-    name: "staging-east",
+    name: "example-stage-01",
     version: "Kubernetes 1.30.2",
     nodes: 2,
     site: "East region",
@@ -71,7 +71,7 @@ const clusters = [
 const nodes = [
   {
     name: "worker-01",
-    cluster: "production-east",
+    cluster: "example-east-01",
     role: "Worker",
     os: "Ubuntu 24.04",
     lastSeen: "2 min ago",
@@ -79,7 +79,7 @@ const nodes = [
   },
   {
     name: "worker-02",
-    cluster: "production-east",
+    cluster: "example-east-01",
     role: "Worker",
     os: "Ubuntu 24.04",
     lastSeen: "3 min ago",
@@ -87,7 +87,7 @@ const nodes = [
   },
   {
     name: "worker-03",
-    cluster: "production-west",
+    cluster: "example-west-02",
     role: "Worker",
     os: "Ubuntu 22.04",
     lastSeen: "4 min ago",
@@ -95,7 +95,7 @@ const nodes = [
   },
   {
     name: "control-plane-01",
-    cluster: "production-east",
+    cluster: "example-east-01",
     role: "Control plane",
     os: "Ubuntu 24.04",
     lastSeen: "2 min ago",
@@ -103,7 +103,7 @@ const nodes = [
   },
   {
     name: "worker-04",
-    cluster: "staging-east",
+    cluster: "example-stage-01",
     role: "Worker",
     os: "Ubuntu 22.04",
     lastSeen: "1 hr ago",
@@ -249,7 +249,7 @@ export function ProductTour() {
           </Link>
           <div className="demo-org-switch">
             <span>ACTIVE ORGANIZATION</span>
-            <b>Acme Infrastructure</b>
+            <b>Example Infrastructure</b>
             <ChevronDown size={14} />
           </div>
           <span className="demo-nav-title">OPERATIONS</span>
@@ -297,7 +297,7 @@ export function ProductTour() {
               <ChevronDown size={16} />
             </button>
             <div className="demo-crumb">
-              Acme Infrastructure <ChevronRight size={13} />
+              Example Infrastructure <ChevronRight size={13} />
               {titles[view]}
             </div>
             <div className="demo-top-actions">
@@ -314,7 +314,7 @@ export function ProductTour() {
                 SAMPLE ENVIRONMENT <span>/</span> {view.toUpperCase()}
               </span>
               <h1>{titles[view]}</h1>
-              <p>Infrastructure inventory and operational activity for Acme Infrastructure.</p>
+              <p>Infrastructure inventory and operational activity for Example Infrastructure.</p>
             </div>
             <button className="demo-time-filter">
               Last 24 hours <ChevronDown size={14} />
@@ -386,7 +386,7 @@ export function ProductTour() {
                       </div>
                       <div>
                         <b>Linux maintenance demonstration</b>
-                        <span>production-east · 3 workers</span>
+                        <span>example-east-01 · 3 workers</span>
                         <small>
                           <Clock3 size={12} />
                           {phase === 0
@@ -538,7 +538,7 @@ export function ProductTour() {
                       <Network size={14} />
                       TARGET CLUSTER
                     </span>
-                    <b>production-east</b>
+                    <b>example-east-01</b>
                     <span>
                       <Server size={14} />
                       TARGET NODES
@@ -573,7 +573,7 @@ export function ProductTour() {
                     </div>
                     <div>
                       <span>Targets</span>
-                      <b>3 worker nodes · production-east</b>
+                      <b>3 worker nodes · example-east-01</b>
                     </div>
                     <div>
                       <span>Current state</span>
@@ -760,7 +760,7 @@ export function ProductTour() {
                     <AuditRow
                       icon={Network}
                       title="Inventory report received"
-                      text="production-east · agent heartbeat · sample event"
+                      text="example-east-01 · agent heartbeat · sample event"
                       time="09:10:06"
                     />
                     {phase >= 1 && (
@@ -799,7 +799,7 @@ export function ProductTour() {
           </div>
           <footer className="demo-footer">
             <span>
-              Acme Infrastructure <span>·</span> Demo organization
+              Example Infrastructure <span>·</span> Demo organization
             </span>
             <span>
               <LockKeyhole size={12} />

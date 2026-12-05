@@ -4,20 +4,37 @@ import { FormEvent, useState } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 
 export function ContactForm() {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "unconfigured">(
-    "idle",
-  );
+  const [state, setState] = useState<
+    "idle" | "sending" | "sent" | "failed" | "handoff" | "unconfigured"
+  >("idle");
   const [notice, setNotice] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-    if (!endpoint) {
-      setState("unconfigured");
-      setNotice("No contact endpoint is configured. Your message was not sent.");
-      return;
-    }
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form).entries());
+    if (!endpoint) {
+      const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+      if (!contactEmail) {
+        setState("unconfigured");
+        setNotice("No contact destination is configured. Your message was not sent.");
+        return;
+      }
+      const subject = `Kordex ${String(values.inquiry)} request`;
+      const body = [
+        `Name: ${String(values.name)}`,
+        `Work email: ${String(values.email)}`,
+        `Inquiry: ${String(values.inquiry)}`,
+        "",
+        String(values.message),
+      ].join("\n");
+      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setState("handoff");
+      setNotice(
+        "Your email app should open with this request. Send the email there to contact Kordex.",
+      );
+      return;
+    }
     setState("sending");
     setNotice("");
     try {

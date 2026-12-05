@@ -2948,6 +2948,9 @@ a {
 .form-notice.sent svg {
   color: var(--success);
 }
+.form-notice.handoff svg {
+  color: var(--accent);
+}
 .form-notice.failed svg,
 .form-notice.unconfigured svg {
   color: var(--warning);
@@ -2963,6 +2966,17 @@ a {
 .contact-config-note code {
   color: #a9bfd2;
   font-size: 8px;
+}
+.contact-direct-email {
+  margin: 10px 0 0;
+  color: #b7c5d3;
+  font-size: 12px;
+}
+.contact-direct-email a {
+  color: #83d5f3;
+  text-decoration: underline;
+  text-decoration-color: rgba(131, 213, 243, 0.45);
+  text-underline-offset: 3px;
 }
 .spin {
   animation: spin 1.3s linear infinite;

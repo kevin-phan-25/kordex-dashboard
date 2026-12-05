@@ -41,7 +41,7 @@ The product tour contains no `fetch` or API client. It uses fictional organizati
 
 ## Contact delivery
 
-When `NEXT_PUBLIC_CONTACT_ENDPOINT` is unset, submit produces an explicit “not sent” state. When configured, the browser posts a JSON object with the documented fields and reports success only for a successful HTTP response. The endpoint's service, privacy, validation, and retention behavior must be reviewed and documented by the deployer.
+When `NEXT_PUBLIC_CONTACT_ENDPOINT` is configured, the browser posts a JSON object with the documented fields and reports success only for a successful HTTP response. If no endpoint is configured but `NEXT_PUBLIC_CONTACT_EMAIL` is, submit opens a prepared message in the visitor's email application and asks them to send it. If neither destination is configured, the form clearly reports that the message was not sent. The endpoint's service, privacy, validation, and retention behavior must be reviewed and documented by the deployer.
 
 ## Rendering, SEO, and accessibility
 
