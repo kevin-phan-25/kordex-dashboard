@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import {
-  Activity,
   ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
@@ -20,6 +19,7 @@ import {
   Layers3,
   LockKeyhole,
   Network,
+  Server,
   ShieldCheck,
   Workflow,
 } from "lucide-react";
@@ -50,6 +50,7 @@ export function ProductScreenshotFrame() {
   return (
     <div
       className="product-frame"
+      role="img"
       aria-label="Illustrative product interface with fictional sample infrastructure"
     >
       <div className="product-frame-top">
@@ -58,7 +59,7 @@ export function ProductScreenshotFrame() {
           <i />
           <i />
         </div>
-        <span>console.kordex / overview</span>
+        <span>KORDEX SAMPLE / OVERVIEW</span>
         <span className="frame-secure">
           <LockKeyhole size={11} />
           ORGANIZATION SCOPED
@@ -75,8 +76,8 @@ export function ProductScreenshotFrame() {
             <b>KORDEX</b>
           </div>
           <div className="product-org">
-            <span className="tiny-label">ORGANIZATION</span>
-            <b>Acme Infrastructure</b>
+            <span className="tiny-label">SAMPLE ORGANIZATION</span>
+            <b>Example Infrastructure</b>
             <ChevronRight size={13} />
           </div>
           <div className="product-menu-label">WORKSPACE</div>
@@ -86,25 +87,29 @@ export function ProductScreenshotFrame() {
           </div>
           <div className="product-menu-item">
             <Network size={15} />
-            Fleet
+            Clusters
+          </div>
+          <div className="product-menu-item">
+            <Server size={15} />
+            Nodes
+          </div>
+          <div className="product-menu-item">
+            <Boxes size={15} />
+            Workloads
           </div>
           <div className="product-menu-item">
             <Workflow size={15} />
-            Campaigns
-          </div>
-          <div className="product-menu-item">
-            <Activity size={15} />
-            Audit
+            Maintenance
           </div>
           <div className="sidebar-bottom">
             <span className="tiny-label">CONTROL PLANE</span>
-            <StatusBadge>Connected</StatusBadge>
+            <StatusBadge tone="gray">Sample status</StatusBadge>
           </div>
         </aside>
         <div className="product-content">
           <div className="product-heading">
             <div>
-              <span className="tiny-label">TUESDAY, NOVEMBER 17 · SAMPLE VIEW</span>
+              <span className="tiny-label">SAMPLE DATA · EXAMPLE ENVIRONMENT</span>
               <h3>Fleet overview</h3>
               <p>Operational context across your registered infrastructure.</p>
             </div>
@@ -155,19 +160,19 @@ export function ProductScreenshotFrame() {
                   <span>STATUS</span>
                 </div>
                 <div className="frame-row">
-                  <b>prod-east-01</b>
+                  <b>example-east-01</b>
                   <span>Kubernetes 1.30</span>
                   <span>6</span>
                   <StatusBadge>Healthy</StatusBadge>
                 </div>
                 <div className="frame-row">
-                  <b>prod-west-02</b>
+                  <b>example-west-02</b>
                   <span>Kubernetes 1.29</span>
                   <span>4</span>
                   <StatusBadge>Healthy</StatusBadge>
                 </div>
                 <div className="frame-row">
-                  <b>stage-east-01</b>
+                  <b>example-stage-01</b>
                   <span>Reported · 2h ago</span>
                   <span>2</span>
                   <StatusBadge>Stale</StatusBadge>
@@ -188,7 +193,7 @@ export function ProductScreenshotFrame() {
                 </div>
                 <div>
                   <b>Worker maintenance · east</b>
-                  <span>prod-east-01 · 2 targets</span>
+                  <span>example-east-01 · 2 targets</span>
                   <small>
                     <Clock3 size={11} />
                     Awaiting independent approval
@@ -212,7 +217,7 @@ export function ProductScreenshotFrame() {
                 </div>
                 <div>
                   <b>Inventory received</b>
-                  <span>Agent report · prod-west-02</span>
+                  <span>Agent report · example-west-02</span>
                 </div>
                 <time>09:18</time>
               </div>
@@ -220,7 +225,7 @@ export function ProductScreenshotFrame() {
           </div>
           <div className="sample-caption">
             <CircleAlert size={12} />
-            Illustrative interface with fictional sample data. Not a live customer system.
+            SAMPLE / ILLUSTRATIVE · Fictional data. Not connected to a live system.
           </div>
         </div>
       </div>

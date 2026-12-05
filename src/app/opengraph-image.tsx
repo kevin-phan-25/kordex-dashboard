@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kordex Fleet Platform — Infrastructure operations. Under control.";
+export const alt = "Kordex — One control plane for clusters, nodes, and maintenance.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <span style={{ color: "#38BDF8", fontSize: 14, letterSpacing: 3 }}>
-          INFRASTRUCTURE LIFECYCLE ORCHESTRATION
+          CLUSTERS · NODES · MAINTENANCE
         </span>
         <div
           style={{
@@ -56,10 +56,11 @@ export default function OpenGraphImage() {
             letterSpacing: -2,
           }}
         >
-          <span>Infrastructure operations.</span>
-          <span style={{ color: "#94A3B8" }}>Under control.</span>
+          <span>One control plane for</span>
+          <span style={{ color: "#94A3B8" }}>clusters, nodes,</span>
+          <span style={{ color: "#94A3B8" }}>and maintenance.</span>
         </div>
-        <span style={{ color: "#94A3B8", fontSize: 19 }}>Discover. Coordinate. Govern.</span>
+        <span style={{ color: "#94A3B8", fontSize: 19 }}>Plan. Approve. Execute. Verify.</span>
       </div>
       <div
         style={{ display: "flex", alignItems: "center", gap: 14, color: "#64748B", fontSize: 13 }}

@@ -29,12 +29,11 @@ No customer metrics, testimonials, company details, or security certifications a
 
 Copy `.env.example` to `.env.local` and set only the values used by this deployment.
 
-| Variable                       | Purpose                                                | Default                      |
-| ------------------------------ | ------------------------------------------------------ | ---------------------------- |
-| `NEXT_PUBLIC_SITE_URL`         | Canonical site origin, metadata, and sitemap           | `http://localhost:3000`      |
-| `NEXT_PUBLIC_CONSOLE_URL`      | Existing console destination for the navigation action | `/product-tour` when unset   |
-| `NEXT_PUBLIC_DOCS_URL`         | Optional documentation destination override            | This site's `/docs`          |
-| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional JSON POST endpoint for contact inquiries      | Unset; messages are not sent |
+| Variable                       | Purpose                                       | Default                      |
+| ------------------------------ | --------------------------------------------- | ---------------------------- |
+| `NEXT_PUBLIC_SITE_URL`         | Canonical site origin, metadata, and sitemap  | `http://localhost:3000`      |
+| `NEXT_PUBLIC_DOCS_URL`         | Optional documentation destination override   | This site's `/docs`          |
+| `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional JSON POST endpoint for contact forms | Unset; messages are not sent |
 
 The contact integration must accept JSON `{ "name", "email", "inquiry", "message" }` and return a 2xx status for success. Configure it only with a reviewed endpoint and update the privacy disclosure for its actual handling and retention. Do not add credentials, signing keys, OIDC secrets, enrollment tokens, or private certificates to public environment variables.
 
@@ -94,7 +93,7 @@ npm run build
 npm run start -- --port 3000
 ```
 
-Deploy as a Node.js Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the real canonical HTTPS origin and set `NEXT_PUBLIC_CONSOLE_URL` only when an existing console URL is available. The safe unset fallback is `/product-tour`. A public contact destination is optional and must be configured before the form can deliver messages.
+Deploy as a Node.js Next.js application. Set `NEXT_PUBLIC_SITE_URL` to the real canonical HTTPS origin. The marketing site links to its isolated sample tour, never to an unconfigured authenticated console. A public contact destination is optional and must be configured with `NEXT_PUBLIC_CONTACT_ENDPOINT` before the form can deliver messages.
 
 The website is statically rendered where possible. It has no database, authentication system, or backend service. No production deployment has been performed by this project.
 

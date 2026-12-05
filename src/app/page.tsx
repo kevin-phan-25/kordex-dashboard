@@ -2,406 +2,365 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  Boxes,
   Check,
   CircleAlert,
   Fingerprint,
   LockKeyhole,
+  Network,
+  Server,
   ShieldCheck,
+  Waypoints,
   Workflow,
 } from "lucide-react";
-import {
-  ArchitectureSection,
-  CallToAction,
-  CapabilityGrid,
-  Eyebrow,
-  SectionHeading,
-} from "@/components/marketing";
-import { ProductScreenshotFrame, WorkflowTimeline } from "@/components/visuals";
+import { ProductScreenshotFrame } from "@/components/visuals";
 
 export const metadata = {
-  title: "Infrastructure operations. Under control. | Kordex Fleet Platform",
+  title: "One control plane for clusters, nodes, and maintenance | Kordex",
   description:
-    "Discover, coordinate, and govern infrastructure lifecycle operations across distributed environments with Kordex Fleet Platform.",
+    "See your Kubernetes clusters and Linux nodes in one place. Plan maintenance, require approval, execute with local safeguards, and verify the outcome.",
   alternates: { canonical: "/" },
-  openGraph: { url: "/" },
+  openGraph: {
+    url: "/",
+    title: "One control plane for clusters, nodes, and maintenance | Kordex",
+    description:
+      "See your Kubernetes clusters and Linux nodes in one place. Plan maintenance, require approval, execute with local safeguards, and verify the outcome.",
+  },
 };
+
+const capabilities = [
+  {
+    icon: Network,
+    title: "Clusters and fleet inventory",
+    text: "See registered clusters, connectivity, reported state, and when each system last checked in.",
+  },
+  {
+    icon: Server,
+    title: "Nodes and readiness",
+    text: "Review node identity, operating system, readiness, and available capacity signals.",
+  },
+  {
+    icon: Boxes,
+    title: "Workloads and issues",
+    text: "Bring workload health and disruption context into maintenance planning where supported.",
+  },
+  {
+    icon: Workflow,
+    title: "Maintenance campaigns",
+    text: "Run ValidateOnly or constrained drain and recovery paths with explicit targets and limits.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Approval and audit trail",
+    text: "Keep the plan, separate approval, operation phases, blockers, and reported outcomes together.",
+  },
+  {
+    icon: LockKeyhole,
+    title: "Deployment you control",
+    text: "Run a self-managed hub and review private-network deployment paths against your environment.",
+  },
+];
+
+const operatingSteps = [
+  ["01", "Discover", "Build a shared view of clusters, nodes, and reported state."],
+  ["02", "Plan", "Choose explicit targets and review the work before it is created."],
+  ["03", "Approve", "Require a separate authorized person to approve the campaign."],
+  ["04", "Execute", "Deliver signed work while local safeguards can stop unsafe changes."],
+  ["05", "Verify", "Follow operation status, blockers, and recovery through a durable record."],
+];
 
 export default function HomePage() {
   return (
     <>
-      <section className="home-hero shell">
-        <div className="hero-copy">
-          <Eyebrow>INFRASTRUCTURE LIFECYCLE ORCHESTRATION</Eyebrow>
+      <section className="home-v2-hero shell">
+        <div className="home-v2-copy">
+          <span className="home-v2-eyebrow">
+            <span /> INFRASTRUCTURE OPERATIONS
+          </span>
           <h1>
-            Infrastructure operations.
-            <br />
-            <span>Under control.</span>
+            One control plane for <em>clusters, nodes, and maintenance.</em>
           </h1>
           <p>
-            Discover, coordinate, and govern infrastructure lifecycle operations across distributed
-            environments with independent execution safeguards and verifiable operational outcomes.
+            Discover fleet inventory, plan maintenance, require approval, execute with local safety
+            checks, and verify what happened—all in one operational view.
           </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/platform">
-              Explore the platform
-              <ArrowRight size={16} />
+          <div className="home-v2-actions">
+            <Link className="button button-primary" href="/contact">
+              Request an evaluation <ArrowRight size={16} />
             </Link>
-            <Link className="button button-secondary" href="/architecture">
-              Explore architecture
-              <ArrowUpRight size={15} />
+            <Link className="button button-secondary" href="/#operating-loop">
+              How it works <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="hero-assurance">
+          <div className="home-v2-trust" aria-label="Operational safeguards">
             <span>
-              <ShieldCheck size={14} />
-              Independent local safeguards
+              <ShieldCheck size={15} /> Independent local safeguards
             </span>
             <span>
-              <Fingerprint size={14} />
-              Auditable operational state
+              <LockKeyhole size={15} /> Organization-scoped access
+            </span>
+            <span>
+              <Fingerprint size={15} /> Auditable operations
             </span>
           </div>
         </div>
         <ProductScreenshotFrame />
       </section>
-      <section className="positioning-band">
-        <div className="shell positioning-grid">
+
+      <section className="credibility-strip" aria-label="Product status">
+        <div className="shell credibility-inner">
+          <span className="credibility-label">KORDEX TODAY</span>
+          <span>
+            <i className="status-dot-green" /> Self-managed control plane
+          </span>
+          <span>
+            <i className="status-dot-blue" /> Private network paths documented
+          </span>
+          <span>
+            <i className="status-dot-amber" /> Qualification in progress
+          </span>
+        </div>
+      </section>
+
+      <section className="home-v2-section home-v2-problems">
+        <div className="shell">
+          <div className="home-v2-section-heading">
+            <span className="home-v2-kicker">THE DAY-TO-DAY PROBLEM</span>
+            <h2>Infrastructure work gets harder when context is scattered.</h2>
+            <p>
+              Scripts, tickets, and dashboards each show a piece. Safe change needs the whole
+              picture.
+            </p>
+          </div>
+          <div className="home-v2-problem-grid">
+            <article>
+              <span className="home-v2-card-index">01</span>
+              <h3>Cluster and node context is fragmented</h3>
+              <p>
+                Teams piece together fleet identity, freshness, readiness, and workload state across
+                tools.
+              </p>
+            </article>
+            <article>
+              <span className="home-v2-card-index">02</span>
+              <h3>Ad-hoc maintenance carries avoidable risk</h3>
+              <p>
+                Target selection, sequencing, local policy, and recovery checks are easy to miss in
+                one-off scripts.
+              </p>
+            </article>
+            <article>
+              <span className="home-v2-card-index">03</span>
+              <h3>Decisions lose their history</h3>
+              <p>
+                Approval and execution records should answer who authorized work, what ran, and what
+                needs attention.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-v2-section home-v2-loop" id="operating-loop">
+        <div className="shell">
+          <div className="home-v2-section-heading">
+            <span className="home-v2-kicker">ONE OPERATIONAL LOOP</span>
+            <h2>From fleet visibility to a verified outcome.</h2>
+            <p>
+              The management plane coordinates each step. Local operators retain the authority to
+              stop unsafe work.
+            </p>
+          </div>
+          <ol className="operating-loop-list">
+            {operatingSteps.map(([number, title, text], index) => (
+              <li key={number}>
+                <span className="operating-loop-number">{number}</span>
+                <div className="operating-loop-marker" aria-hidden="true">
+                  {index === 0 ? (
+                    <Network size={18} />
+                  ) : index === 1 ? (
+                    <Workflow size={18} />
+                  ) : index === 2 ? (
+                    <Check size={18} />
+                  ) : index === 3 ? (
+                    <ShieldCheck size={18} />
+                  ) : (
+                    <Fingerprint size={18} />
+                  )}
+                </div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="home-v2-section home-v2-capabilities" id="product">
+        <div className="shell">
+          <div className="home-v2-section-heading home-v2-heading-row">
+            <div>
+              <span className="home-v2-kicker">WHAT YOU MANAGE</span>
+              <h2>Shared operational context for the work ahead.</h2>
+            </div>
+            <p>
+              Inventory and bounded maintenance are available today. Upgrade paths remain opt-in and
+              experimental.
+            </p>
+          </div>
+          <div className="home-v2-capability-grid">
+            {capabilities.map(({ icon: Icon, title, text }) => (
+              <article key={title}>
+                <span className="home-v2-capability-icon">
+                  <Icon size={19} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="experimental-note">
+            <CircleAlert size={17} />
+            <p>
+              <strong>Experimental paths:</strong> host package and GKE node-pool upgrades exist as
+              opt-in workflows, but are not production-qualified. One bounded lab package-and-reboot
+              demo does not establish drain or zero-downtime behavior.
+            </p>
+            <Link href="/roadmap">
+              Current maturity <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-v2-safety" id="security">
+        <div className="shell home-v2-safety-grid">
           <div>
-            <span className="overline">BUILT FOR OPERATIONAL COMPLEXITY</span>
-            <h2>Designed for infrastructure teams that cannot afford operational guesswork.</h2>
+            <span className="home-v2-kicker">SAFETY STAYS CLOSE TO THE SYSTEM</span>
+            <h2>Central coordination. A local veto.</h2>
+            <p>
+              The hub prepares and tracks approved work. The local operator checks policy and
+              disruption conditions at execution time, and can fail closed when safety cannot be
+              established.
+            </p>
+            <Link className="home-v2-inline-link" href="/security">
+              Explore the security model <ArrowRight size={15} />
+            </Link>
+          </div>
+          <div
+            className="safety-flow"
+            role="img"
+            aria-label="The management plane coordinates signed work; the local operator checks it and can stop it"
+          >
+            <div className="safety-flow-node">
+              <span>
+                <Waypoints size={18} />
+              </span>
+              <div>
+                <b>Management plane</b>
+                <small>Plan · approval · signed operation</small>
+              </div>
+            </div>
+            <div className="safety-flow-connector">
+              <span>signed, bounded work</span>
+              <i />
+            </div>
+            <div className="safety-flow-node local">
+              <span>
+                <ShieldCheck size={18} />
+              </span>
+              <div>
+                <b>Local operator</b>
+                <small>Check policy · enforce veto · report</small>
+              </div>
+              <strong>CAN STOP</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-v2-section home-v2-deploy" id="deployment">
+        <div className="shell">
+          <div className="home-v2-section-heading">
+            <span className="home-v2-kicker">DEPLOYMENT</span>
+            <h2>Keep the control plane in your environment.</h2>
+            <p>Self-managed hub and spoke, with deployment requirements made explicit.</p>
+          </div>
+          <div className="home-v2-deploy-grid">
+            <article>
+              <Server size={19} />
+              <h3>Self-managed hub</h3>
+              <p>
+                Deploy the management plane in customer-operated Kubernetes using the documented
+                packaging paths.
+              </p>
+              <span>DEPLOYMENT VALIDATION REQUIRED</span>
+            </article>
+            <article>
+              <LockKeyhole size={19} />
+              <h3>Private networks</h3>
+              <p>
+                Private and restricted-egress paths are documented; DNS, certificates, and network
+                policies need site validation.
+              </p>
+              <span>ENVIRONMENT-SPECIFIC</span>
+            </article>
+            <article>
+              <CircleAlert size={19} />
+              <h3>Air-gapped environments</h3>
+              <p>
+                Offline packaging is a supported path with limits. Disconnected installation and
+                upgrade workflows still need qualification.
+              </p>
+              <span>LIMITS APPLY</span>
+            </article>
+          </div>
+          <Link className="home-v2-inline-link" href="/solutions/private-infrastructure">
+            Review deployment details <ArrowRight size={15} />
+          </Link>
+        </div>
+      </section>
+
+      <section className="home-v2-editions">
+        <div className="shell home-v2-editions-inner">
+          <div>
+            <span className="home-v2-kicker">PROPOSED EDITIONS</span>
+            <h2>One safety standard across Community and Enterprise.</h2>
           </div>
           <p>
-            One coordinated view connects inventory, campaign intent, authorization, execution
-            state, and recorded outcomes—while safety remains enforceable close to the
-            infrastructure.
+            Community and Enterprise editions are proposed. Packages, licensing, and pricing are not
+            published. Essential local safeguards are not edition-gated.
           </p>
-        </div>
-        <div className="shell positioning-principles">
-          <div>
-            <span>01</span>
-            <b>Centralized visibility</b>
-            <small>Understand what is registered and when it last reported.</small>
-          </div>
-          <div>
-            <span>02</span>
-            <b>Coordinated operations</b>
-            <small>Plan explicit work with policy and independent approval.</small>
-          </div>
-          <div>
-            <span>03</span>
-            <b>Controlled execution</b>
-            <small>Keep local safety checks in the execution path.</small>
-          </div>
-          <div>
-            <span>04</span>
-            <b>Auditable outcomes</b>
-            <small>Inspect durable phases, checkpoints, and blockers.</small>
-          </div>
+          <Link className="home-v2-inline-link" href="/editions">
+            Read the edition proposal <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
-      <section className="section-pad">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="THE OPERATIONAL CHALLENGE"
-            title="Infrastructure complexity makes routine operations difficult."
-            description="As fleets spread across environments, teams need more than a view of what is running. They need a controlled path from target selection to verified outcome."
-          />
-          <div className="problem-grid">
-            <article>
-              <span className="problem-number">01 / DISCONNECTED CONTEXT</span>
-              <h3>Fragmented infrastructure</h3>
-              <p>
-                Teams operate across separate clusters, environments, servers, and tools. Inventory
-                context becomes difficult to reconcile before planning change.
-              </p>
-              <div className="problem-footer">
-                <CircleAlert size={15} />
-                Context is spread across systems
-              </div>
-            </article>
-            <article>
-              <span className="problem-number">02 / OPERATIONAL RISK</span>
-              <h3>Maintenance needs sequencing</h3>
-              <p>
-                Availability checks, authorization, local policy, and recovery conditions all matter
-                when operations touch infrastructure.
-              </p>
-              <div className="problem-footer">
-                <ShieldCheck size={15} />
-                Safety needs its own boundary
-              </div>
-            </article>
-            <article>
-              <span className="problem-number">03 / LIMITED ACCOUNTABILITY</span>
-              <h3>Outcomes need a record</h3>
-              <p>
-                Teams need a reliable account of what was planned, who authorized it, what happened,
-                and what remains unresolved.
-              </p>
-              <div className="problem-footer">
-                <Fingerprint size={15} />
-                Evidence should follow the operation
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="approach-section">
-        <div className="shell approach-grid">
-          <div className="approach-copy">
-            <Eyebrow>THE KORDEX APPROACH</Eyebrow>
-            <h2>
-              One coordinated lifecycle.
-              <br />
-              <span>Multiple layers of protection.</span>
-            </h2>
+
+      <section className="home-v2-final-cta">
+        <div className="shell home-v2-final-inner">
+          <div>
+            <span className="home-v2-kicker">START WITH THE FACTS</span>
+            <h2>See whether Kordex fits your operating model.</h2>
             <p>
-              Bring discovery, planning, approval, execution, and verification into one operational
-              sequence. The management plane coordinates work; local components keep their safety
-              responsibilities.
-            </p>
-            <Link className="text-link" href="/platform/orchestration">
-              Explore campaign orchestration
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <WorkflowTimeline compact />
-        </div>
-      </section>
-      <section className="section-pad">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="PLATFORM CAPABILITIES"
-            title="From fleet context to accountable operations."
-            description="A connected platform for infrastructure lifecycle work, built around clear ownership and operational boundaries."
-          />
-          <CapabilityGrid />
-          <div className="capability-footnote">
-            <CircleAlert size={15} />
-            <span>
-              M3 requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point
-              release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved
-              exact image/minor. All 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT
-              COMPLETE. GKE node-pool upgrade qualification is deferred until M3 evidence is
-              accepted.
-            </span>
-            <Link href="/roadmap">
-              Review current maturity
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <ArchitectureSection />
-      <section className="security-section">
-        <div className="shell security-home-grid">
-          <div>
-            <Eyebrow>SECURITY BY DESIGN</Eyebrow>
-            <h2>Security is an architectural requirement, not a marketing feature.</h2>
-            <p>
-              User identity, agent identity, organization authorization, durable operations, and
-              local execution checks are distinct controls. The UI is not the authorization
-              boundary.
-            </p>
-            <Link className="text-link" href="/security">
-              Explore the security model
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="security-control-list">
-            <div>
-              <span className="security-control-icon">
-                <LockKeyhole size={17} />
-              </span>
-              <div>
-                <b>OIDC user access</b>
-                <small>Organization memberships and roles are enforced by the API.</small>
-              </div>
-              <span className="implemented-chip">IMPLEMENTED</span>
-            </div>
-            <div>
-              <span className="security-control-icon">
-                <Fingerprint size={17} />
-              </span>
-              <div>
-                <b>Agent request identity</b>
-                <small>Enrolled Ed25519 signatures over HTTPS.</small>
-              </div>
-              <span className="implemented-chip">IMPLEMENTED</span>
-            </div>
-            <div>
-              <span className="security-control-icon">
-                <ShieldCheck size={17} />
-              </span>
-              <div>
-                <b>Independent local checks</b>
-                <small>Operator safety and recovery remain authoritative.</small>
-              </div>
-              <span className="implemented-chip">IMPLEMENTED</span>
-            </div>
-            <div>
-              <span className="security-control-icon future">
-                <Workflow size={17} />
-              </span>
-              <div>
-                <b>Production qualification</b>
-                <small>
-                  All 22 host rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE.
-                </small>
-              </div>
-              <span className="qualification-chip">NOT RUN</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section-pad edition-preview-section">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="PRODUCT EDITIONS"
-            title="Two editions. One safety standard."
-            description="Community is intended to stay useful on its own. Enterprise adds fleet scale and organizational capabilities; essential operational safety remains shared."
-          />
-          <div className="edition-preview-grid">
-            <article>
-              <span className="edition-kicker">PLANNED · FREE</span>
-              <h3>Community Edition</h3>
-              <p>
-                A self-managed foundation for infrastructure visibility and lifecycle operations,
-                without arbitrary node or cluster limits in the proposed model.
-              </p>
-            </article>
-            <article>
-              <span className="edition-kicker enterprise">PROPOSED · COMMERCIAL</span>
-              <h3>Enterprise Edition</h3>
-              <p>
-                Advanced fleet coordination, governance, integrations, reporting, and operational
-                services built on the same Kordex core.
-              </p>
-            </article>
-          </div>
-          <div className="edition-preview-footer">
-            <p>
-              Production safety, recovery, trust, and emergency controls are never edition-gated.
-              The edition model is proposed; packages and licensing terms are not yet published.
-            </p>
-            <Link className="text-link" href="/editions">
-              Compare the proposed editions
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-        </div>
-      </section>
-      <section className="deployment-section section-pad">
-        <div className="shell">
-          <div className="deployment-header">
-            <div>
-              <Eyebrow>DEPLOYMENT OPTIONS</Eyebrow>
-              <h2>Designed for infrastructure you control.</h2>
-              <p>
-                Review deployment paths that can fit your environment, alongside the validation each
-                one still requires.
-              </p>
-            </div>
-            <Link className="text-link" href="/solutions/private-infrastructure">
-              Explore deployment options
-              <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="deployment-cards">
-            <article>
-              <span className="deployment-icon">
-                <Workflow size={18} />
-              </span>
-              <h3>Self-managed control plane</h3>
-              <p>
-                A gated target-bound workflow can deploy a signed release to customer-operated
-                Kubernetes after preflight and approval. No customer deployment has been run.
-              </p>
-              <span className="maturity-inline qualification">GATED WORKFLOW</span>
-            </article>
-            <article>
-              <span className="deployment-icon">
-                <LockKeyhole size={18} />
-              </span>
-              <h3>Private connectivity</h3>
-              <p>
-                Review private relay and restricted-egress options with site-specific network
-                validation.
-              </p>
-              <span className="maturity-inline qualification">SITE VALIDATION REQUIRED</span>
-            </article>
-            <article>
-              <span className="deployment-icon">
-                <Check size={18} />
-              </span>
-              <h3>Disconnected workflows</h3>
-              <p>
-                Offline artifacts and packaging are available; disconnected operations still need
-                qualification evidence.
-              </p>
-              <span className="maturity-inline qualification">IN QUALIFICATION</span>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section className="technical-section">
-        <div className="shell technical-grid">
-          <div>
-            <Eyebrow>ENGINEERED FOR OPERATIONS</Eyebrow>
-            <h2>Technical control points teams can inspect.</h2>
-            <p>
-              Understand the identity, state, and enforcement boundaries behind each operational
-              step.
+              Read the install and architecture docs, or talk through an evaluation with the team.
             </p>
           </div>
-          <div className="technical-points">
-            <Link href="/architecture">
-              <span>01</span>
-              <div>
-                <b>Agent architecture</b>
-                <small>Outbound identity, heartbeat, inventory, and durable work delivery.</small>
-              </div>
-              <ArrowUpRight size={15} />
+          <div className="home-v2-actions">
+            <Link
+              className="button button-primary"
+              href={process.env.NEXT_PUBLIC_DOCS_URL || "/docs"}
+            >
+              Read the docs <ArrowRight size={16} />
             </Link>
-            <Link href="/architecture">
-              <span>02</span>
-              <div>
-                <b>Operator architecture</b>
-                <small>
-                  Local policy checks, Kubernetes reconciliation, and recovery responsibility.
-                </small>
-              </div>
-              <ArrowUpRight size={15} />
-            </Link>
-            <Link href="/platform/orchestration">
-              <span>03</span>
-              <div>
-                <b>Campaign state management</b>
-                <small>Explicit planning, approval, scheduler state, and operation history.</small>
-              </div>
-              <ArrowUpRight size={15} />
-            </Link>
-            <Link href="/security">
-              <span>04</span>
-              <div>
-                <b>Local safety and evidence</b>
-                <small>
-                  Bounded execution paths, checkpoints, and an honest qualification matrix.
-                </small>
-              </div>
-              <ArrowUpRight size={15} />
+            <Link className="button button-secondary" href="/contact">
+              Request an evaluation <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
       </section>
-      <CallToAction
-        title="Bring control to your infrastructure operations."
-        body="Explore the Kordex architecture or discuss a technical evaluation with the team."
-        primaryHref="/docs"
-        primaryLabel="Explore documentation"
-        secondaryHref="/contact"
-        secondaryLabel="Contact the Kordex team"
-      />
     </>
   );
 }

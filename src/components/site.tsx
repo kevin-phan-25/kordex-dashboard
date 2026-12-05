@@ -2,65 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from "lucide-react";
-
-const navGroups = [
-  {
-    label: "Platform",
-    links: [
-      ["Overview", "/platform"],
-      ["Fleet management", "/platform/fleet-management"],
-      ["Campaign orchestration", "/platform/orchestration"],
-      ["Execution safety", "/platform/execution-safety"],
-      ["Recovery & verification", "/platform/recovery"],
-    ],
-  },
-  {
-    label: "Editions",
-    links: [
-      ["Compare editions", "/editions"],
-      ["Community Edition", "/editions#community"],
-      ["Enterprise Edition", "/editions#enterprise"],
-    ],
-  },
-  {
-    label: "Solutions",
-    links: [
-      ["Enterprise infrastructure", "/solutions/enterprise"],
-      ["Kubernetes operations", "/solutions/kubernetes"],
-      ["Linux infrastructure", "/solutions/linux"],
-      ["Private infrastructure", "/solutions/private-infrastructure"],
-    ],
-  },
-  {
-    label: "Resources",
-    links: [
-      ["Documentation", process.env.NEXT_PUBLIC_DOCS_URL || "/docs"],
-      ["Architecture", "/architecture"],
-      ["Security", "/security"],
-      ["Roadmap", "/roadmap"],
-      ["Interactive product tour", "/product-tour"],
-    ],
-  },
-  {
-    label: "Company",
-    links: [
-      ["About", "/about"],
-      ["Contact", "/contact"],
-    ],
-  },
-];
+import { ArrowRight, Menu, X } from "lucide-react";
 
 export function MarketingNavbar() {
-  const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
-  const consoleHref = process.env.NEXT_PUBLIC_CONSOLE_URL || "/product-tour";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(null);
         setMobileOpen(false);
       }
     };
@@ -71,14 +21,7 @@ export function MarketingNavbar() {
   return (
     <header className="site-header">
       <div className="nav-inner shell">
-        <Link
-          href="/"
-          className="brand"
-          onClick={() => {
-            setOpen(null);
-            setMobileOpen(false);
-          }}
-        >
+        <Link href="/" className="brand" onClick={() => setMobileOpen(false)}>
           <span className="brand-mark" aria-hidden="true">
             <span />
             <span />
@@ -90,45 +33,25 @@ export function MarketingNavbar() {
           </span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navGroups.map((group) => (
-            <div className="nav-group" key={group.label}>
-              <button
-                className={`nav-trigger ${open === group.label ? "active" : ""}`}
-                aria-expanded={open === group.label}
-                onClick={() => setOpen(open === group.label ? null : group.label)}
-              >
-                {group.label}
-                <ChevronDown size={14} aria-hidden="true" />
-              </button>
-              {open === group.label && (
-                <div className="nav-menu" role="menu">
-                  {group.links.map(([label, href]) => (
-                    <Link key={href} href={href} role="menuitem" onClick={() => setOpen(null)}>
-                      {label}
-                      <ArrowUpRight size={13} aria-hidden="true" />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+          <Link className="nav-link" href="/platform">
+            Product
+          </Link>
+          <Link className="nav-link" href="/#operating-loop">
+            How it works
+          </Link>
+          <Link className="nav-link" href="/security">
+            Security
+          </Link>
+          <Link className="nav-link" href="/solutions/private-infrastructure">
+            Deploy
+          </Link>
         </nav>
         <div className="nav-actions">
-          <Link className="nav-docs" href={docsHref}>
-            <BookOpen size={15} aria-hidden="true" />
-            Documentation
+          <Link className="nav-link nav-docs" href={docsHref}>
+            Docs
           </Link>
-          <Link
-            className="button button-small button-primary"
-            href={consoleHref}
-            title={
-              process.env.NEXT_PUBLIC_CONSOLE_URL
-                ? "Open the configured Kordex console"
-                : "Open the isolated sample product tour until a console URL is configured"
-            }
-          >
-            Open Console
-            <ArrowUpRight size={14} aria-hidden="true" />
+          <Link className="button button-small button-primary" href="/contact">
+            Request access <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <button
@@ -138,7 +61,6 @@ export function MarketingNavbar() {
           aria-controls="mobile-navigation"
           onClick={() => {
             setMobileOpen(!mobileOpen);
-            setOpen(null);
           }}
         >
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
@@ -147,32 +69,30 @@ export function MarketingNavbar() {
       {mobileOpen && (
         <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation">
           <div className="mobile-nav-inner shell">
-            {navGroups.map((group) => (
-              <section key={group.label} className="mobile-nav-group">
-                <h2>{group.label}</h2>
-                <div>
-                  {group.links.map(([label, href]) => (
-                    <Link key={href} href={href} onClick={() => setMobileOpen(false)}>
-                      {label}
-                    </Link>
-                  ))}
-                </div>
-              </section>
-            ))}
+            <div className="mobile-nav-links">
+              <Link href="/platform" onClick={() => setMobileOpen(false)}>
+                Product
+              </Link>
+              <Link href="/#operating-loop" onClick={() => setMobileOpen(false)}>
+                How it works
+              </Link>
+              <Link href="/security" onClick={() => setMobileOpen(false)}>
+                Security
+              </Link>
+              <Link href="/solutions/private-infrastructure" onClick={() => setMobileOpen(false)}>
+                Deploy
+              </Link>
+              <Link href={docsHref} onClick={() => setMobileOpen(false)}>
+                Docs
+              </Link>
+            </div>
             <div className="mobile-nav-ctas">
               <Link
-                className="button button-secondary"
-                href={docsHref}
-                onClick={() => setMobileOpen(false)}
-              >
-                Documentation
-              </Link>
-              <Link
                 className="button button-primary"
-                href={consoleHref}
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
               >
-                Open Console
+                Request access <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -198,11 +118,7 @@ export function MarketingFooter() {
               <small>FLEET PLATFORM</small>
             </span>
           </Link>
-          <p>
-            Infrastructure operations.
-            <br />
-            Under control.
-          </p>
+          <p>One control plane for clusters, nodes, and maintenance.</p>
         </div>
         <div className="footer-links">
           <div>
@@ -233,7 +149,7 @@ export function MarketingFooter() {
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} Kordex Fleet Platform</span>
         <span>
-          Illustrative views use sample data. Product capability and qualification are documented
+          Sample views use fictional data. Product capabilities and qualification status are stated
           transparently.
         </span>
       </div>
