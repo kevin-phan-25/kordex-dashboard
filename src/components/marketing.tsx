@@ -18,12 +18,7 @@ import { capabilityCards, type DetailPage } from "@/lib/content";
 import { ArchitectureDiagram } from "./visuals";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <div className="eyebrow">
-      <span className="eyebrow-line" />
-      {children}
-    </div>
-  );
+  return <div className="eyebrow">{children}</div>;
 }
 
 export function PageHero({
