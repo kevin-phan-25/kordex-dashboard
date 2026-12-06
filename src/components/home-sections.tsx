@@ -179,6 +179,7 @@ export function HomePrinciples() {
 export function OperatingModel() {
   return (
     <section className="home-section operating-model" id="how-it-works">
+      <span id="operating-loop" className="operating-loop-anchor" aria-hidden="true" />
       <div className="shell">
         <div className="home-section-heading">
           <span className="section-kicker">THE OPERATING PROBLEM</span>

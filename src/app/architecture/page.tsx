@@ -114,7 +114,7 @@ export default function ArchitecturePage() {
           </div>
         </div>
       </section>
-      <section className="architecture-deployment">
+      <section className="architecture-deployment" id="deployment">
         <div className="shell architecture-deployment-grid">
           <div>
             <Eyebrow>DEPLOYMENT ARCHITECTURE</Eyebrow>

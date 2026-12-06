@@ -2,28 +2,183 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+
+type NavigationLink = { href: string; label: string };
+
+const platformLinks: NavigationLink[] = [
+  { href: "/platform", label: "Platform overview" },
+  { href: "/platform/fleet-management", label: "Fleet management" },
+  { href: "/platform/orchestration", label: "Campaign orchestration" },
+  { href: "/platform/execution-safety", label: "Execution safety" },
+  { href: "/platform/recovery", label: "Recovery and verification" },
+];
+
+const solutionLinks: NavigationLink[] = [
+  { href: "/solutions", label: "Solutions overview" },
+  { href: "/solutions/enterprise", label: "Enterprise infrastructure" },
+  { href: "/solutions/kubernetes", label: "Kubernetes operations" },
+  { href: "/solutions/linux", label: "Linux infrastructure" },
+  { href: "/solutions/private-infrastructure", label: "Private infrastructure" },
+];
+
+const resourceLinks: NavigationLink[] = [
+  { href: "/docs", label: "Documentation" },
+  { href: "/architecture", label: "Architecture" },
+  { href: "/product-tour", label: "Product tour" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/about", label: "About" },
+];
+
+function DesktopDropdown({
+  id,
+  label,
+  links,
+  onNavigate,
+  onKeyDown,
+}: {
+  id: string;
+  label: string;
+  links: NavigationLink[];
+  onNavigate: () => void;
+  onKeyDown: (event: ReactKeyboardEvent<HTMLDetailsElement>) => void;
+}) {
+  return (
+    <details
+      className={`nav-group nav-dropdown nav-dropdown-${id}`}
+      onBlur={(event) => {
+        const nextTarget = event.relatedTarget;
+        if (nextTarget instanceof Node && event.currentTarget.contains(nextTarget)) return;
+        event.currentTarget.open = false;
+      }}
+      onKeyDown={onKeyDown}
+    >
+      <summary className="nav-trigger nav-link" aria-controls={`${id}-menu`}>
+        {label}
+        <ChevronDown size={14} aria-hidden="true" />
+      </summary>
+      <div className="nav-menu" id={`${id}-menu`}>
+        {links.map(({ href, label: linkLabel }) => (
+          <Link href={href} key={href} onClick={onNavigate}>
+            {linkLabel}
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function MobileLinkGroup({
+  label,
+  links,
+  onNavigate,
+}: {
+  label: string;
+  links: NavigationLink[];
+  onNavigate: () => void;
+}) {
+  return (
+    <details className="mobile-nav-group">
+      <summary>{label}</summary>
+      <div>
+        {links.map(({ href, label: linkLabel }) => (
+          <Link href={href} key={href} onClick={onNavigate}>
+            {linkLabel}
+          </Link>
+        ))}
+      </div>
+    </details>
+  );
+}
 
 export function MarketingNavbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
+  const [mobileOpenState, setMobileOpenState] = useState(false);
+  const mobileOpen = useRef(false);
+  const header = useRef<HTMLElement>(null);
+  const mobileNavigation = useRef<HTMLElement>(null);
+  const mobileToggle = useRef<HTMLButtonElement>(null);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
 
+  const closeDesktopMenus = () => {
+    header.current
+      ?.querySelectorAll<HTMLDetailsElement>(".desktop-nav details[open]")
+      .forEach((menu) => {
+        menu.open = false;
+      });
+  };
+
+  const closeMobileMenu = (restoreFocus = false) => {
+    mobileOpen.current = false;
+    mobileNavigation.current
+      ?.querySelectorAll<HTMLDetailsElement>(".mobile-nav-group[open]")
+      .forEach((group) => {
+        group.open = false;
+      });
+    setMobileOpenState(false);
+    if (restoreFocus) mobileToggle.current?.focus();
+  };
+
+  const closeMenus = () => {
+    closeDesktopMenus();
+    closeMobileMenu();
+  };
+
+  const handleDropdownKeys = (event: ReactKeyboardEvent<HTMLDetailsElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const links = Array.from(
+      event.currentTarget.querySelectorAll<HTMLAnchorElement>(".nav-menu a"),
+    );
+    if (links.length === 0) return;
+    event.preventDefault();
+    event.currentTarget.open = true;
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    const focusedIndex = links.indexOf(document.activeElement as HTMLAnchorElement);
+    const nextIndex =
+      focusedIndex < 0 ? (direction > 0 ? 0 : links.length - 1) : focusedIndex + direction;
+    links[(nextIndex + links.length) % links.length]?.focus();
+  };
+
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && mobileOpen) {
-        setMobileOpen(false);
-        menuButton.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+
+      if (mobileOpen.current) {
+        event.preventDefault();
+        closeMobileMenu(true);
+        return;
+      }
+
+      const openDesktopMenu = header.current?.querySelector<HTMLDetailsElement>(
+        ".desktop-nav details[open]",
+      );
+      if (openDesktopMenu) {
+        event.preventDefault();
+        const trigger = openDesktopMenu.querySelector<HTMLElement>("summary");
+        openDesktopMenu.open = false;
+        trigger?.focus();
       }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [mobileOpen]);
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && header.current?.contains(event.target)) return;
+      closeDesktopMenus();
+      if (mobileOpen.current) closeMobileMenu();
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={header}>
       <div className="nav-inner shell">
-        <Link href="/" className="brand" onClick={() => setMobileOpen(false)}>
+        <Link href="/" className="brand" onClick={() => closeMenus()}>
           <span className="brand-mark" aria-hidden="true">
             <span />
             <span />
@@ -34,93 +189,158 @@ export function MarketingNavbar() {
             <small>FLEET PLATFORM</small>
           </span>
         </Link>
+
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link className="nav-link" href="/platform">
-            Platform
-          </Link>
-          <Link className="nav-link" href="/solutions">
-            Solutions
-          </Link>
-          <Link className="nav-link" href="/#how-it-works">
+          <DesktopDropdown
+            id="platform"
+            label="Platform"
+            links={platformLinks}
+            onNavigate={closeMenus}
+            onKeyDown={handleDropdownKeys}
+          />
+          <DesktopDropdown
+            id="solutions"
+            label="Solutions"
+            links={solutionLinks}
+            onNavigate={closeMenus}
+            onKeyDown={handleDropdownKeys}
+          />
+          <Link className="nav-link" href="/#how-it-works" onClick={() => closeMenus()}>
             How it works
           </Link>
-          <Link className="nav-link nav-editions" href="/editions">
+          <Link className="nav-link" href="/security" onClick={() => closeMenus()}>
+            Security
+          </Link>
+          <Link className="nav-link" href="/architecture#deployment" onClick={() => closeMenus()}>
+            Deploy
+          </Link>
+          <Link className="nav-link nav-editions" href="/editions" onClick={() => closeMenus()}>
             Community &amp; Enterprise
           </Link>
+          <DesktopDropdown
+            id="resources"
+            label="Resources"
+            links={resourceLinks.map((link) =>
+              link.href === "/docs" ? { ...link, href: docsHref } : link,
+            )}
+            onNavigate={closeMenus}
+            onKeyDown={handleDropdownKeys}
+          />
         </nav>
+
         <div className="nav-actions">
-          <Link className="nav-link nav-docs" href={docsHref}>
-            Docs
-          </Link>
-          <Link className="button button-small button-primary" href="/contact">
+          <Link
+            className="button button-small button-primary"
+            href="/contact"
+            onClick={() => closeMenus()}
+          >
             Request an evaluation <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
+
         <button
-          ref={menuButton}
+          type="button"
           className="mobile-menu-toggle"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpen}
+          ref={mobileToggle}
+          aria-label={mobileOpenState ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileOpenState}
           aria-controls="mobile-navigation"
           onClick={() => {
-            setMobileOpen(!mobileOpen);
+            const nextOpen = !mobileOpen.current;
+            mobileOpen.current = nextOpen;
+            setMobileOpenState(nextOpen);
           }}
         >
-          {mobileOpen ? <X size={21} /> : <Menu size={21} />}
+          {mobileOpenState ? (
+            <X size={21} aria-hidden="true" />
+          ) : (
+            <Menu size={21} aria-hidden="true" />
+          )}
         </button>
       </div>
-      {mobileOpen && (
-        <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation">
-          <div className="mobile-nav-inner shell">
+      <nav
+        id="mobile-navigation"
+        ref={mobileNavigation}
+        className="mobile-navigation"
+        aria-label="Mobile navigation"
+        hidden={!mobileOpenState}
+      >
+        <div className="mobile-nav-inner">
+          <div className="mobile-nav-links">
+            <MobileLinkGroup
+              label="Platform"
+              links={platformLinks}
+              onNavigate={() => closeMobileMenu()}
+            />
+            <MobileLinkGroup
+              label="Solutions"
+              links={solutionLinks}
+              onNavigate={() => closeMobileMenu()}
+            />
+            <Link href="/#how-it-works" onClick={() => closeMobileMenu()}>
+              How it works
+            </Link>
+            <Link href="/security" onClick={() => closeMobileMenu()}>
+              Security
+            </Link>
+            <Link href="/architecture#deployment" onClick={() => closeMobileMenu()}>
+              Deploy
+            </Link>
+            <Link href="/editions" onClick={() => closeMobileMenu()}>
+              Community &amp; Enterprise
+            </Link>
+            <MobileLinkGroup
+              label="Resources"
+              links={resourceLinks.map((link) =>
+                link.href === "/docs" ? { ...link, href: docsHref } : link,
+              )}
+              onNavigate={() => closeMobileMenu()}
+            />
+          </div>
+          <div className="mobile-nav-ctas">
+            <Link
+              className="button button-primary"
+              href="/contact"
+              onClick={() => closeMobileMenu()}
+            >
+              Request an evaluation <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </nav>
+      <noscript>
+        <nav
+          className="mobile-navigation mobile-navigation-nojs"
+          aria-label="Navigation links without JavaScript"
+        >
+          <div className="mobile-nav-inner">
             <div className="mobile-nav-links">
-              <Link href="/platform" onClick={() => setMobileOpen(false)}>
-                Platform
-              </Link>
-              <Link href="/solutions" onClick={() => setMobileOpen(false)}>
-                Solutions
-              </Link>
-              <Link href="/#how-it-works" onClick={() => setMobileOpen(false)}>
-                How it works
-              </Link>
-              <Link href="/editions" onClick={() => setMobileOpen(false)}>
-                Community &amp; Enterprise
-              </Link>
-              <Link href={docsHref} onClick={() => setMobileOpen(false)}>
-                Docs
-              </Link>
-            </div>
-            <details className="mobile-nav-secondary">
-              <summary>More about Kordex</summary>
-              <div>
-                <Link href="/architecture" onClick={() => setMobileOpen(false)}>
-                  Architecture
+              <Link href="/platform">Platform overview</Link>
+              {platformLinks.slice(1).map((item) => (
+                <Link href={item.href} key={item.href}>
+                  {item.label}
                 </Link>
-                <Link href="/security" onClick={() => setMobileOpen(false)}>
-                  Security
+              ))}
+              <Link href="/solutions">Solutions overview</Link>
+              {solutionLinks.map((item) => (
+                <Link href={item.href} key={item.href}>
+                  {item.label}
                 </Link>
-                <Link href="/product-tour" onClick={() => setMobileOpen(false)}>
-                  Product tour
-                </Link>
-                <Link href="/roadmap" onClick={() => setMobileOpen(false)}>
-                  Roadmap
-                </Link>
-                <Link href="/about" onClick={() => setMobileOpen(false)}>
-                  About
-                </Link>
-              </div>
-            </details>
-            <div className="mobile-nav-ctas">
-              <Link
-                className="button button-primary"
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-              >
-                Request an evaluation <ArrowRight size={15} />
-              </Link>
+              ))}
+              <Link href="/#how-it-works">How it works</Link>
+              <Link href="/security">Security</Link>
+              <Link href="/architecture#deployment">Deploy</Link>
+              <Link href="/editions">Community &amp; Enterprise</Link>
+              <Link href={docsHref}>Documentation</Link>
+              <Link href="/architecture">Architecture</Link>
+              <Link href="/product-tour">Product tour</Link>
+              <Link href="/roadmap">Roadmap</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Request an evaluation</Link>
             </div>
           </div>
         </nav>
-      )}
+      </noscript>
     </header>
   );
 }
@@ -153,7 +373,7 @@ export function MarketingFooter() {
           </div>
           <div>
             <h2>Explore</h2>
-            <Link href="/editions">Community & Enterprise</Link>
+            <Link href="/editions">Community &amp; Enterprise</Link>
             <Link href="/architecture">Architecture</Link>
             <Link href="/security">Security</Link>
             <Link href="/docs">Documentation</Link>
