@@ -71,9 +71,15 @@ test("desktop and mobile navigation expose working links", async ({ page }, test
       .click();
     await expect(page).toHaveURL(/\/platform$/);
   } else {
-    await page.locator(".nav-dropdown-platform > summary").click();
-    await expect(page.getByRole("link", { name: "Platform overview" })).toBeVisible();
-    await page.getByRole("link", { name: "Platform overview" }).click();
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main navigation" })
+        .getByRole("link", { name: "Platform", exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Platform", exact: true })
+      .click();
     await expect(page).toHaveURL(/\/platform$/);
     await expect(page.locator("main h1")).toContainText("maintenance");
   }
@@ -84,8 +90,7 @@ test("navigation switches once at the shared breakpoint and stays visible at eve
 }) => {
   await page.goto("/");
   for (const width of [
-    1920, 1440, 1366, 1280, 1201, 1200, 1101, 1100, 1024, 981, 980, 979, 900, 850, 801, 800, 799,
-    768, 430, 390, 375,
+    1920, 1440, 1366, 1280, 1025, 1024, 1023, 1022, 980, 900, 768, 430, 390, 375,
   ]) {
     await page.setViewportSize({ width, height: 900 });
     const desktop = page.locator(".desktop-nav");
@@ -97,30 +102,32 @@ test("navigation switches once at the shared breakpoint and stays visible at eve
     );
 
     if (desktopVisible) {
-      await expect(desktop.getByRole("link", { name: "Security", exact: true })).toBeVisible();
-      await expect(desktop.getByRole("link", { name: "Deploy", exact: true })).toBeVisible();
-      await expect(desktop.getByRole("link", { name: "Community & Enterprise" })).toBeVisible();
-      await expect(desktop.locator(".nav-dropdown-resources > summary")).toBeVisible();
-      const desktopItems = [
-        desktop.locator(".nav-dropdown-platform > summary"),
-        desktop.locator(".nav-dropdown-solutions > summary"),
-        desktop.getByRole("link", { name: "How it works", exact: true }),
-        desktop.getByRole("link", { name: "Security", exact: true }),
-        desktop.getByRole("link", { name: "Deploy", exact: true }),
-        desktop.getByRole("link", { name: "Community & Enterprise", exact: true }),
-        desktop.locator(".nav-dropdown-resources > summary"),
-        page.locator(".nav-actions a"),
-      ];
-      const itemBounds = await Promise.all(desktopItems.map((item) => item.boundingBox()));
-      for (let index = 1; index < itemBounds.length; index += 1) {
-        const previous = itemBounds[index - 1];
-        const current = itemBounds[index];
-        expect(previous, `preceding desktop tab has bounds at ${width}px`).not.toBeNull();
-        expect(current, `desktop tab has bounds at ${width}px`).not.toBeNull();
-        expect(current!.x, `desktop tabs do not collide at ${width}px`).toBeGreaterThanOrEqual(
-          previous!.x + previous!.width,
-        );
+      for (const [label, href] of [
+        ["Platform", "/platform"],
+        ["Solutions", "/solutions"],
+        ["Architecture", "/architecture"],
+        ["Security", "/security"],
+        ["Community & Enterprise", "/editions"],
+        ["Documentation", "/docs"],
+      ]) {
+        const link = desktop.getByRole("link", { name: label, exact: true });
+        await expect(link, `${label} is visible at ${width}px`).toBeVisible();
+        await expect(link).toHaveAttribute("href", href);
       }
+      await expect(page.getByRole("button", { name: /navigation menu/i })).toBeHidden();
+      await expect(page.locator(".nav-actions a")).toBeVisible();
+      await expect(page.locator(".mobile-navigation")).toBeHidden();
+      const headerHeight = await page
+        .locator(".site-header")
+        .evaluate((element) => element.getBoundingClientRect().height);
+      expect(headerHeight, `header stays compact at ${width}px`).toBeLessThanOrEqual(76);
+      const layout = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        viewport: innerWidth,
+      }));
+      expect(layout.scroll, `desktop header does not overflow at ${width}px`).toBeLessThanOrEqual(
+        layout.viewport,
+      );
       continue;
     }
 
@@ -129,8 +136,10 @@ test("navigation switches once at the shared breakpoint and stays visible at eve
     const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(mobileNav).toBeVisible();
     await expect(mobileNav.getByRole("link", { name: "Security", exact: true })).toBeVisible();
-    await expect(mobileNav.getByRole("link", { name: "Deploy", exact: true })).toBeVisible();
     await expect(mobileNav.getByRole("link", { name: "Community & Enterprise" })).toBeVisible();
+    await expect(mobileNav.locator(".mobile-nav-group").nth(2).locator("summary")).toHaveText(
+      "More",
+    );
     const bounds = await mobileNav.boundingBox();
     expect(bounds?.width, `mobile menu has a visible box at ${width}px`).toBeGreaterThan(0);
     expect(bounds?.x).toBeGreaterThanOrEqual(0);
@@ -140,158 +149,72 @@ test("navigation switches once at the shared breakpoint and stays visible at eve
   }
 });
 
-test("desktop dropdowns support keyboard, click, outside dismissal, and every destination", async ({
+test("desktop primary links navigate directly and the compact More menu exposes secondary pages", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
 
-  const platform = page.locator(".nav-dropdown-platform");
-  const platformTrigger = platform.locator(":scope > summary");
-  await platformTrigger.focus();
+  const more = page.locator(".nav-dropdown-more");
+  const moreTrigger = more.locator(":scope > summary");
+  await moreTrigger.focus();
   await page.keyboard.press("ArrowDown");
-  await expect(platform).toHaveAttribute("open", "");
-  await expect(page.getByRole("link", { name: "Platform overview" })).toBeFocused();
+  await expect(more).toHaveAttribute("open", "");
+  await expect(more.getByRole("link", { name: "How it works" })).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(platform).not.toHaveAttribute("open", "");
-  await expect(platformTrigger).toBeFocused();
+  await expect(more).not.toHaveAttribute("open", "");
+  await expect(moreTrigger).toBeFocused();
 
-  await platformTrigger.click();
-  await expect(platform.getByRole("link", { name: "Fleet management" })).toBeVisible();
+  await moreTrigger.click();
+  await expect(more.getByRole("link", { name: "Product tour" })).toBeVisible();
+  const menuBounds = await more.locator(".nav-menu").boundingBox();
+  expect(menuBounds?.height).toBeLessThan(320);
+  expect(menuBounds?.width).toBeLessThan(320);
   await page.getByRole("heading", { level: 1 }).click();
-  await expect(platform).not.toHaveAttribute("open", "");
+  await expect(more).not.toHaveAttribute("open", "");
 
-  for (const width of [1920, 1440, 1366, 1280, 1201]) {
+  for (const width of [1920, 1440, 1366, 1280, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    const resources = page.locator(".nav-dropdown-resources");
-    await resources.locator(":scope > summary").click();
-    const panel = resources.locator(".nav-menu");
-    await expect(panel.getByRole("link", { name: "Documentation" })).toBeVisible();
+    await page.locator(".nav-dropdown-more > summary").click();
+    const panel = page.locator(".nav-dropdown-more .nav-menu");
+    await expect(panel.getByRole("link", { name: "Deployment" })).toBeVisible();
     const bounds = await panel.boundingBox();
-    expect(bounds?.width, `resource menu has a visible box at ${width}px`).toBeGreaterThan(0);
+    expect(bounds?.width, `More menu is compact at ${width}px`).toBeLessThan(320);
+    expect(bounds?.height).toBeLessThan(320);
     expect(bounds?.x).toBeGreaterThanOrEqual(0);
     expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(width);
     await page.keyboard.press("Escape");
-    await expect(resources).not.toHaveAttribute("open", "");
+    await expect(page.locator(".nav-dropdown-more")).not.toHaveAttribute("open", "");
   }
   await page.setViewportSize({ width: 1440, height: 900 });
 
   const destinations = [
-    {
-      group: "Platform",
-      menu: ".nav-dropdown-platform",
-      label: "Platform overview",
-      href: "/platform",
-    },
-    {
-      group: "Platform",
-      menu: ".nav-dropdown-platform",
-      label: "Fleet management",
-      href: "/platform/fleet-management",
-    },
-    {
-      group: "Platform",
-      menu: ".nav-dropdown-platform",
-      label: "Campaign orchestration",
-      href: "/platform/orchestration",
-    },
-    {
-      group: "Platform",
-      menu: ".nav-dropdown-platform",
-      label: "Execution safety",
-      href: "/platform/execution-safety",
-    },
-    {
-      group: "Platform",
-      menu: ".nav-dropdown-platform",
-      label: "Recovery and verification",
-      href: "/platform/recovery",
-    },
-    {
-      group: "Solutions",
-      menu: ".nav-dropdown-solutions",
-      label: "Solutions overview",
-      href: "/solutions",
-    },
-    {
-      group: "Solutions",
-      menu: ".nav-dropdown-solutions",
-      label: "Enterprise infrastructure",
-      href: "/solutions/enterprise",
-    },
-    {
-      group: "Solutions",
-      menu: ".nav-dropdown-solutions",
-      label: "Kubernetes operations",
-      href: "/solutions/kubernetes",
-    },
-    {
-      group: "Solutions",
-      menu: ".nav-dropdown-solutions",
-      label: "Linux infrastructure",
-      href: "/solutions/linux",
-    },
-    {
-      group: "Solutions",
-      menu: ".nav-dropdown-solutions",
-      label: "Private infrastructure",
-      href: "/solutions/private-infrastructure",
-    },
-    { group: "Resources", menu: ".nav-dropdown-resources", label: "Documentation", href: "/docs" },
-    {
-      group: "Resources",
-      menu: ".nav-dropdown-resources",
-      label: "Architecture",
-      href: "/architecture",
-    },
-    {
-      group: "Resources",
-      menu: ".nav-dropdown-resources",
-      label: "Product tour",
-      href: "/product-tour",
-    },
-    { group: "Resources", menu: ".nav-dropdown-resources", label: "Roadmap", href: "/roadmap" },
-    { group: "Resources", menu: ".nav-dropdown-resources", label: "About", href: "/about" },
-    {
-      group: "Main navigation",
-      menu: ".desktop-nav",
-      label: "How it works",
-      href: "/#how-it-works",
-    },
-    { group: "Main navigation", menu: ".desktop-nav", label: "Security", href: "/security" },
-    {
-      group: "Main navigation",
-      menu: ".desktop-nav",
-      label: "Deploy",
-      href: "/architecture#deployment",
-    },
-    {
-      group: "Main navigation",
-      menu: ".desktop-nav",
-      label: "Community & Enterprise",
-      href: "/editions",
-    },
-    {
-      group: "Main navigation",
-      menu: ".nav-actions",
-      label: "Request an evaluation",
-      href: "/contact",
-    },
-    { group: "Brand", menu: ".nav-inner", label: "KORDEX FLEET PLATFORM", href: "/" },
+    { menu: ".desktop-nav", label: "Platform", href: "/platform" },
+    { menu: ".desktop-nav", label: "Solutions", href: "/solutions" },
+    { menu: ".desktop-nav", label: "Architecture", href: "/architecture" },
+    { menu: ".desktop-nav", label: "Security", href: "/security" },
+    { menu: ".desktop-nav", label: "Community & Enterprise", href: "/editions" },
+    { menu: ".desktop-nav", label: "Documentation", href: "/docs" },
+    { menu: ".nav-actions", label: "Request evaluation", href: "/contact" },
+    { menu: ".nav-dropdown-more", label: "How it works", href: "/#how-it-works" },
+    { menu: ".nav-dropdown-more", label: "Deployment", href: "/architecture#deployment" },
+    { menu: ".nav-dropdown-more", label: "Product tour", href: "/product-tour" },
+    { menu: ".nav-dropdown-more", label: "Roadmap", href: "/roadmap" },
+    { menu: ".nav-dropdown-more", label: "About", href: "/about" },
+    { menu: ".nav-dropdown-more", label: "Contact", href: "/contact" },
+    { menu: ".nav-inner", label: "KORDEX FLEET PLATFORM", href: "/" },
   ];
 
   for (const destination of destinations) {
     await page.goto("/");
-    const isDropdown = destination.menu.startsWith(".nav-dropdown");
-    if (isDropdown) {
-      await page.locator(`${destination.menu} > summary`).click();
-    }
+    const isDropdown = destination.menu === ".nav-dropdown-more";
+    if (isDropdown) await page.locator(`${destination.menu} > summary`).click();
     const navigation = page.locator(destination.menu);
     const linkContainer = isDropdown ? navigation.locator(".nav-menu") : navigation;
     const link = linkContainer.getByRole("link", { name: destination.label, exact: true });
-    await expect(link, `${destination.group}: ${destination.label}`).toBeVisible();
+    await expect(link, destination.label).toBeVisible();
     await link.click();
     await expect(page).toHaveURL(
       new RegExp(destination.href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
@@ -306,13 +229,13 @@ test("desktop dropdowns support keyboard, click, outside dismissal, and every de
   }
 
   await page.goto("/security");
-  const resourcesFromSecurity = page.locator(".nav-dropdown-resources");
-  await resourcesFromSecurity.locator(":scope > summary").click();
-  await resourcesFromSecurity
+  const moreFromSecurity = page.locator(".nav-dropdown-more");
+  await moreFromSecurity.locator(":scope > summary").click();
+  await moreFromSecurity
     .locator(".nav-menu")
-    .getByRole("link", { name: "Architecture", exact: true })
+    .getByRole("link", { name: "Product tour", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/architecture$/);
+  await expect(page).toHaveURL(/\/product-tour$/);
   await expect(page.locator("main h1")).toBeVisible();
 });
 
@@ -332,8 +255,6 @@ test("mobile navigation groups expand, links close the menu, and history remains
   const nav = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(nav).toBeVisible();
 
-  const resources = nav.locator(".mobile-nav-group").nth(2);
-  await resources.locator("summary").click();
   const docsLink = nav.getByRole("link", { name: "Documentation" });
   await expect(docsLink).toBeVisible();
   await docsLink.click();
@@ -383,8 +304,7 @@ test("native disclosures preserve desktop and mobile navigation without JavaScri
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.locator(".nav-dropdown-platform > summary").click();
-  await page.getByRole("link", { name: "Platform overview" }).click();
+  await page.locator(".desktop-nav a[href='/platform']").click();
   await expect(page).toHaveURL(/\/platform$/);
   await expect(page.locator("main h1")).toBeVisible();
   await context.close();
@@ -585,13 +505,22 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
     );
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("link", { name: "Explore Kordex" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Request an evaluation" }).first()).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Request an evaluation|Request evaluation/ }).first(),
+    ).toBeVisible();
   }
 });
 
 test("mobile navigation Escape restores focus to its trigger", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
+  await page.setViewportSize({ width: 900, height: 844 });
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
   await page.keyboard.press("Escape");

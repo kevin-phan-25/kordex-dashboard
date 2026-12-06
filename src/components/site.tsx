@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
@@ -23,12 +24,13 @@ const solutionLinks: NavigationLink[] = [
   { href: "/solutions/private-infrastructure", label: "Private infrastructure" },
 ];
 
-const resourceLinks: NavigationLink[] = [
-  { href: "/docs", label: "Documentation" },
-  { href: "/architecture", label: "Architecture" },
+const secondaryLinks: NavigationLink[] = [
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/architecture#deployment", label: "Deployment" },
   { href: "/product-tour", label: "Product tour" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 function DesktopDropdown({
@@ -94,12 +96,15 @@ function MobileLinkGroup({
 }
 
 export function MarketingNavbar() {
+  const pathname = usePathname();
   const [mobileOpenState, setMobileOpenState] = useState(false);
   const mobileOpen = useRef(false);
   const header = useRef<HTMLElement>(null);
   const mobileNavigation = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
+  const isCurrentPath = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   const closeDesktopMenus = () => {
     header.current
@@ -167,11 +172,19 @@ export function MarketingNavbar() {
       if (mobileOpen.current) closeMobileMenu();
     };
 
+    const onResize = () => {
+      if (window.matchMedia("(min-width: 1024px)").matches && mobileOpen.current) {
+        closeMobileMenu();
+      }
+    };
+
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -191,38 +204,58 @@ export function MarketingNavbar() {
         </Link>
 
         <nav className="desktop-nav" aria-label="Main navigation">
-          <DesktopDropdown
-            id="platform"
-            label="Platform"
-            links={platformLinks}
-            onNavigate={closeMenus}
-            onKeyDown={handleDropdownKeys}
-          />
-          <DesktopDropdown
-            id="solutions"
-            label="Solutions"
-            links={solutionLinks}
-            onNavigate={closeMenus}
-            onKeyDown={handleDropdownKeys}
-          />
-          <Link className="nav-link" href="/#how-it-works" onClick={() => closeMenus()}>
-            How it works
+          <Link
+            className={`nav-link${isCurrentPath("/platform") ? " is-active" : ""}`}
+            href="/platform"
+            aria-current={pathname === "/platform" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
+            Platform
           </Link>
-          <Link className="nav-link" href="/security" onClick={() => closeMenus()}>
+          <Link
+            className={`nav-link${isCurrentPath("/solutions") ? " is-active" : ""}`}
+            href="/solutions"
+            aria-current={pathname === "/solutions" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
+            Solutions
+          </Link>
+          <Link
+            className={`nav-link${isCurrentPath("/architecture") ? " is-active" : ""}`}
+            href="/architecture"
+            aria-current={pathname === "/architecture" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
+            Architecture
+          </Link>
+          <Link
+            className={`nav-link${isCurrentPath("/security") ? " is-active" : ""}`}
+            href="/security"
+            aria-current={pathname === "/security" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
             Security
           </Link>
-          <Link className="nav-link" href="/architecture#deployment" onClick={() => closeMenus()}>
-            Deploy
-          </Link>
-          <Link className="nav-link nav-editions" href="/editions" onClick={() => closeMenus()}>
+          <Link
+            className={`nav-link nav-editions${isCurrentPath("/editions") ? " is-active" : ""}`}
+            href="/editions"
+            aria-current={pathname === "/editions" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
             Community &amp; Enterprise
           </Link>
+          <Link
+            className={`nav-link${isCurrentPath("/docs") ? " is-active" : ""}`}
+            href={docsHref}
+            aria-current={pathname === "/docs" ? "page" : undefined}
+            onClick={() => closeMenus()}
+          >
+            Documentation
+          </Link>
           <DesktopDropdown
-            id="resources"
-            label="Resources"
-            links={resourceLinks.map((link) =>
-              link.href === "/docs" ? { ...link, href: docsHref } : link,
-            )}
+            id="more"
+            label="More"
+            links={secondaryLinks}
             onNavigate={closeMenus}
             onKeyDown={handleDropdownKeys}
           />
@@ -234,7 +267,7 @@ export function MarketingNavbar() {
             href="/contact"
             onClick={() => closeMenus()}
           >
-            Request an evaluation <ArrowRight size={14} aria-hidden="true" />
+            Request evaluation <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
 
@@ -277,23 +310,21 @@ export function MarketingNavbar() {
               links={solutionLinks}
               onNavigate={() => closeMobileMenu()}
             />
-            <Link href="/#how-it-works" onClick={() => closeMobileMenu()}>
-              How it works
+            <Link href="/architecture" onClick={() => closeMobileMenu()}>
+              Architecture
             </Link>
             <Link href="/security" onClick={() => closeMobileMenu()}>
               Security
             </Link>
-            <Link href="/architecture#deployment" onClick={() => closeMobileMenu()}>
-              Deploy
-            </Link>
             <Link href="/editions" onClick={() => closeMobileMenu()}>
               Community &amp; Enterprise
             </Link>
+            <Link href={docsHref} onClick={() => closeMobileMenu()}>
+              Documentation
+            </Link>
             <MobileLinkGroup
-              label="Resources"
-              links={resourceLinks.map((link) =>
-                link.href === "/docs" ? { ...link, href: docsHref } : link,
-              )}
+              label="More"
+              links={secondaryLinks}
               onNavigate={() => closeMobileMenu()}
             />
           </div>
@@ -303,7 +334,7 @@ export function MarketingNavbar() {
               href="/contact"
               onClick={() => closeMobileMenu()}
             >
-              Request an evaluation <ArrowRight size={15} aria-hidden="true" />
+              Request evaluation <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </div>
