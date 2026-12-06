@@ -9,5 +9,6 @@ export const siteUrl = (
     : configuredSiteUrl || productionSiteUrl
 ).replace(/\/$/, "");
 export const siteName = "Kordex Fleet Platform";
+export const communityRepoUrl = "https://github.com/kevin-phan-25/kordex";
 export const defaultDescription =
   "Coordinate Kubernetes and Linux infrastructure maintenance across cloud, on-premises, and restricted environments—with independent local safety, controlled execution, and auditable recovery.";

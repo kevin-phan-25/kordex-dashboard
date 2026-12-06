@@ -23,6 +23,8 @@ const routes = [
   "/privacy",
   "/terms",
   "/product-tour",
+  "/deploy",
+  "/how-it-works",
 ];
 
 test("all public routes render meaningful page content", async ({ page }) => {
@@ -52,7 +54,9 @@ test("editions explain the shared safety rule and proposed commercial boundary",
     page.getByRole("heading", { name: "Production safety is never a paid feature." }),
   ).toBeVisible();
   await expect(
-    page.getByText(/No pricing, trial, or orderable Enterprise package is published/),
+    page.getByText(
+      /No pricing, trial, software license, Community release, or orderable Enterprise package is published/,
+    ),
   ).toBeVisible();
 });
 
@@ -84,14 +88,23 @@ test("desktop navigation stays available above 767px and mobile navigation start
 }) => {
   test.setTimeout(90000);
   await page.goto("/");
-  const destinations = [
+  const desktopDestinations = [
+    ["Platform", "/platform"],
+    ["Solutions", "/solutions"],
+    ["How it works", "/how-it-works"],
+    ["Security", "/security"],
+    ["Deploy", "/deploy"],
+    ["Editions", "/editions"],
+    ["Documentation", "/docs"],
+  ];
+  const mobileDestinations = [
     ["Home", "/"],
     ["Platform", "/platform"],
     ["Solutions", "/solutions"],
-    ["How it works", "/#how-it-works"],
+    ["How it works", "/how-it-works"],
     ["Architecture", "/architecture"],
     ["Security", "/security"],
-    ["Deploy", "/architecture#deployment"],
+    ["Deploy", "/deploy"],
     ["Editions", "/editions"],
     ["Product Tour", "/product-tour"],
     ["Documentation", "/docs"],
@@ -122,7 +135,6 @@ test("desktop navigation stays available above 767px and mobile navigation start
       await expect(page.locator("#mobile-navigation")).toBeHidden();
       await expect(desktop.locator("details, summary")).toHaveCount(0);
       await expect(page.locator(".nav-dropdown, .nav-menu")).toHaveCount(0);
-      expect(await desktop.locator(".nav-link.is-active").getAttribute("href")).toBe("/");
       const desktopLinks = await desktop.locator("a").evaluateAll((links) =>
         links.map((element) => {
           const link = element as HTMLAnchorElement;
@@ -141,8 +153,8 @@ test("desktop navigation stays available above 767px and mobile navigation start
           };
         }),
       );
-      expect(desktopLinks).toHaveLength(destinations.length);
-      for (const [index, [label, href]] of destinations.entries()) {
+      expect(desktopLinks).toHaveLength(desktopDestinations.length);
+      for (const [index, [label, href]] of desktopDestinations.entries()) {
         const link = desktopLinks[index];
         expect(link, `${label} has a rendered link at ${width}px`).toMatchObject({
           label,
@@ -165,7 +177,7 @@ test("desktop navigation stays available above 767px and mobile navigation start
     await mobileToggle.click();
     const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(mobileNav).toBeVisible();
-    for (const [label, href] of destinations) {
+    for (const [label, href] of mobileDestinations) {
       const link = mobileNav.locator(`a[href="${href}"]`).first();
       await expect(link, `${label} is visible in the mobile menu at ${width}px`).toBeVisible();
     }
@@ -190,19 +202,13 @@ test("every desktop link navigates directly at wide and compact widths", async (
   test.skip(testInfo.project.name !== "desktop");
   test.setTimeout(120000);
   const destinations = [
-    { label: "Home", href: "/" },
     { label: "Platform", href: "/platform" },
     { label: "Solutions", href: "/solutions" },
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Architecture", href: "/architecture" },
+    { label: "How it works", href: "/how-it-works" },
     { label: "Security", href: "/security" },
-    { label: "Deploy", href: "/architecture#deployment" },
+    { label: "Deploy", href: "/deploy" },
     { label: "Editions", href: "/editions" },
-    { label: "Product Tour", href: "/product-tour" },
     { label: "Documentation", href: "/docs" },
-    { label: "Roadmap", href: "/roadmap" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ];
 
   for (const width of [1440, 1024, 768]) {
@@ -270,6 +276,13 @@ test("mobile navigation groups expand, links close the menu, and history remains
   const aboutLink = shortMenu.getByRole("link", { name: "About" });
   await aboutLink.scrollIntoViewIfNeeded();
   await expect(aboutLink).toBeInViewport();
+
+  await page.locator(".mobile-menu-toggle").click();
+  await expect(nav).toBeHidden();
+  await page.locator(".mobile-menu-toggle").click();
+  await expect(nav).toBeVisible();
+  await page.locator("main").click({ position: { x: 16, y: 16 } });
+  await expect(nav).toBeHidden();
 });
 
 test("native disclosures preserve desktop and mobile navigation without JavaScript", async ({
@@ -390,6 +403,17 @@ test("contact form requires valid fields before submission", async ({ page }) =>
   await page.getByRole("button", { name: "Send inquiry" }).click();
   await expect(page.getByLabel("Name")).toBeFocused();
   await expect(page.getByLabel("Name")).toHaveAttribute("required", "");
+  for (const label of [
+    "Work email",
+    "Organization",
+    "Role",
+    "Approximate infrastructure size",
+    "Deployment environment",
+    "Evaluation interest",
+  ]) {
+    await expect(page.getByLabel(label)).toHaveAttribute("required", "");
+  }
+  await expect(page.getByLabel("Message Optional")).not.toHaveAttribute("required", "");
   await page.getByLabel("Name").fill("Sample User");
   await page.getByLabel("Work email").fill("not-an-email");
   await expect
@@ -417,12 +441,29 @@ test("interactive safety illustration distinguishes eligible and blocked cases",
   await expect(page.getByText(/payments-api PDB allows 0 disruptions/)).toBeVisible();
 });
 
+test("homepage product preview switches between clearly labeled sample states", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const preview = page.getByRole("group", { name: /Illustrative Kordex product preview/ });
+  await expect(preview).toBeVisible();
+  await preview.getByRole("button", { name: "Maintenance blocked" }).click();
+  await expect(preview.getByText(/payments-api allows zero disruptions/)).toBeVisible();
+  await preview.getByRole("button", { name: "Approval & recovery" }).click();
+  await expect(
+    preview.getByRole("region", { name: "Illustrative approval and recovery timeline" }),
+  ).toBeVisible();
+  await expect(preview.getByText("Illustrative state · not production evidence")).toBeVisible();
+  await preview.getByRole("button", { name: "Fleet overview" }).click();
+  await expect(preview.getByText("example-east-01").first()).toBeVisible();
+});
+
 test("homepage share metadata matches the new positioning", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle("Upgrade infrastructure. Not your risk. | Kordex");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /Coordinate Kubernetes and Linux infrastructure maintenance/,
+    /Plan and coordinate Kubernetes fleet maintenance/,
   );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",
@@ -435,8 +476,11 @@ test("homepage share metadata matches the new positioning", async ({ page }) => 
 });
 
 test("key public pages have no critical or serious axe violations", async ({ page }) => {
+  test.setTimeout(90000);
   for (const route of [
     "/",
+    "/how-it-works",
+    "/deploy",
     "/architecture",
     "/security",
     "/docs",
@@ -463,6 +507,8 @@ test("key public pages have no critical or serious axe violations", async ({ pag
 test("public pages do not overflow at the selected viewport", async ({ page }) => {
   for (const route of [
     "/",
+    "/how-it-works",
+    "/deploy",
     "/platform",
     "/architecture",
     "/security",
@@ -494,7 +540,16 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       layout.viewport,
     );
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore Kordex" })).toBeVisible();
+    await expect(page.locator(".home-hero-actions a.button-primary")).toHaveAttribute(
+      "href",
+      "/contact",
+    );
+    await expect(page.locator(".home-docs-link").first()).toHaveAttribute("href", "/docs");
+    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toHaveAttribute(
+      "href",
+      "https://github.com/kevin-phan-25/kordex",
+    );
     await expect(
       page.getByRole("link", { name: /Request an evaluation|Request evaluation/ }).first(),
     ).toBeVisible();
@@ -529,7 +584,30 @@ test("SEO endpoints and canonical metadata are present", async ({ page, request 
   expect((await request.get("/sitemap.xml")).status()).toBe(200);
 });
 
+test("footer keeps secondary pages and policy routes discoverable", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator(".site-footer");
+  for (const [label, href] of [
+    ["Architecture", "/architecture"],
+    ["Roadmap", "/roadmap"],
+    ["Product Tour", "/product-tour"],
+    ["About", "/about"],
+    ["Contact", "/contact"],
+    ["Security", "/security"],
+    ["Privacy", "/privacy"],
+    ["Terms", "/terms"],
+    ["Deploy", "/deploy"],
+    ["Documentation", "/docs"],
+  ]) {
+    await expect(footer.getByRole("link", { name: label, exact: true })).toHaveAttribute(
+      "href",
+      href,
+    );
+  }
+});
+
 test("internal links on public routes resolve successfully", async ({ page, request }) => {
+  test.setTimeout(90000);
   const broken: string[] = [];
   for (const route of routes) {
     await page.goto(route);
@@ -540,11 +618,14 @@ test("internal links on public routes resolve successfully", async ({ page, requ
           anchors.map((anchor) => (anchor as HTMLAnchorElement).getAttribute("href") || ""),
         ),
       ]);
-    for (const href of hrefs) {
-      const path = href.split(/[?#]/, 1)[0];
-      const response = await request.get(path);
-      if (!response.ok()) broken.push(`${route} → ${href} (${response.status()})`);
-    }
+    const routeResults = await Promise.all(
+      hrefs.map(async (href) => {
+        const path = href.split(/[?#]/, 1)[0];
+        const response = await request.get(path);
+        return response.ok() ? null : `${route} → ${href} (${response.status()})`;
+      }),
+    );
+    broken.push(...routeResults.filter((result): result is string => result !== null));
   }
   expect(broken).toEqual([]);
 });

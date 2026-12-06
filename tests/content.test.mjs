@@ -10,6 +10,8 @@ test("all required product routes are represented in the App Router", async () =
     "solutions",
     "architecture",
     "security",
+    "deploy",
+    "how-it-works",
     "docs",
     "roadmap",
     "about",
@@ -44,10 +46,13 @@ test("edition messaging keeps safety shared and the commercial model proposed", 
   const all = `${editions}\n${home}`.replace(/\s+/g, " ");
   assert.match(all, /name: "Community"/);
   assert.match(all, /name: "Enterprise"/);
-  assert.match(all, /PROPOSED COMMUNITY FOUNDATION/);
+  assert.match(all, /PUBLIC COMMUNITY DEVELOPMENT/);
   assert.match(all, /PLANNED COMMERCIAL DIRECTION/);
   assert.match(all, /Production safety is never a paid feature/);
-  assert.match(all, /pricing, trial, or orderable Enterprise package is published/);
+  assert.match(
+    all,
+    /No pricing, trial, software license, Community release, or orderable Enterprise package is published/,
+  );
   assert.doesNotMatch(all, /INTENDED FREE|No arbitrary node or cluster cap/);
 });
 
@@ -67,8 +72,9 @@ test("homepage states the commercial value without a qualification report in the
   const image = await source("src/app/opengraph-image.tsx");
   assert.match(overview, /Upgrade infrastructure\./);
   assert.match(overview, /Not your risk\./);
-  assert.match(overview, /Request an evaluation/);
-  assert.match(overview, /href="\/product-tour"/);
+  assert.match(overview, /Request evaluation/);
+  assert.match(overview, /Explore Community/);
+  assert.match(overview, /communityRepoUrl/);
   assert.match(overview, /href="\/docs"/);
   assert.match(overview, /local safety/);
   assert.doesNotMatch(overview, /0\/22|22 required real-host|NOT RUN/);

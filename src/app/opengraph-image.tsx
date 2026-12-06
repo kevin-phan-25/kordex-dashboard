@@ -64,10 +64,31 @@ export default function OpenGraphImage() {
         </span>
       </div>
       <div
-        style={{ display: "flex", alignItems: "center", gap: 14, color: "#64748B", fontSize: 13 }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          color: "#94A3B8",
+          fontSize: 12,
+        }}
       >
-        <span style={{ width: 32, height: 1, background: "#38BDF8" }} />
-        <span>KORDEX FLEET PLATFORM</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span style={{ width: 32, height: 2, background: "#38BDF8" }} />
+          <span>KORDEX FLEET PLATFORM</span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+          <span style={{ padding: "9px 12px", border: "1px solid #2C4056", borderRadius: 6 }}>
+            PLAN
+          </span>
+          <span style={{ color: "#38BDF8", fontSize: 17 }}>→</span>
+          <span style={{ padding: "9px 12px", border: "1px solid #2C4056", borderRadius: 6 }}>
+            LOCAL SAFETY
+          </span>
+          <span style={{ color: "#38BDF8", fontSize: 17 }}>→</span>
+          <span style={{ padding: "9px 12px", border: "1px solid #2C4056", borderRadius: 6 }}>
+            VERIFY
+          </span>
+        </div>
       </div>
     </div>,
     size,

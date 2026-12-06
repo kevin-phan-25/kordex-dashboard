@@ -31,6 +31,33 @@ const principles: { icon: LucideIcon; title: string; detail: string }[] = [
   },
 ];
 
+const productAreas: { icon: LucideIcon; title: string; detail: string; href: string }[] = [
+  {
+    icon: Network,
+    title: "Clusters",
+    detail: "See connected inventory, freshness, and reported health across a fleet.",
+    href: "/platform/fleet-management",
+  },
+  {
+    icon: Server,
+    title: "Nodes",
+    detail: "Review readiness, identity, and the signals available before maintenance.",
+    href: "/platform/fleet-management",
+  },
+  {
+    icon: Blocks,
+    title: "Workloads",
+    detail: "Bring workload context and disruption blockers into the maintenance review.",
+    href: "/platform/execution-safety",
+  },
+  {
+    icon: Workflow,
+    title: "Maintenance",
+    detail: "Plan explicit targets, collect approval, and track supported operations.",
+    href: "/platform/orchestration",
+  },
+];
+
 const differentiators: {
   icon: LucideIcon;
   title: string;
@@ -78,6 +105,15 @@ const differentiators: {
     detail:
       "Signed campaigns keep explicit targets, independent approval, operation status, blockers, and reported outcomes together.",
     boundary: "Audit records are not a compliance certification or external immutable archive.",
+  },
+  {
+    icon: KeyRound,
+    title: "Enterprise delegated governance",
+    message: "Set clear operational boundaries across teams.",
+    detail:
+      "Kordex's Enterprise direction includes delegated access and governance for distributed organizations.",
+    boundary:
+      "Enterprise runtime features remain under development or acceptance; no commercial package is generally available.",
   },
 ];
 
@@ -176,67 +212,119 @@ export function HomePrinciples() {
   );
 }
 
+export function AudienceStrip() {
+  return (
+    <section className="audience-strip" aria-labelledby="audience-title">
+      <div className="shell audience-strip-inner">
+        <div>
+          <span className="section-kicker">FOR PLATFORM AND SRE TEAMS</span>
+          <h2 id="audience-title">Built for people responsible for infrastructure at scale.</h2>
+          <p>
+            Designed for distributed Kubernetes fleets, Linux hosts, data centers, and hybrid
+            environments where maintenance crosses team and system boundaries.
+          </p>
+        </div>
+        <ul aria-label="Representative operating environments">
+          <li>Enterprise data centers</li>
+          <li>Self-managed Kubernetes</li>
+          <li>Hybrid infrastructure</li>
+          <li>Restricted networks</li>
+        </ul>
+        <small>Deployment and compatibility still require site-specific validation.</small>
+      </div>
+    </section>
+  );
+}
+
+export function ProductAreas() {
+  return (
+    <section className="home-section product-areas" aria-labelledby="product-areas-title">
+      <div className="shell">
+        <div className="home-section-heading">
+          <span className="section-kicker">ONE FLEET VIEW</span>
+          <h2 id="product-areas-title">
+            Clusters, nodes, workloads, and maintenance in one workflow.
+          </h2>
+          <p>
+            Start with operational context. Plan only the changes supported by current evidence and
+            policy.
+          </p>
+        </div>
+        <div className="product-areas-grid">
+          {productAreas.map(({ icon: Icon, title, detail, href }) => (
+            <Link className="product-area-card" href={href} key={title}>
+              <span>
+                <Icon size={19} aria-hidden="true" />
+              </span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              <b>Explore {title.toLowerCase()}</b>
+            </Link>
+          ))}
+        </div>
+        <p className="product-areas-limit">
+          Kordex coordinates supported Kubernetes maintenance. It is not a VM or bare-metal
+          provisioning platform.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export function OperatingModel() {
   return (
     <section className="home-section operating-model" id="how-it-works">
       <span id="operating-loop" className="operating-loop-anchor" aria-hidden="true" />
       <div className="shell">
         <div className="home-section-heading">
-          <span className="section-kicker">THE OPERATING PROBLEM</span>
-          <h2>Maintenance gets risky when every tool holds a different piece.</h2>
+          <span className="section-kicker">HOW IT WORKS</span>
+          <h2>Coordinate maintenance from discovery through recovery.</h2>
           <p>
-            Teams can lose the thread between inventory, workload safety, change approval,
-            execution, and recovery.
+            Replace scattered checks and handoffs with one reviewable path. The local operator
+            retains authority to stop unsafe work.
           </p>
         </div>
         <div className="workflow-contrast">
           <div className="workflow-track fragmented-track">
             <div className="workflow-track-label">
-              <span>SCATTERED WORKFLOW</span>
-              <b>Scripts, tickets, and handoffs</b>
+              <span>THE OPERATIONAL CHALLENGE</span>
+              <b>Context is spread across tools and teams</b>
             </div>
-            <div
-              className="workflow-chips"
-              role="group"
-              aria-label="Typical manual maintenance steps"
-              tabIndex={0}
-            >
-              {[
-                "Inventory",
-                "Kubernetes checks",
-                "PDB review",
-                "Approval",
-                "Cordon & drain",
-                "Host automation",
-                "Reboot",
-                "Workload recovery",
-                "Audit",
-              ].map((step, index) => (
-                <span key={step}>
-                  {index > 0 && <i aria-hidden="true" />}
-                  {step}
-                </span>
-              ))}
-            </div>
+            <ul className="workflow-fragments">
+              <li>Inventory and freshness</li>
+              <li>Workload safety checks</li>
+              <li>Change tickets and approval</li>
+              <li>Scripts, execution, and recovery</li>
+            </ul>
           </div>
           <div className="workflow-track kordex-track">
             <div className="workflow-track-label">
-              <span>KORDEX OPERATING MODEL</span>
-              <b>One visible maintenance workflow</b>
+              <span>KORDEX COORDINATION FLOW</span>
+              <b>Three steps, with a local safety veto</b>
             </div>
-            <ol
-              className="workflow-chips"
-              aria-label="Kordex maintenance coordination model"
-              tabIndex={0}
-            >
-              {["Discover", "Plan", "Review safety", "Approve", "Execute", "Verify"].map((step) => (
-                <li key={step}>{step}</li>
-              ))}
+            <ol className="workflow-steps" aria-label="Kordex maintenance coordination model">
+              <li>
+                <h3>Discover</h3>
+                <p>Review clusters, nodes, workload signals, and freshness.</p>
+              </li>
+              <li>
+                <h3>Govern</h3>
+                <p>Plan targets, inspect blockers, and obtain separate approval.</p>
+              </li>
+              <li>
+                <h3>Execute and verify</h3>
+                <p>Let local checks decide, then inspect operation and recovery evidence.</p>
+              </li>
             </ol>
-            <p>The management plane coordinates. The local operator keeps the safety veto.</p>
+            <p className="operating-safety-note">
+              Central authorization does not override local safety.
+            </p>
           </div>
         </div>
         <div className="model-links">
+          <Link href="/how-it-works">
+            See the full workflow <ArrowRight size={15} />
+          </Link>
           <Link href="/product-tour">
             Explore the sample workflow <ArrowUpRight size={15} />
           </Link>

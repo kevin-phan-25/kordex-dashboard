@@ -7,6 +7,8 @@ const fixedRoutes = [
   "/platform",
   "/editions",
   "/solutions",
+  "/how-it-works",
+  "/deploy",
   "/architecture",
   "/security",
   "/docs",

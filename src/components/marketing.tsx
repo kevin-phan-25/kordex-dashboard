@@ -63,12 +63,12 @@ export function SectionHeading({
 }
 
 export function CallToAction({
-  title = "Bring control to your infrastructure operations.",
-  body = "Explore the Kordex architecture or start a technical evaluation.",
-  primaryHref = "/docs",
-  primaryLabel = "Explore documentation",
-  secondaryHref = "/contact",
-  secondaryLabel = "Contact the Kordex team",
+  title = "Take control of your next maintenance window.",
+  body = "Review the current product boundaries, then discuss a technical evaluation or explore the public Community project.",
+  primaryHref = "/contact",
+  primaryLabel = "Request evaluation",
+  secondaryHref = "/editions#community",
+  secondaryLabel = "Explore Community",
 }: {
   title?: string;
   body?: string;
@@ -93,6 +93,9 @@ export function CallToAction({
           <Link className="button button-secondary" href={secondaryHref}>
             {secondaryLabel}
             <ArrowUpRight size={15} />
+          </Link>
+          <Link className="cta-docs-link" href="/docs">
+            Read documentation <ArrowRight size={14} />
           </Link>
         </div>
       </div>
@@ -165,7 +168,7 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
         actions={
           <>
             <Link className="button button-primary" href="/contact">
-              Request an evaluation
+              Request evaluation
               <ArrowRight size={15} />
             </Link>
             <Link className="button button-secondary" href="/product-tour">

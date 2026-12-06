@@ -55,28 +55,22 @@ export function MarketingNavbar() {
   const mobileToggle = useRef<HTMLButtonElement>(null);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
   const desktopLinks: NavigationLink[] = [
-    { href: "/", label: "Home" },
     { href: "/platform", label: "Platform" },
     { href: "/solutions", label: "Solutions" },
-    { href: "/#how-it-works", label: "How it works" },
-    { href: "/architecture", label: "Architecture" },
+    { href: "/how-it-works", label: "How it works" },
     { href: "/security", label: "Security" },
-    { href: "/architecture#deployment", label: "Deploy" },
+    { href: "/deploy", label: "Deploy" },
     { href: "/editions", label: "Editions" },
-    { href: "/product-tour", label: "Product Tour" },
     { href: docsHref, label: "Documentation" },
-    { href: "/roadmap", label: "Roadmap" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
   ];
   const mobileLinks: NavigationLink[] = [
     { href: "/", label: "Home" },
     { href: "/platform", label: "Platform" },
     { href: "/solutions", label: "Solutions" },
-    { href: "/#how-it-works", label: "How it works" },
+    { href: "/how-it-works", label: "How it works" },
     { href: "/architecture", label: "Architecture" },
     { href: "/security", label: "Security" },
-    { href: "/architecture#deployment", label: "Deploy" },
+    { href: "/deploy", label: "Deploy" },
     { href: "/editions", label: "Editions" },
     { href: "/product-tour", label: "Product Tour" },
     { href: docsHref, label: "Documentation" },
@@ -235,10 +229,10 @@ export function MarketingNavbar() {
               <Link href="/">Home</Link>
               <Link href="/platform">Platform</Link>
               <Link href="/solutions">Solutions</Link>
-              <Link href="/#how-it-works">How it works</Link>
+              <Link href="/how-it-works">How it works</Link>
               <Link href="/architecture">Architecture</Link>
               <Link href="/security">Security</Link>
-              <Link href="/architecture#deployment">Deploy</Link>
+              <Link href="/deploy">Deploy</Link>
               <Link href="/editions">Editions</Link>
               <Link href="/product-tour">Product Tour</Link>
               <Link href={docsHref}>Documentation</Link>
@@ -255,7 +249,7 @@ export function MarketingNavbar() {
                   {item.label}
                 </Link>
               ))}
-              <Link href="/contact">Request an evaluation</Link>
+              <Link href="/contact">Request evaluation</Link>
             </div>
           </div>
         </nav>
@@ -286,25 +280,31 @@ export function MarketingFooter() {
           <div>
             <h2>Platform</h2>
             <Link href="/platform">Overview</Link>
-            <Link href="/platform/fleet-management">Fleet management</Link>
-            <Link href="/platform/orchestration">Campaigns</Link>
-            <Link href="/platform/execution-safety">Execution safety</Link>
+            <Link href="/solutions">Solutions</Link>
+            <Link href="/how-it-works">How it works</Link>
+            <Link href="/product-tour">Product Tour</Link>
+            <Link href="/editions">Community &amp; Enterprise</Link>
           </div>
           <div>
-            <h2>Explore</h2>
-            <Link href="/editions">Community &amp; Enterprise</Link>
+            <h2>Resources</h2>
+            <Link href="/deploy">Deploy</Link>
             <Link href="/architecture">Architecture</Link>
-            <Link href="/security">Security</Link>
             <Link href="/docs">Documentation</Link>
             <Link href="/roadmap">Roadmap</Link>
-            <Link href="/product-tour">Product tour</Link>
+            <a href="https://github.com/kevin-phan-25/kordex">Public Community repository</a>
+          </div>
+          <div>
+            <h2>Trust</h2>
+            <Link href="/security">Security</Link>
+            <Link href="/roadmap">Product maturity</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
           <div>
             <h2>Company</h2>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+            <Link href="/contact">Request evaluation</Link>
           </div>
         </div>
       </div>

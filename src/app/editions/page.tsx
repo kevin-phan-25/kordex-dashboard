@@ -10,6 +10,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { CallToAction, Eyebrow, PageHero } from "@/components/marketing";
+import { communityRepoUrl } from "@/lib/site";
 
 export const metadata = {
   title: "Community and Enterprise editions",
@@ -24,15 +25,27 @@ const editions = [
     id: "community",
     code: "COMMUNITY",
     name: "Community",
-    label: "PROPOSED COMMUNITY FOUNDATION",
+    label: "PUBLIC COMMUNITY DEVELOPMENT",
     icon: Boxes,
     summary:
       "A useful self-managed starting point for fleet visibility and controlled maintenance.",
     features: [
-      "Fleet, cluster, and node inventory",
-      "Signed campaigns, independent approval, and audit history",
-      "Constrained worker drain and recovery paths",
-      "Local safety and recovery safeguards",
+      {
+        name: "Fleet, cluster, and node visibility",
+        status: "Implemented · not production-qualified",
+      },
+      {
+        name: "Signed campaigns and independent approval",
+        status: "Implemented · not production-qualified",
+      },
+      {
+        name: "Constrained worker drain and recovery",
+        status: "Implemented · not production-qualified",
+      },
+      {
+        name: "Self-managed deployment procedures",
+        status: "Documented · site validation required",
+      },
     ],
     tone: "community",
   },
@@ -44,10 +57,13 @@ const editions = [
     icon: Building2,
     summary: "Governance and coordination options for complex, distributed organizations.",
     features: [
-      "Enterprise identity federation and scoped roles",
-      "Delegated administration and fleet governance",
-      "Approval policies and campaign templates",
-      "Reporting, evidence export, and commercial integrations",
+      {
+        name: "Enterprise identity and delegated roles",
+        status: "Under development or acceptance",
+      },
+      { name: "Multi-site administration and governance", status: "Planned direction" },
+      { name: "Reusable policies and campaign templates", status: "Planned direction" },
+      { name: "Advanced reporting and integrations", status: "Planned direction" },
     ],
     tone: "enterprise",
   },
@@ -66,7 +82,7 @@ export default function EditionsPage() {
       <PageHero
         eyebrow="KORDEX / EDITIONS"
         title="A shared operational core. A proposed Enterprise direction."
-        description="Kordex is exploring a useful self-managed Community foundation and additional Enterprise governance. Safety stays shared across any future editions."
+        description="Review the public Community foundation and proposed Enterprise direction. The repository is public, but no software license or release is published yet. Safety stays shared across any future editions."
         actions={
           <>
             <Link className="button button-primary" href="#community">
@@ -123,14 +139,14 @@ export default function EditionsPage() {
         <div className="shell">
           <div className="edition-lineup-heading">
             <div>
-              <Eyebrow>CHOOSE YOUR OPERATING MODEL</Eyebrow>
-              <h2>Built for your scale.</h2>
+              <Eyebrow>IMPLEMENTATION STATUS</Eyebrow>
+              <h2>Compare what exists with what remains planned.</h2>
             </div>
-            <p>Differentiate on coordination and governance—not on safety.</p>
+            <p>Each status describes capability maturity, not a paid entitlement.</p>
           </div>
-          <div className="edition-lineup">
+          <div className="edition-lineup" role="list" aria-label="Community and Enterprise status">
             {editions.map(({ id, code, name, label, icon: Icon, summary, features, tone }) => (
-              <article className={`edition-product-card ${tone}`} id={id} key={id}>
+              <article className={`edition-product-card ${tone}`} id={id} key={id} role="listitem">
                 <div className="edition-product-top">
                   <div className="edition-product-symbol">
                     <Icon size={20} />
@@ -143,14 +159,30 @@ export default function EditionsPage() {
                 </div>
                 <p className="edition-product-summary">{summary}</p>
                 <ul>
-                  {features.map((feature) => (
+                  {features.map(({ name: feature, status }) => (
                     <li key={feature}>
-                      <Check size={15} aria-hidden="true" />
-                      {feature}
+                      <CircleAlert size={14} aria-hidden="true" />
+                      <span>
+                        <span className="edition-feature-status">{status}</span>
+                        {feature}
+                      </span>
                     </li>
                   ))}
                 </ul>
-                <span className="edition-product-state">PROPOSED BOUNDARY</span>
+                {id === "community" ? (
+                  <>
+                    <span className="edition-product-state">
+                      Public repository · no license or release published
+                    </span>
+                    <a className="edition-repository-link" href={communityRepoUrl}>
+                      Browse the Community repository <ArrowRight size={14} />
+                    </a>
+                  </>
+                ) : (
+                  <span className="edition-product-state">
+                    Not a generally available commercial package
+                  </span>
+                )}
               </article>
             ))}
           </div>
@@ -188,12 +220,12 @@ export default function EditionsPage() {
             <span className="edition-status-eyebrow">PROJECT STATUS</span>
             <p>
               This is product direction, not a released edition model. Host package and provider
-              upgrade paths are not production-qualified; review current implementation and
-              qualification status before evaluating a real environment.
+              upgrade paths are opt-in and not production-qualified; review current implementation
+              and qualification status before evaluating a real environment.
             </p>
             <span className="edition-status-detail">
-              No pricing, trial, or orderable Enterprise package is published. Software license
-              terms are not finalized.
+              No pricing, trial, software license, Community release, or orderable Enterprise
+              package is published.
             </span>
           </div>
           <Link href="/roadmap" aria-label="View Kordex roadmap">
@@ -206,9 +238,9 @@ export default function EditionsPage() {
         title="Evaluate the current Kordex foundation."
         body="Review the architecture and maturity record, then discuss whether a technical evaluation fits your operating model."
         primaryHref="/contact"
-        primaryLabel="Request an evaluation"
-        secondaryHref="/contact"
-        secondaryLabel="Contact the team"
+        primaryLabel="Request evaluation"
+        secondaryHref="/editions#community"
+        secondaryLabel="Explore Community"
       />
     </>
   );

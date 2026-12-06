@@ -96,10 +96,10 @@ export default function AboutPage() {
       <CallToAction
         title="Start with a technical conversation."
         body="Discuss an evaluation, deployment model, or the implementation evidence behind Kordex."
-        primaryHref="/architecture"
-        primaryLabel="Explore architecture"
-        secondaryHref="/contact"
-        secondaryLabel="Contact the Kordex team"
+        primaryHref="/contact"
+        primaryLabel="Request evaluation"
+        secondaryHref="/editions#community"
+        secondaryLabel="Explore Community"
       />
     </>
   );

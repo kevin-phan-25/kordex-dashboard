@@ -47,11 +47,32 @@ export function StatusBadge({ children, tone }: { children: ReactNode; tone?: st
 }
 
 export function ProductScreenshotFrame() {
+  const [previewState, setPreviewState] = useState<"fleet" | "blocked" | "recovery">("fleet");
+  const previewText = {
+    fleet: {
+      title: "Fleet overview",
+      description: "Operational context before a maintenance decision.",
+      message: "Sample inventory, readiness, workload signals, and pending work.",
+    },
+    blocked: {
+      title: "Maintenance blocked",
+      description: "A local safety check prevents this sample operation.",
+      message:
+        "Requested: drain worker-02. Local decision: blocked because payments-api allows zero disruptions. Operator review is required.",
+    },
+    recovery: {
+      title: "Approval and recovery",
+      description: "An illustrative sequence of reviewed maintenance stages.",
+      message:
+        "Sample only: independent approval, local checks, controlled execution, and workload recovery review.",
+    },
+  }[previewState];
+
   return (
     <div
       className="product-frame"
-      role="img"
-      aria-label="Illustrative product interface with fictional clusters, node readiness, a workload issue, a blocked maintenance campaign, and pending recovery verification"
+      role="group"
+      aria-label="Illustrative Kordex product preview. All names and data are fictional."
     >
       <div className="product-frame-top">
         <div className="frame-window-controls">
@@ -59,11 +80,34 @@ export function ProductScreenshotFrame() {
           <i />
           <i />
         </div>
-        <span>KORDEX / ILLUSTRATIVE INTERFACE</span>
+        <span>KORDEX / ILLUSTRATIVE PRODUCT PREVIEW</span>
         <span className="frame-secure">
           <LockKeyhole size={11} />
           ORGANIZATION SCOPED
         </span>
+      </div>
+      <div className="product-preview-tabs" role="group" aria-label="Product preview sample states">
+        <button
+          type="button"
+          aria-pressed={previewState === "fleet"}
+          onClick={() => setPreviewState("fleet")}
+        >
+          Fleet overview
+        </button>
+        <button
+          type="button"
+          aria-pressed={previewState === "blocked"}
+          onClick={() => setPreviewState("blocked")}
+        >
+          Maintenance blocked
+        </button>
+        <button
+          type="button"
+          aria-pressed={previewState === "recovery"}
+          onClick={() => setPreviewState("recovery")}
+        >
+          Approval &amp; recovery
+        </button>
       </div>
       <div className="product-app">
         <aside className="product-sidebar">
@@ -110,11 +154,21 @@ export function ProductScreenshotFrame() {
           <div className="product-heading">
             <div>
               <span className="tiny-label">FICTIONAL SAMPLE DATA</span>
-              <h3>Maintenance overview</h3>
-              <p>Operational context before a worker maintenance decision.</p>
+              <h3>{previewText.title}</h3>
+              <p>{previewText.description}</p>
             </div>
-            <span className="frame-sample-label">SAMPLE VIEW</span>
+            <span className="frame-sample-label">SAMPLE · ILLUSTRATIVE</span>
           </div>
+          {previewState !== "fleet" && (
+            <div
+              className={`preview-state-message ${previewState}`}
+              role="status"
+              aria-live="polite"
+            >
+              <CircleAlert size={15} aria-hidden="true" />
+              <span>{previewText.message}</span>
+            </div>
+          )}
           <div className="product-metrics">
             <div>
               <span>Cluster health</span>
@@ -137,95 +191,131 @@ export function ProductScreenshotFrame() {
               <small>Local safety review</small>
             </div>
           </div>
-          <div className="product-lower">
-            <section className="frame-table-panel">
+          {previewState === "recovery" ? (
+            <section
+              className="preview-recovery"
+              aria-label="Illustrative approval and recovery timeline"
+            >
               <div className="frame-panel-head">
                 <div>
-                  <b>Fleet context</b>
-                  <span>Fictional reports · freshness shown</span>
+                  <b>Sample maintenance sequence</b>
+                  <span>Illustrative state · not production evidence</span>
                 </div>
-                <span className="frame-link">
-                  3 clusters <ArrowUpRight size={12} />
-                </span>
+                <StatusBadge tone="blue">SAMPLE</StatusBadge>
               </div>
-              <div className="frame-table">
-                <div className="frame-row header">
-                  <span>CLUSTER</span>
-                  <span>READY</span>
-                  <span>STATUS</span>
-                </div>
-                <div className="frame-row">
-                  <b>example-east-01</b>
-                  <span>5 / 5</span>
-                  <StatusBadge>Healthy</StatusBadge>
-                </div>
-                <div className="frame-row">
-                  <b>example-west-02</b>
-                  <span>4 / 4</span>
-                  <StatusBadge>Healthy</StatusBadge>
-                </div>
-                <div className="frame-row">
-                  <b>example-stage-01</b>
-                  <span>1 / 2</span>
-                  <StatusBadge>Stale</StatusBadge>
-                </div>
-              </div>
+              <ol>
+                {[
+                  ["Independent approval", "Reviewer recorded for the sample campaign"],
+                  ["Local safety evaluation", "Operator checks current conditions"],
+                  ["Controlled operation", "Bounded action and checkpoints recorded"],
+                  ["Recovery review", "Workload state inspected after the sample action"],
+                ].map(([title, detail]) => (
+                  <li key={title}>
+                    <span aria-hidden="true">
+                      <Check size={13} />
+                    </span>
+                    <div>
+                      <b>{title}</b>
+                      <small>{detail}</small>
+                    </div>
+                    <StatusBadge tone="green">Illustrative</StatusBadge>
+                  </li>
+                ))}
+              </ol>
             </section>
-            <section className="frame-activity-panel">
-              <div className="frame-panel-head">
-                <div>
-                  <b>Worker maintenance</b>
-                  <span>example-east-01 · 1 target</span>
+          ) : (
+            <div className="product-lower">
+              <section className="frame-table-panel">
+                <div className="frame-panel-head">
+                  <div>
+                    <b>Fleet context</b>
+                    <span>Fictional reports · freshness shown</span>
+                  </div>
+                  <span className="frame-link">
+                    3 clusters <ArrowUpRight size={12} />
+                  </span>
                 </div>
-                <Workflow size={16} />
-              </div>
-              <div className="frame-campaign">
-                <div className="campaign-mark">
-                  <Workflow size={14} />
+                <div className="frame-table">
+                  <div className="frame-row header">
+                    <span>CLUSTER</span>
+                    <span>READY</span>
+                    <span>STATUS</span>
+                  </div>
+                  <div className="frame-row">
+                    <b>example-east-01</b>
+                    <span>5 / 5</span>
+                    <StatusBadge>Healthy</StatusBadge>
+                  </div>
+                  <div className="frame-row">
+                    <b>example-west-02</b>
+                    <span>4 / 4</span>
+                    <StatusBadge>Healthy</StatusBadge>
+                  </div>
+                  <div className="frame-row">
+                    <b>example-stage-01</b>
+                    <span>1 / 2</span>
+                    <StatusBadge>Stale</StatusBadge>
+                  </div>
                 </div>
-                <div>
-                  <b>example-east-01 / worker-02</b>
-                  <span>Controlled drain campaign</span>
-                  <small>
-                    <Clock3 size={11} />
-                    Awaiting review
-                  </small>
+              </section>
+              <section className="frame-activity-panel">
+                <div className="frame-panel-head">
+                  <div>
+                    <b>Worker maintenance</b>
+                    <span>example-east-01 · 1 target</span>
+                  </div>
+                  <Workflow size={16} />
                 </div>
-                <StatusBadge>Pending</StatusBadge>
-              </div>
-              <div className="sample-safety-blocker">
-                <CircleAlert size={14} />
-                <div>
-                  <b>Local safety blocker</b>
-                  <span>payments-api PDB · 0 disruptions allowed</span>
+                <div className="frame-campaign">
+                  <div className="campaign-mark">
+                    <Workflow size={14} />
+                  </div>
+                  <div>
+                    <b>example-east-01 / worker-02</b>
+                    <span>Controlled drain campaign</span>
+                    <small>
+                      <Clock3 size={11} />
+                      Awaiting review
+                    </small>
+                  </div>
+                  <StatusBadge>{previewState === "blocked" ? "Blocked" : "Pending"}</StatusBadge>
                 </div>
-                <StatusBadge>Blocked</StatusBadge>
-              </div>
-              <div className="frame-audit">
-                <div className="audit-mark">
-                  <ShieldCheck size={13} />
+                <div className="sample-safety-blocker">
+                  <CircleAlert size={14} />
+                  <div>
+                    <b>Local safety blocker</b>
+                    <span>payments-api PDB · 0 disruptions allowed</span>
+                  </div>
+                  <StatusBadge>Blocked</StatusBadge>
                 </div>
-                <div>
-                  <b>Recovery verification</b>
-                  <span>Waiting for an eligible operation</span>
+                <div className="frame-audit">
+                  <div className="audit-mark">
+                    <ShieldCheck size={13} />
+                  </div>
+                  <div>
+                    <b>Recovery verification</b>
+                    <span>Waiting for an eligible operation</span>
+                  </div>
+                  <time>—</time>
                 </div>
-                <time>—</time>
-              </div>
-              <div className="frame-audit">
-                <div className="audit-mark blue">
-                  <Fingerprint size={13} />
+                <div className="frame-audit">
+                  <div className="audit-mark blue">
+                    <Fingerprint size={13} />
+                  </div>
+                  <div>
+                    <b>Approval separation</b>
+                    <span>Independent reviewer required</span>
+                  </div>
+                  <time>—</time>
                 </div>
-                <div>
-                  <b>Approval separation</b>
-                  <span>Independent reviewer required</span>
-                </div>
-                <time>—</time>
-              </div>
-            </section>
-          </div>
+              </section>
+            </div>
+          )}
           <div className="sample-caption">
             <CircleAlert size={12} />
-            Illustrative product interface — fictional sample data. Not a live dashboard.
+            {previewState === "recovery"
+              ? "Illustrative product preview — sample workflow only, not evidence of production recovery."
+              : "Illustrative product preview — fictional sample data. Not connected to live infrastructure."}
           </div>
         </div>
       </div>

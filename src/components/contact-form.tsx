@@ -17,9 +17,13 @@ export function ContactForm() {
       const body = [
         `Name: ${String(values.name)}`,
         `Work email: ${String(values.email)}`,
-        `Inquiry: ${String(values.inquiry)}`,
+        `Organization: ${String(values.organization)}`,
+        `Role: ${String(values.role)}`,
+        `Approximate infrastructure size: ${String(values.infrastructureSize)}`,
+        `Deployment environment: ${String(values.environment)}`,
+        `Evaluation interest: ${String(values.inquiry)}`,
         "",
-        String(values.message),
+        String(values.message || "No additional message provided."),
       ].join("\n");
       window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setState("handoff");
@@ -62,26 +66,71 @@ export function ContactForm() {
         </label>
       </div>
       <label>
-        What would you like to discuss?
+        Organization
+        <input required name="organization" autoComplete="organization" maxLength={160} />
+      </label>
+      <div className="form-two-col">
+        <label>
+          Role
+          <select required name="role" defaultValue="">
+            <option value="" disabled>
+              Select your role
+            </option>
+            <option>Platform engineering</option>
+            <option>Site reliability engineering</option>
+            <option>Infrastructure engineering</option>
+            <option>Security</option>
+            <option>Engineering leadership</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>
+          Approximate infrastructure size
+          <select required name="infrastructureSize" defaultValue="">
+            <option value="" disabled>
+              Select a range
+            </option>
+            <option>Fewer than 10 clusters / under 100 nodes</option>
+            <option>10–49 clusters / 100–499 nodes</option>
+            <option>50–199 clusters / 500–1,999 nodes</option>
+            <option>200+ clusters / 2,000+ nodes</option>
+            <option>Not sure / prefer to discuss</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Deployment environment
+        <select required name="environment" defaultValue="">
+          <option value="" disabled>
+            Select an environment
+          </option>
+          <option>Self-managed Kubernetes</option>
+          <option>Cloud-connected infrastructure</option>
+          <option>On-premises data center</option>
+          <option>Restricted network</option>
+          <option>Disconnected / air-gapped evaluation</option>
+          <option>Mixed or other</option>
+        </select>
+      </label>
+      <label>
+        Evaluation interest
         <select required name="inquiry" defaultValue="">
           <option value="" disabled>
-            Select an inquiry type
+            Select an evaluation interest
           </option>
           <option>Technical evaluation</option>
-          <option>Enterprise deployment</option>
-          <option>Pilot program</option>
+          <option>Enterprise governance requirements</option>
+          <option>Design partner conversation</option>
           <option>General question</option>
         </select>
       </label>
       <label>
-        Message
+        Message <span className="form-optional">Optional</span>
         <textarea
-          required
           name="message"
           rows={5}
-          minLength={20}
           maxLength={5000}
-          placeholder="Share a little context about your infrastructure or evaluation."
+          placeholder="Share any context that would help the evaluation conversation. Keep sensitive details out."
         />
       </label>
       <p className="form-privacy">

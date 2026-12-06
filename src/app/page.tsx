@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
 import {
+  AudienceStrip,
   BuyerOutcomes,
   Differentiators,
   HomePrinciples,
   InfrastructureRealities,
   OperatingModel,
+  ProductAreas,
   ToolEcosystem,
 } from "@/components/home-sections";
 import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
+import { communityRepoUrl } from "@/lib/site";
 
 const homeShareTitle = "Upgrade infrastructure. Not your risk. | Kordex";
 const homeDescription =
-  "Coordinate Kubernetes and Linux infrastructure maintenance across cloud, on-premises, and restricted environments—with independent local safety, controlled execution, and auditable recovery.";
+  "Plan and coordinate Kubernetes fleet maintenance across self-managed, cloud, data center, and restricted environments—with independent local safety and auditable outcomes.";
 
 export const metadata: Metadata = {
   title: homeShareTitle,
@@ -47,7 +50,7 @@ export default function HomePage() {
       <section className="home-hero shell">
         <div className="home-hero-copy">
           <span className="home-hero-eyebrow">
-            <i aria-hidden="true" /> INFRASTRUCTURE MAINTENANCE COORDINATION
+            <i aria-hidden="true" /> VENDOR-NEUTRAL INFRASTRUCTURE LIFECYCLE COORDINATION
           </span>
           <h1>
             Upgrade infrastructure.
@@ -55,17 +58,17 @@ export default function HomePage() {
             <em>Not your risk.</em>
           </h1>
           <p>
-            Coordinate Kubernetes and Linux infrastructure maintenance across cloud, on-premises,
-            and restricted environments. Plan the change, enforce local safety, and verify the
-            outcome.
+            Plan and coordinate Kubernetes and Linux maintenance across self-managed fleets, data
+            centers, cloud, and restricted environments. Require approval, keep local safety in
+            control, and inspect the outcome.
           </p>
           <div className="home-hero-actions">
-            <Link className="button button-primary" href="/product-tour">
-              Explore Kordex <ArrowRight size={16} />
+            <Link className="button button-primary" href="/contact">
+              Request evaluation <ArrowRight size={16} />
             </Link>
-            <Link className="button button-secondary" href="/contact">
-              Request an evaluation <ArrowUpRight size={15} />
-            </Link>
+            <a className="button button-secondary" href={communityRepoUrl}>
+              Explore Community <ArrowUpRight size={15} />
+            </a>
           </div>
           <Link className="home-docs-link" href="/docs">
             <BookOpen size={15} /> Read the documentation <ArrowRight size={13} />
@@ -90,7 +93,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      <AudienceStrip />
       <OperatingModel />
+      <ProductAreas />
       <Differentiators />
       <InfrastructureRealities />
       <SafetyDemo />
@@ -103,9 +108,9 @@ export default function HomePage() {
             <ShieldCheck size={18} aria-hidden="true" />
           </span>
           <p>
-            <b>Current status:</b> Fleet inventory, signed approval-driven campaigns, and
-            constrained stateless-worker drain/recovery are implemented. Host package and provider
-            upgrades remain opt-in and not production-qualified.
+            <b>Current status:</b> Fleet inventory, signed campaigns, and constrained drain/recovery
+            are implemented. Host package and GKE upgrade paths remain opt-in and not
+            production-qualified.
           </p>
           <Link href="/roadmap">
             View maturity <ArrowRight size={14} />
@@ -114,18 +119,41 @@ export default function HomePage() {
       </section>
 
       <section className="home-editions">
-        <div className="shell home-editions-inner">
-          <div>
-            <span className="section-kicker">PROPOSED EDITIONS</span>
-            <h2>A shared safety standard across Community and Enterprise.</h2>
+        <div className="shell">
+          <div className="home-editions-heading">
+            <span className="section-kicker">COMMUNITY AND ENTERPRISE</span>
+            <h2>A useful public foundation. A proposed enterprise direction.</h2>
+            <p>
+              Safety stays shared across future editions. Commercial packaging and licensing are not
+              published.
+            </p>
           </div>
-          <p>
-            Edition packaging, licensing, and pricing are not published. Essential local safeguards
-            are not edition-gated.
-          </p>
-          <Link href="/editions">
-            Explore the product direction <ArrowUpRight size={15} />
-          </Link>
+          <div className="home-edition-cards">
+            <article id="community" className="home-edition-card community">
+              <span>COMMUNITY · PUBLIC REPOSITORY</span>
+              <h3>Explore Community</h3>
+              <p>Review the current source, documented workflows, and qualification boundaries.</p>
+              <small>No public release or software license is published yet.</small>
+              <a href={communityRepoUrl}>
+                Explore Community on GitHub <ArrowUpRight size={15} />
+              </a>
+            </article>
+            <article id="enterprise" className="home-edition-card enterprise">
+              <span>ENTERPRISE · PLANNED DIRECTION</span>
+              <h3>Discuss an evaluation</h3>
+              <p>
+                Share governance and deployment requirements with the team. Enterprise is not a
+                generally available commercial package.
+              </p>
+              <small>
+                Identity, delegated governance, and reporting remain under development or
+                acceptance.
+              </small>
+              <Link href="/contact">
+                Request evaluation <ArrowRight size={15} />
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -133,19 +161,19 @@ export default function HomePage() {
         <div className="shell home-final-inner">
           <div>
             <span className="section-kicker">START WITH A REALISTIC VIEW</span>
-            <h2>See how Kordex fits your maintenance workflow.</h2>
+            <h2>Take control of your next infrastructure maintenance window.</h2>
             <p>
-              Explore the isolated product tour, review technical documentation, or discuss an
-              evaluation.
+              Review the current product boundaries, explore the public Community repository, or
+              request a technical evaluation.
             </p>
           </div>
           <div className="home-final-actions">
-            <Link className="button button-primary" href="/product-tour">
-              Explore the product tour <ArrowRight size={15} />
+            <Link className="button button-primary" href="/contact">
+              Request evaluation <ArrowRight size={15} />
             </Link>
-            <Link className="button button-secondary" href="/contact">
-              Request an evaluation <ArrowUpRight size={15} />
-            </Link>
+            <a className="button button-secondary" href={communityRepoUrl}>
+              Explore Community <ArrowUpRight size={15} />
+            </a>
             <Link className="home-docs-link" href="/docs">
               Read the documentation <ArrowRight size={13} />
             </Link>
