@@ -420,9 +420,25 @@ a {
   .site-header:has(.mobile-navigation-nojs) .mobile-menu-toggle {
     display: none;
   }
+  .mobile-nav-inner {
+    padding-block: 8px 14px;
+  }
+  .mobile-nav-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .mobile-nav-links > .mobile-nav-group {
+    grid-column: 1 / -1;
+  }
   .mobile-nav-links > a,
   .mobile-nav-group > summary {
-    font-size: 14px;
+    min-height: 44px;
+    padding-block: 10px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .mobile-nav-ctas {
+    margin-top: 10px;
   }
   .mobile-nav-group > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
