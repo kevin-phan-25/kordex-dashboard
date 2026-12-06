@@ -85,7 +85,7 @@ export function MarketingNavbar() {
     { href: "/contact", label: "Contact" },
   ];
   const isCurrentPath = (href: string) =>
-    pathname === href.split("#")[0] ||
+    (!href.includes("#") && pathname === href) ||
     (href !== "/" && pathname.startsWith(`${href.split("#")[0]}/`));
 
   const closeMobileMenu = (restoreFocus = false) => {

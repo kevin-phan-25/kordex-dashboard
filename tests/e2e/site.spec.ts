@@ -122,6 +122,7 @@ test("desktop navigation stays available above 767px and mobile navigation start
       await expect(page.locator("#mobile-navigation")).toBeHidden();
       await expect(desktop.locator("details, summary")).toHaveCount(0);
       await expect(page.locator(".nav-dropdown, .nav-menu")).toHaveCount(0);
+      expect(await desktop.locator(".nav-link.is-active").getAttribute("href")).toBe("/");
       const desktopLinks = await desktop.locator("a").evaluateAll((links) =>
         links.map((element) => {
           const link = element as HTMLAnchorElement;
