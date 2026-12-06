@@ -14,7 +14,7 @@ import { CallToAction, Eyebrow, PageHero } from "@/components/marketing";
 export const metadata = {
   title: "Community and Enterprise editions",
   description:
-    "A proposed free Community Edition and commercial Enterprise Edition, built on one Kordex core with safety shared across both.",
+    "Review Kordex's proposed Community foundation and Enterprise direction, with operational safety shared and no published pricing or license terms.",
   alternates: { canonical: "/editions" },
   openGraph: { url: "/editions" },
 };
@@ -22,31 +22,32 @@ export const metadata = {
 const editions = [
   {
     id: "community",
-    code: "CE",
+    code: "COMMUNITY",
     name: "Community",
-    label: "INTENDED FREE",
+    label: "PROPOSED COMMUNITY FOUNDATION",
     icon: Boxes,
-    summary: "A capable, self-managed foundation for infrastructure lifecycle operations.",
+    summary:
+      "A useful self-managed starting point for fleet visibility and controlled maintenance.",
     features: [
-      "Fleet inventory and core workflows",
-      "Kubernetes and Linux operations, where qualified",
-      "CLI, API, dashboard, and self-hosted deployment",
-      "No arbitrary node or cluster cap proposed",
+      "Fleet, cluster, and node inventory",
+      "Signed campaigns, independent approval, and audit history",
+      "Constrained worker drain and recovery paths",
+      "Local safety and recovery safeguards",
     ],
     tone: "community",
   },
   {
     id: "enterprise",
-    code: "EE",
+    code: "ENTERPRISE",
     name: "Enterprise",
-    label: "COMMERCIAL DIRECTION",
+    label: "PLANNED COMMERCIAL DIRECTION",
     icon: Building2,
-    summary: "More coordination and control for complex, distributed organizations.",
+    summary: "Governance and coordination options for complex, distributed organizations.",
     features: [
-      "Fleet-wide campaigns and maintenance waves",
-      "Delegated governance and enterprise identity",
-      "ITSM, SIEM, and ecosystem integrations",
-      "Advanced reporting and release channels",
+      "Enterprise identity federation and scoped roles",
+      "Delegated administration and fleet governance",
+      "Approval policies and campaign templates",
+      "Reporting, evidence export, and commercial integrations",
     ],
     tone: "enterprise",
   },
@@ -64,8 +65,8 @@ export default function EditionsPage() {
     <>
       <PageHero
         eyebrow="KORDEX / EDITIONS"
-        title="One core. Two editions."
-        description="Community stays useful on its own. Enterprise adds fleet scale and governance. Operational safety stays shared."
+        title="A shared operational core. A proposed Enterprise direction."
+        description="Kordex is exploring a useful self-managed Community foundation and additional Enterprise governance. Safety stays shared across any future editions."
         actions={
           <>
             <Link className="button button-primary" href="#community">
@@ -83,7 +84,7 @@ export default function EditionsPage() {
           <div className="edition-system-head">
             <Eyebrow>PROPOSED PRODUCT MODEL</Eyebrow>
             <span className="edition-proposal-tag">
-              <span /> NOT SHIPPED
+              <span /> PROPOSED
             </span>
           </div>
           <div className="edition-system-map">
@@ -91,14 +92,14 @@ export default function EditionsPage() {
               <span className="edition-system-code">CE</span>
               <span>
                 <b>Community</b>
-                <small>Core operations</small>
+                <small>Self-managed foundation</small>
               </span>
             </div>
             <div className="edition-system-branch enterprise">
               <span className="edition-system-code">EE</span>
               <span>
                 <b>Enterprise</b>
-                <small>Fleet + governance</small>
+                <small>Governance direction</small>
               </span>
             </div>
             <div className="edition-system-connector" aria-hidden="true">
@@ -110,7 +111,7 @@ export default function EditionsPage() {
               </div>
               <div>
                 <b>Shared Kordex core</b>
-                <small>Orchestration · safety · recovery</small>
+                <small>Coordination · safety · recovery</small>
               </div>
               <span className="edition-live-dot" aria-hidden="true" />
             </div>
@@ -186,8 +187,9 @@ export default function EditionsPage() {
           <div>
             <span className="edition-status-eyebrow">PROJECT STATUS</span>
             <p>
-              This is a product proposal—not separate builds, pricing, or license enforcement. M3
-              remains NOT COMPLETE, with 0/22 real-host qualification scenarios accepted.
+              This is product direction, not a released edition model. Host package and provider
+              upgrade paths are not production-qualified; review current implementation and
+              qualification status before evaluating a real environment.
             </p>
             <span className="edition-status-detail">
               No pricing, trial, or orderable Enterprise package is published. Software license
@@ -201,10 +203,10 @@ export default function EditionsPage() {
       </section>
 
       <CallToAction
-        title="One platform for infrastructure under control."
-        body="Explore the architecture or talk with the Kordex team about the product direction."
-        primaryHref="/architecture"
-        primaryLabel="Explore architecture"
+        title="Evaluate the current Kordex foundation."
+        body="Review the architecture and maturity record, then discuss whether a technical evaluation fits your operating model."
+        primaryHref="/contact"
+        primaryLabel="Request an evaluation"
         secondaryHref="/contact"
         secondaryLabel="Contact the team"
       />

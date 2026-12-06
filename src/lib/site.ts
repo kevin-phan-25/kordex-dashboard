@@ -10,4 +10,4 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 export const siteName = "Kordex Fleet Platform";
 export const defaultDescription =
-  "One control plane for clusters, nodes, and maintenance. Discover fleet inventory, require approval, execute with local safeguards, and verify outcomes.";
+  "Coordinate Kubernetes and Linux infrastructure maintenance across cloud, on-premises, and restricted environments—with independent local safety, controlled execution, and auditable recovery.";

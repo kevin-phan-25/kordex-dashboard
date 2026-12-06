@@ -1,5 +1,4 @@
 import { ArrowRight, Check, CircleAlert, Clock3, Compass } from "lucide-react";
-import Link from "next/link";
 import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { maturityItems } from "@/lib/content";
 
@@ -83,14 +82,18 @@ export default function RoadmapPage() {
             <p>
               M3 is NOT COMPLETE: 0/22 real-host qualification scenarios are accepted. Fixtures,
               simulators, and Kubernetes envtest results do not count as real-host qualification.
-              M4, M5, and M6 remain gated until their required preceding milestones are accepted.
-              Real package changes, reboots, interruption behavior, and recovery need disposable
-              environment evidence and independent review.
+              The required real-host coverage is 11 scenarios on Debian 13 Trixie at the current
+              stable point release selected for the lab and 11 on genuine RHEL 9.8 or later. The
+              single bounded package-and-reboot demonstration does not accept a matrix row. M4, M5,
+              and M6 remain gated until their required preceding milestones are accepted.
             </p>
-            <Link className="text-link" href="/docs">
-              Read qualification documentation
+            <a
+              className="text-link"
+              href="https://github.com/kevin-phan-25/kordex/blob/main/docs/production-upgrade-requirements.md"
+            >
+              Open the source qualification record
               <ArrowRight size={15} />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

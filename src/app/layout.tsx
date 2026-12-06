@@ -5,30 +5,27 @@ import { defaultDescription, siteName, siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: `${siteName} | One control plane for clusters, nodes, and maintenance`,
-    template: `%s | ${siteName}`,
-  },
+  title: { default: "Upgrade infrastructure. Not your risk. | Kordex", template: "%s | Kordex" },
   description: defaultDescription,
   applicationName: siteName,
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
     type: "website",
     siteName,
-    title: `${siteName} | One control plane for clusters, nodes, and maintenance`,
+    title: "Kordex | Upgrade infrastructure. Not your risk.",
     description: defaultDescription,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Kordex — One control plane for clusters, nodes, and maintenance",
+        alt: "Kordex — Upgrade infrastructure. Not your risk.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | One control plane for clusters, nodes, and maintenance`,
+    title: "Kordex | Upgrade infrastructure. Not your risk.",
     description: defaultDescription,
     images: ["/opengraph-image"],
   },

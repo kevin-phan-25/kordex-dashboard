@@ -38,32 +38,61 @@ test("all required product routes are represented in the App Router", async () =
     assert.ok(content.includes(`slug: "${slug}"`), `${slug} content exists`);
 });
 
-test("edition messaging keeps safety shared and commercial features proposed", async () => {
+test("edition messaging keeps safety shared and the commercial model proposed", async () => {
   const editions = await source("src/app/editions/page.tsx");
   const home = await source("src/app/page.tsx");
   const all = `${editions}\n${home}`.replace(/\s+/g, " ");
-  assert.match(all, /Community Edition/);
-  assert.match(all, /Enterprise Edition/);
-  assert.match(all, /INTENDED FREE/);
-  assert.match(all, /COMMERCIAL DIRECTION/);
+  assert.match(all, /name: "Community"/);
+  assert.match(all, /name: "Enterprise"/);
+  assert.match(all, /PROPOSED COMMUNITY FOUNDATION/);
+  assert.match(all, /PLANNED COMMERCIAL DIRECTION/);
   assert.match(all, /Production safety is never a paid feature/);
-  assert.match(all, /M3 remains NOT COMPLETE, with 0\/22/);
-  assert.match(all, /No arbitrary node or cluster cap/);
-  assert.match(all, /not finalized/);
+  assert.match(all, /pricing, trial, or orderable Enterprise package is published/);
+  assert.doesNotMatch(all, /INTENDED FREE|No arbitrary node or cluster cap/);
 });
 
 test("demo labels isolate it from live infrastructure", async () => {
   const tour = await source("src/components/product-tour.tsx");
   assert.match(tour, /NOT CONNECTED TO LIVE INFRASTRUCTURE/);
   assert.match(tour, /local sample state/);
+  assert.match(tour, /payments-api PDB allows 0 disruptions/);
+  assert.match(tour, /Simulate resolving the blocker/);
+  assert.doesNotMatch(tour, /Reboot/);
   assert.doesNotMatch(tour, /fetch\(/);
+});
+
+test("homepage states the commercial value without a qualification report in the hero", async () => {
+  const overview = await source("src/app/page.tsx");
+  const layout = await source("src/app/layout.tsx");
+  const image = await source("src/app/opengraph-image.tsx");
+  assert.match(overview, /Upgrade infrastructure\./);
+  assert.match(overview, /Not your risk\./);
+  assert.match(overview, /Request an evaluation/);
+  assert.match(overview, /href="\/product-tour"/);
+  assert.match(overview, /href="\/docs"/);
+  assert.match(overview, /local safety/);
+  assert.doesNotMatch(overview, /0\/22|22 required real-host|NOT RUN/);
+  assert.doesNotMatch(overview, /lifecycle orchestration/i);
+  assert.match(layout, /Upgrade infrastructure\. Not your risk\./);
+  assert.match(image, /Upgrade infrastructure\./);
+});
+
+test("contact fallback remains public and honest without a provider endpoint", async () => {
+  const email = await source("src/lib/contact.ts");
+  const form = await source("src/components/contact-form.tsx");
+  const contact = await source("src/app/contact/page.tsx");
+  assert.match(email, /kordex\.fleet\.platform@gmail\.com/);
+  assert.match(form, /NEXT_PUBLIC_CONTACT_ENDPOINT/);
+  assert.match(form, /window\.location\.href = `mailto:/);
+  assert.match(contact, /mailto:\$\{contactEmail\}/);
+  assert.doesNotMatch(contact, /Contact delivery is not configured/);
 });
 
 test("product maturity copy keeps upgrade paths unqualified", async () => {
   const overview = await source("src/app/page.tsx");
   const content = await source("src/lib/content.ts");
   assert.match(`${overview}\n${content}`, /not production-qualified/i);
-  assert.match(content, /No host upgrade executor is production-qualified/);
+  assert.match(content, /No host package or reboot executor is production-qualified/);
 });
 
 test("qualification copy keeps real-host evidence and later milestones gated", async () => {
@@ -76,10 +105,9 @@ test("qualification copy keeps real-host evidence and later milestones gated", a
   assert.match(all, /M3 is NOT COMPLETE/);
   assert.match(all, /0\/22/);
   assert.match(all, /Debian 13/);
-  assert.match(all, /approved exact point release/);
-  assert.match(all, /current handoff[^\n]*13\.8|current handoff: 13\.8/i);
+  assert.match(all, /current stable point release/);
   assert.match(all, /genuine RHEL 9\.8/);
-  assert.match(all, /Ubuntu 24\.04 is supplemental only/);
+  assert.match(all, /Ubuntu is supplemental only/);
   assert.match(
     all,
     /fixtures, simulators, and (Kubernetes )?envtest results do not count as real-host qualification/i,

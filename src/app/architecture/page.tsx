@@ -6,7 +6,7 @@ import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/ma
 export const metadata = {
   title: "Architecture",
   description:
-    "Explore the Kordex control plane, signed agent communication, local operator safety, trust boundaries, and deployment model.",
+    "See how Kordex coordinates infrastructure maintenance through a self-managed hub, authenticated agents, durable campaigns, and independent local safeguards.",
   alternates: { canonical: "/architecture" },
   openGraph: { url: "/architecture" },
 };
@@ -25,6 +25,17 @@ export default function ArchitecturePage() {
           </Link>
         }
       />
+      <section className="shell architecture-plain-language">
+        <div>
+          <Eyebrow>IN PLAIN LANGUAGE</Eyebrow>
+          <h2>One place to coordinate. Local control where work happens.</h2>
+        </div>
+        <p>
+          The management plane authenticates users, records approval, and sends signed work outward.
+          Agents report back. The local operator checks current cluster conditions and can hold an
+          operation; the hub does not bypass that veto.
+        </p>
+      </section>
       <section className="section-pad architecture-page-section">
         <div className="shell">
           <SectionHeading
@@ -140,12 +151,10 @@ export default function ArchitecturePage() {
             <h2>Architecture is not qualification.</h2>
             <p>
               Existing interfaces and integration contracts do not make a driver production-ready.
-              Host package/reboot upgrades require all 11 real-host scenarios on Debian 13 Trixie at
-              an approved exact point release (the current handoff specifies 13.8) and all 11 on
-              genuine RHEL 9.8+ at an approved exact image/minor. All 22 rows are NOT RUN, 0/22 are
-              accepted, and M3 is NOT COMPLETE. GKE node-pool upgrade qualification is deferred
-              until that evidence is accepted. The qualification controller and test tooling do not
-              constitute real-host qualification.
+              Host package and provider upgrade paths are opt-in and not production-qualified. M3
+              requires real-host scenarios on Debian 13 at the current stable point release selected
+              for the lab and on genuine RHEL 9.8 or later. All canonical rows remain NOT RUN; a
+              single bounded package-and-reboot lab demonstration does not qualify an executor.
             </p>
             <Link className="text-link" href="/roadmap">
               Review qualification status

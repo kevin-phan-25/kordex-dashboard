@@ -110,7 +110,7 @@ const nodes = [
     status: "Stale",
   },
 ];
-const campaignSteps = ["Preflight", "Approval", "Drain", "Maintenance", "Reboot", "Verification"];
+const campaignSteps = ["Preflight", "Approval", "Drain", "Recovery check", "Verify"];
 
 function DemoMetric({
   label,
@@ -191,14 +191,16 @@ function DataTable({
 export function ProductTour() {
   const [view, setView] = useState<View>("Overview");
   const [phase, setPhase] = useState(0);
-  const [selectedNode, setSelectedNode] = useState(nodes[0]);
+  const [selectedNode, setSelectedNode] = useState(nodes[1]);
   const [selectedCluster, setSelectedCluster] = useState(clusters[0]);
+  const [blockerResolved, setBlockerResolved] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
   function advance() {
     setPhase((value) => Math.min(value + 1, campaignSteps.length - 1));
   }
   function reset() {
     setPhase(0);
+    setBlockerResolved(false);
     setView("Overview");
   }
   function openNode(row: string[]) {
@@ -222,7 +224,15 @@ export function ProductTour() {
     "Audit history": "Audit history",
   };
   const campaignStatus =
-    phase === 0 ? "Pending" : phase >= 5 ? "Verified" : phase === 1 ? "Approved" : "Running";
+    !blockerResolved && phase === 0
+      ? "Blocked"
+      : phase === 0
+        ? "Pending"
+        : phase >= 4
+          ? "Verified"
+          : phase === 1
+            ? "Approved"
+            : "Running";
   return (
     <div className="demo-product-shell">
       <div className="demo-legal-banner">
@@ -314,7 +324,11 @@ export function ProductTour() {
                 SAMPLE ENVIRONMENT <span>/</span> {view.toUpperCase()}
               </span>
               <h1>{titles[view]}</h1>
-              <p>Infrastructure inventory and operational activity for Example Infrastructure.</p>
+              <p>
+                {view === "Overview"
+                  ? "Sample story: a platform engineer reviews a worker drain on example-east-01, starting with a local disruption blocker."
+                  : "Fictional infrastructure records for this isolated browser-only sample."}
+              </p>
             </div>
             <button className="demo-time-filter">
               Last 24 hours <ChevronDown size={14} />
@@ -344,7 +358,7 @@ export function ProductTour() {
                   />
                   <DemoMetric
                     label="Needs attention"
-                    value={phase >= 3 && phase < 5 ? "1" : "0"}
+                    value={phase >= 3 && phase < 4 ? "1" : "0"}
                     meta="Recovery queue"
                     icon={CircleAlert}
                   />
@@ -385,13 +399,15 @@ export function ProductTour() {
                         <Workflow size={15} />
                       </div>
                       <div>
-                        <b>Linux maintenance demonstration</b>
-                        <span>example-east-01 · 3 workers</span>
+                        <b>Worker maintenance · example-east-01</b>
+                        <span>example-east-01 · 1 worker target</span>
                         <small>
                           <Clock3 size={12} />
-                          {phase === 0
-                            ? "Awaiting independent approval"
-                            : campaignSteps[Math.min(phase, 5)]}
+                          {!blockerResolved && phase === 0
+                            ? "PDB condition blocks the plan"
+                            : phase === 0
+                              ? "Awaiting independent approval"
+                              : campaignSteps[Math.min(phase, 4)]}
                         </small>
                       </div>
                       <StatusBadge>{campaignStatus}</StatusBadge>
@@ -520,8 +536,10 @@ export function ProductTour() {
                   </div>
                   <div>
                     <span>CAMPAIGN · SAMPLE-CAM-001</span>
-                    <h2>Linux maintenance demonstration</h2>
-                    <p>Ubuntu worker maintenance · {campaignStatus.toLowerCase()}</p>
+                    <h2>Worker maintenance · example-east-01</h2>
+                    <p>
+                      Constrained drain and recovery illustration · {campaignStatus.toLowerCase()}
+                    </p>
                   </div>
                   <StatusBadge>{campaignStatus}</StatusBadge>
                 </div>
@@ -529,7 +547,7 @@ export function ProductTour() {
                   <div className="demo-panel-heading">
                     <div>
                       <h2>Campaign plan</h2>
-                      <p>Explicit targets and a sample maintenance sequence</p>
+                      <p>One explicit target and a sample maintenance sequence</p>
                     </div>
                     <span className="demo-pill">ILLUSTRATIVE</span>
                   </div>
@@ -543,10 +561,33 @@ export function ProductTour() {
                       <Server size={14} />
                       TARGET NODES
                     </span>
-                    <b>worker-01 · worker-02 · worker-03</b>
+                    <b>worker-02</b>
                   </div>
                   <DemoTimeline phase={phase} />
                 </section>
+                {!blockerResolved ? (
+                  <section className="demo-safety-blocker" aria-live="polite">
+                    <div>
+                      <CircleAlert size={17} />
+                      <b>Local safety blocker · payments-api PDB allows 0 disruptions</b>
+                    </div>
+                    <p>
+                      The local operator holds the sample operation. Approval cannot override this
+                      condition.
+                    </p>
+                    <button
+                      className="button button-secondary"
+                      onClick={() => setBlockerResolved(true)}
+                    >
+                      Simulate resolving the blocker <ArrowRight size={14} />
+                    </button>
+                  </section>
+                ) : (
+                  <div className="demo-inline-note">
+                    <Check size={14} /> Sample blocker marked resolved. A real operator would
+                    re-check current cluster conditions.
+                  </div>
+                )}
                 <div className="demo-inline-note prominent">
                   <CircleAlert size={15} />
                   This product tour only changes its local sample state. It does not connect to a
@@ -569,15 +610,17 @@ export function ProductTour() {
                   <div className="approval-summary">
                     <div>
                       <span>Campaign</span>
-                      <b>Linux maintenance demonstration</b>
+                      <b>Worker drain · sample plan</b>
                     </div>
                     <div>
                       <span>Targets</span>
-                      <b>3 worker nodes · example-east-01</b>
+                      <b>worker-02 · example-east-01</b>
                     </div>
                     <div>
                       <span>Current state</span>
-                      <StatusBadge>{phase === 0 ? "Pending" : "Approved"}</StatusBadge>
+                      <StatusBadge>
+                        {phase === 0 ? (blockerResolved ? "Pending" : "Blocked") : "Approved"}
+                      </StatusBadge>
                     </div>
                     <div>
                       <span>Approver</span>
@@ -586,11 +629,30 @@ export function ProductTour() {
                       </b>
                     </div>
                   </div>
-                  <button className="button button-primary" onClick={advance} disabled={phase >= 1}>
+                  {!blockerResolved && (
+                    <div className="demo-safety-blocker compact" role="status">
+                      <div>
+                        <CircleAlert size={16} />
+                        <b>Approval cannot clear the local PDB blocker.</b>
+                      </div>
+                      <button className="text-button" onClick={() => setView("Campaigns")}>
+                        Review the safety blocker
+                      </button>
+                    </div>
+                  )}
+                  <button
+                    className="button button-primary"
+                    onClick={advance}
+                    disabled={!blockerResolved || phase >= 1}
+                  >
                     {phase >= 1 ? (
                       <>
                         <Check size={15} />
                         Approval simulated
+                      </>
+                    ) : !blockerResolved ? (
+                      <>
+                        Resolve the local blocker first <ArrowRight size={15} />
                       </>
                     ) : (
                       <>
@@ -611,7 +673,7 @@ export function ProductTour() {
                   <div className="demo-panel-heading">
                     <div>
                       <h2>Operation timeline</h2>
-                      <p>Simulated progress for Linux maintenance demonstration</p>
+                      <p>Simulated progress for constrained worker drain and recovery</p>
                     </div>
                     <StatusBadge>{campaignStatus}</StatusBadge>
                   </div>
@@ -650,12 +712,14 @@ export function ProductTour() {
                   )}
                   <button
                     className="button button-primary"
-                    disabled={phase === 0 || phase >= 5}
+                    disabled={!blockerResolved || phase === 0 || phase >= 4}
                     onClick={advance}
                   >
-                    {phase === 0 ? (
+                    {!blockerResolved ? (
+                      "Local safety blocker must be resolved"
+                    ) : phase === 0 ? (
                       "Approval required in demo"
-                    ) : phase >= 5 ? (
+                    ) : phase >= 4 ? (
                       "Workflow complete"
                     ) : (
                       <>
@@ -670,9 +734,9 @@ export function ProductTour() {
               <>
                 <section className="demo-panel recovery-panel">
                   <div
-                    className={`recovery-state-icon ${phase >= 5 ? "complete" : phase >= 3 ? "attention" : "waiting"}`}
+                    className={`recovery-state-icon ${phase >= 4 ? "complete" : phase >= 3 ? "attention" : "waiting"}`}
                   >
-                    {phase >= 5 ? (
+                    {phase >= 4 ? (
                       <CircleCheck size={20} />
                     ) : phase >= 3 ? (
                       <ShieldCheck size={20} />
@@ -681,50 +745,50 @@ export function ProductTour() {
                     )}
                   </div>
                   <span className="demo-panel-kicker">
-                    {phase >= 5
+                    {phase >= 4
                       ? "SIMULATED VERIFICATION"
                       : phase >= 3
                         ? "SIMULATED RECOVERY CHECK"
                         : "NO RECOVERY EVENT IN SAMPLE"}
                   </span>
                   <h2>
-                    {phase >= 5
+                    {phase >= 4
                       ? "Sample workflow verified"
                       : phase >= 3
                         ? "Recovery checks in progress"
                         : "Nothing requires recovery"}
                   </h2>
                   <p>
-                    {phase >= 5
+                    {phase >= 4
                       ? "The demo reached its final sample state. This is not evidence from an actual node or operation."
                       : phase >= 3
-                        ? "The simulation shows a verification stage. No node was drained, rebooted, recovered, or checked against a cluster."
+                        ? "The simulation shows a recovery check. No node was drained, changed, or checked against a cluster."
                         : "Advance the campaign simulation to explore how a recovery and verification status is presented."}
                   </p>
                   <div className="recovery-checks">
                     <div>
-                      <span className={phase >= 5 ? "check-ok" : ""}>
-                        {phase >= 5 ? <Check size={13} /> : <Clock3 size={13} />}
+                      <span className={phase >= 4 ? "check-ok" : ""}>
+                        {phase >= 4 ? <Check size={13} /> : <Clock3 size={13} />}
                       </span>
                       <b>Node readiness report</b>
                       <small>
-                        {phase >= 5 ? "Sample state: ready" : "Waiting for sample workflow"}
+                        {phase >= 4 ? "Sample state: ready" : "Waiting for sample workflow"}
                       </small>
                     </div>
                     <div>
-                      <span className={phase >= 5 ? "check-ok" : ""}>
-                        {phase >= 5 ? <Check size={13} /> : <Clock3 size={13} />}
+                      <span className={phase >= 4 ? "check-ok" : ""}>
+                        {phase >= 4 ? <Check size={13} /> : <Clock3 size={13} />}
                       </span>
                       <b>Operation checkpoint</b>
-                      <small>{phase >= 5 ? "Sample state: recorded" : "Not yet recorded"}</small>
+                      <small>{phase >= 4 ? "Sample state: recorded" : "Not yet recorded"}</small>
                     </div>
                     <div>
-                      <span className={phase >= 5 ? "check-ok" : ""}>
-                        {phase >= 5 ? <Check size={13} /> : <Clock3 size={13} />}
+                      <span className={phase >= 4 ? "check-ok" : ""}>
+                        {phase >= 4 ? <Check size={13} /> : <Clock3 size={13} />}
                       </span>
                       <b>Human review</b>
                       <small>
-                        {phase >= 5
+                        {phase >= 4
                           ? "Required for real operations"
                           : "Remains an operator responsibility"}
                       </small>
@@ -754,7 +818,7 @@ export function ProductTour() {
                     <AuditRow
                       icon={Fingerprint}
                       title="Campaign draft created"
-                      text="Linux maintenance demonstration · 3 explicit targets"
+                      text="Worker drain illustration · 1 explicit target"
                       time="09:14:22"
                     />
                     <AuditRow
@@ -771,6 +835,14 @@ export function ProductTour() {
                         time="09:18:40"
                       />
                     )}
+                    {blockerResolved && (
+                      <AuditRow
+                        icon={ShieldCheck}
+                        title="Sample safety condition updated"
+                        text="Simulated in this browser · not a cluster change"
+                        time="09:17:10"
+                      />
+                    )}
                     {phase >= 2 && (
                       <AuditRow
                         icon={Workflow}
@@ -779,7 +851,7 @@ export function ProductTour() {
                         time="09:20:13"
                       />
                     )}
-                    {phase >= 5 && (
+                    {phase >= 4 && (
                       <AuditRow
                         icon={CircleCheck}
                         title="Sample workflow completed"

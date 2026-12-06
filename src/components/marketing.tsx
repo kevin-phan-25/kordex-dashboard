@@ -164,12 +164,12 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
         description={page.description}
         actions={
           <>
-            <Link className="button button-primary" href="/product-tour">
-              Explore the product tour
+            <Link className="button button-primary" href="/contact">
+              Request an evaluation
               <ArrowRight size={15} />
             </Link>
-            <Link className="button button-secondary" href="/architecture">
-              View architecture
+            <Link className="button button-secondary" href="/product-tour">
+              Explore the product tour
               <ArrowUpRight size={15} />
             </Link>
           </>
@@ -184,9 +184,15 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
         </div>
       )}
       <section className="shell content-section">
+        {page.audience && (
+          <div className="detail-audience">
+            <span>FOR</span>
+            <p>{page.audience}</p>
+          </div>
+        )}
         <div className="summary-panel">
           <div className="summary-label">
-            <Check size={15} /> Product boundary
+            <Check size={15} /> What Kordex supports
           </div>
           <p>{page.summary}</p>
         </div>

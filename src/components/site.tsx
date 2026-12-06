@@ -1,22 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 export function MarketingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const docsHref = process.env.NEXT_PUBLIC_DOCS_URL || "/docs";
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key === "Escape" && mobileOpen) {
         setMobileOpen(false);
+        menuButton.current?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [mobileOpen]);
 
   return (
     <header className="site-header">
@@ -34,16 +36,16 @@ export function MarketingNavbar() {
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <Link className="nav-link" href="/platform">
-            Product
+            Platform
           </Link>
-          <Link className="nav-link" href="/#operating-loop">
+          <Link className="nav-link" href="/solutions">
+            Solutions
+          </Link>
+          <Link className="nav-link" href="/#how-it-works">
             How it works
           </Link>
-          <Link className="nav-link" href="/security">
-            Security
-          </Link>
-          <Link className="nav-link" href="/solutions/private-infrastructure">
-            Deploy
+          <Link className="nav-link nav-editions" href="/editions">
+            Community &amp; Enterprise
           </Link>
         </nav>
         <div className="nav-actions">
@@ -51,10 +53,11 @@ export function MarketingNavbar() {
             Docs
           </Link>
           <Link className="button button-small button-primary" href="/contact">
-            Request access <ArrowRight size={14} aria-hidden="true" />
+            Request an evaluation <ArrowRight size={14} aria-hidden="true" />
           </Link>
         </div>
         <button
+          ref={menuButton}
           className="mobile-menu-toggle"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
@@ -71,28 +74,48 @@ export function MarketingNavbar() {
           <div className="mobile-nav-inner shell">
             <div className="mobile-nav-links">
               <Link href="/platform" onClick={() => setMobileOpen(false)}>
-                Product
+                Platform
               </Link>
-              <Link href="/#operating-loop" onClick={() => setMobileOpen(false)}>
+              <Link href="/solutions" onClick={() => setMobileOpen(false)}>
+                Solutions
+              </Link>
+              <Link href="/#how-it-works" onClick={() => setMobileOpen(false)}>
                 How it works
               </Link>
-              <Link href="/security" onClick={() => setMobileOpen(false)}>
-                Security
-              </Link>
-              <Link href="/solutions/private-infrastructure" onClick={() => setMobileOpen(false)}>
-                Deploy
+              <Link href="/editions" onClick={() => setMobileOpen(false)}>
+                Community &amp; Enterprise
               </Link>
               <Link href={docsHref} onClick={() => setMobileOpen(false)}>
                 Docs
               </Link>
             </div>
+            <details className="mobile-nav-secondary">
+              <summary>More about Kordex</summary>
+              <div>
+                <Link href="/architecture" onClick={() => setMobileOpen(false)}>
+                  Architecture
+                </Link>
+                <Link href="/security" onClick={() => setMobileOpen(false)}>
+                  Security
+                </Link>
+                <Link href="/product-tour" onClick={() => setMobileOpen(false)}>
+                  Product tour
+                </Link>
+                <Link href="/roadmap" onClick={() => setMobileOpen(false)}>
+                  Roadmap
+                </Link>
+                <Link href="/about" onClick={() => setMobileOpen(false)}>
+                  About
+                </Link>
+              </div>
+            </details>
             <div className="mobile-nav-ctas">
               <Link
                 className="button button-primary"
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
               >
-                Request access <ArrowRight size={15} />
+                Request an evaluation <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -118,7 +141,7 @@ export function MarketingFooter() {
               <small>FLEET PLATFORM</small>
             </span>
           </Link>
-          <p>One control plane for clusters, nodes, and maintenance.</p>
+          <p>Upgrade infrastructure. Not your risk.</p>
         </div>
         <div className="footer-links">
           <div>

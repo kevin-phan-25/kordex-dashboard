@@ -51,7 +51,7 @@ export function ProductScreenshotFrame() {
     <div
       className="product-frame"
       role="img"
-      aria-label="Illustrative product interface with fictional sample infrastructure"
+      aria-label="Illustrative product interface with fictional clusters, node readiness, a workload issue, a blocked maintenance campaign, and pending recovery verification"
     >
       <div className="product-frame-top">
         <div className="frame-window-controls">
@@ -59,7 +59,7 @@ export function ProductScreenshotFrame() {
           <i />
           <i />
         </div>
-        <span>KORDEX SAMPLE / OVERVIEW</span>
+        <span>KORDEX / ILLUSTRATIVE INTERFACE</span>
         <span className="frame-secure">
           <LockKeyhole size={11} />
           ORGANIZATION SCOPED
@@ -76,7 +76,7 @@ export function ProductScreenshotFrame() {
             <b>KORDEX</b>
           </div>
           <div className="product-org">
-            <span className="tiny-label">SAMPLE ORGANIZATION</span>
+            <span className="tiny-label">SAMPLE ENVIRONMENT</span>
             <b>Example Infrastructure</b>
             <ChevronRight size={13} />
           </div>
@@ -109,72 +109,64 @@ export function ProductScreenshotFrame() {
         <div className="product-content">
           <div className="product-heading">
             <div>
-              <span className="tiny-label">SAMPLE DATA · EXAMPLE ENVIRONMENT</span>
-              <h3>Fleet overview</h3>
-              <p>Operational context across your registered infrastructure.</p>
+              <span className="tiny-label">FICTIONAL SAMPLE DATA</span>
+              <h3>Maintenance overview</h3>
+              <p>Operational context before a worker maintenance decision.</p>
             </div>
-            <button className="frame-filter">
-              Last 24 hours <ChevronRight size={13} />
-            </button>
+            <span className="frame-sample-label">SAMPLE VIEW</span>
           </div>
           <div className="product-metrics">
             <div>
-              <span>Registered clusters</span>
-              <strong>03</strong>
-              <small>
-                <span className="metric-arrow">↗</span> Inventory current
-              </small>
+              <span>Cluster health</span>
+              <strong>02 / 03</strong>
+              <small>2 healthy · 1 stale</small>
             </div>
             <div>
-              <span>Reporting nodes</span>
-              <strong>12</strong>
-              <small>Across 3 clusters</small>
+              <span>Nodes ready</span>
+              <strong>11 / 12</strong>
+              <small>Reported sample state</small>
             </div>
             <div>
-              <span>Active campaigns</span>
+              <span>Workload issues</span>
               <strong>01</strong>
-              <small>1 needs review</small>
+              <small>Reported · sample only</small>
             </div>
             <div>
-              <span>Operations requiring attention</span>
-              <strong className="metric-attention">02</strong>
-              <small>Review recovery queue</small>
+              <span>Maintenance</span>
+              <strong className="metric-attention">01</strong>
+              <small>Local safety review</small>
             </div>
           </div>
           <div className="product-lower">
             <section className="frame-table-panel">
               <div className="frame-panel-head">
                 <div>
-                  <b>Cluster inventory</b>
-                  <span>Reported status and freshness</span>
+                  <b>Fleet context</b>
+                  <span>Fictional reports · freshness shown</span>
                 </div>
                 <span className="frame-link">
-                  View fleet <ArrowUpRight size={12} />
+                  3 clusters <ArrowUpRight size={12} />
                 </span>
               </div>
               <div className="frame-table">
                 <div className="frame-row header">
                   <span>CLUSTER</span>
-                  <span>PLATFORM</span>
-                  <span>NODES</span>
+                  <span>READY</span>
                   <span>STATUS</span>
                 </div>
                 <div className="frame-row">
                   <b>example-east-01</b>
-                  <span>Kubernetes 1.30</span>
-                  <span>6</span>
+                  <span>5 / 5</span>
                   <StatusBadge>Healthy</StatusBadge>
                 </div>
                 <div className="frame-row">
                   <b>example-west-02</b>
-                  <span>Kubernetes 1.29</span>
-                  <span>4</span>
+                  <span>4 / 4</span>
                   <StatusBadge>Healthy</StatusBadge>
                 </div>
                 <div className="frame-row">
                   <b>example-stage-01</b>
-                  <span>Reported · 2h ago</span>
-                  <span>2</span>
+                  <span>1 / 2</span>
                   <StatusBadge>Stale</StatusBadge>
                 </div>
               </div>
@@ -182,8 +174,8 @@ export function ProductScreenshotFrame() {
             <section className="frame-activity-panel">
               <div className="frame-panel-head">
                 <div>
-                  <b>Campaign activity</b>
-                  <span>Most recent operational work</span>
+                  <b>Worker maintenance</b>
+                  <span>example-east-01 · 1 target</span>
                 </div>
                 <Workflow size={16} />
               </div>
@@ -192,40 +184,48 @@ export function ProductScreenshotFrame() {
                   <Workflow size={14} />
                 </div>
                 <div>
-                  <b>Worker maintenance · east</b>
-                  <span>example-east-01 · 2 targets</span>
+                  <b>example-east-01 / worker-02</b>
+                  <span>Controlled drain campaign</span>
                   <small>
                     <Clock3 size={11} />
-                    Awaiting independent approval
+                    Awaiting review
                   </small>
                 </div>
                 <StatusBadge>Pending</StatusBadge>
               </div>
+              <div className="sample-safety-blocker">
+                <CircleAlert size={14} />
+                <div>
+                  <b>Local safety blocker</b>
+                  <span>payments-api PDB · 0 disruptions allowed</span>
+                </div>
+                <StatusBadge>Blocked</StatusBadge>
+              </div>
               <div className="frame-audit">
                 <div className="audit-mark">
-                  <Fingerprint size={13} />
+                  <ShieldCheck size={13} />
                 </div>
                 <div>
-                  <b>Approval recorded</b>
-                  <span>Campaign plan reviewed</span>
+                  <b>Recovery verification</b>
+                  <span>Waiting for an eligible operation</span>
                 </div>
-                <time>09:41</time>
+                <time>—</time>
               </div>
               <div className="frame-audit">
                 <div className="audit-mark blue">
-                  <Database size={13} />
+                  <Fingerprint size={13} />
                 </div>
                 <div>
-                  <b>Inventory received</b>
-                  <span>Agent report · example-west-02</span>
+                  <b>Approval separation</b>
+                  <span>Independent reviewer required</span>
                 </div>
-                <time>09:18</time>
+                <time>—</time>
               </div>
             </section>
           </div>
           <div className="sample-caption">
             <CircleAlert size={12} />
-            SAMPLE / ILLUSTRATIVE · Fictional data. Not connected to a live system.
+            Illustrative product interface — fictional sample data. Not a live dashboard.
           </div>
         </div>
       </div>

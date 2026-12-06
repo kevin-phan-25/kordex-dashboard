@@ -59,8 +59,17 @@ const controls = [
     status: "NOT YET QUALIFIED",
     icon: CircleAlert,
     title: "Production upgrade recovery",
-    body: "No host or provider upgrade executor is production-qualified. M3 requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor. All 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Execution gates remain off. Controller and test implementation is not real-host qualification.",
+    body: "Host package and provider upgrade executors are not production-qualified. Their execution gates remain off by default.",
   },
+];
+const evidenceLinks = [
+  ["Security model", "https://github.com/kevin-phan-25/kordex/blob/main/docs/security.md"],
+  ["Threat model", "https://github.com/kevin-phan-25/kordex/blob/main/docs/threat-model.md"],
+  ["Agent protocol", "https://github.com/kevin-phan-25/kordex/blob/main/docs/agent-protocol.md"],
+  [
+    "Upgrade qualification",
+    "https://github.com/kevin-phan-25/kordex/blob/main/docs/KORDEX-UPGRADE-QUALIFICATION.md",
+  ],
 ];
 
 export default function SecurityPage() {
@@ -95,6 +104,18 @@ export default function SecurityPage() {
             ))}
           </div>
         </div>
+      </section>
+      <section className="shell security-qualification-details">
+        <details>
+          <summary>Review the host upgrade qualification boundary</summary>
+          <p>
+            The current M3 bar requires eleven real-host scenarios on Debian 13 Trixie at the
+            current stable point release verified when the lab is provisioned, and eleven on genuine
+            RHEL 9.8 or later. All canonical rows remain NOT RUN; zero are accepted. A single
+            package-and-reboot lab demonstration does not qualify host upgrades or establish
+            workload-drain or zero-downtime behavior.
+          </p>
+        </details>
       </section>
       <section className="security-boundary-section">
         <div className="shell">
@@ -183,6 +204,22 @@ export default function SecurityPage() {
             </p>
           </div>
         </div>
+      </section>
+      <section className="shell security-evidence">
+        <div>
+          <Eyebrow>PUBLIC TECHNICAL EVIDENCE</Eyebrow>
+          <h2>Read the implementation boundaries.</h2>
+        </div>
+        <ul>
+          {evidenceLinks.map(([label, href]) => (
+            <li key={href}>
+              <a href={href}>
+                {label}
+                <ArrowRight size={14} />
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
       <div className="shell security-links">
         <Link href="/architecture">

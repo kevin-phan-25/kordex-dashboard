@@ -32,12 +32,12 @@ const docs: Doc[] = [
     category: "Getting started",
     title: "What is Kordex?",
     summary:
-      "Infrastructure lifecycle coordination with centralized visibility and independent local safety.",
+      "Coordinate Kubernetes and Linux maintenance with centralized planning and independent local safety.",
     source: "docs/product-vision.md",
     sections: [
       {
-        title: "A coordinated operating model",
-        body: "Kordex organizes infrastructure inventory, campaign planning, approval, controlled execution, and operational evidence through one management plane.",
+        title: "A maintenance coordination layer",
+        body: "Kordex organizes fleet inventory, maintenance planning, approval, controlled execution, and operational evidence through one management plane.",
       },
       {
         title: "Local execution remains authoritative",
@@ -45,7 +45,7 @@ const docs: Doc[] = [
       },
       {
         title: "Current qualification",
-        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; all 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only, and GKE node-pool upgrade qualification is deferred until M3 evidence is accepted.",
+        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release verified when the lab is provisioned, plus 11 on genuine RHEL 9.8 or later. All 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu is supplemental only; GKE node-pool upgrades remain separately gated and unqualified.",
       },
     ],
   },
@@ -393,12 +393,12 @@ const docs: Doc[] = [
     category: "Operations",
     title: "M3 host upgrade qualification",
     summary:
-      "Review the required Debian 13.8 and genuine RHEL 9.8+ scenario sets and their current evidence state.",
+      "Review the required Debian 13 and genuine RHEL 9.8+ scenario sets and their current evidence state.",
     source: "docs/production-upgrade-requirements.md",
     sections: [
       {
         title: "Required profiles",
-        body: "M3 requires all 11 canonical cases on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8 or later at an approved exact image/minor. The exact guest and image identities are not recorded in the current qualification matrix. Ubuntu 24.04 is supplemental only and cannot substitute for either profile.",
+        body: "M3 requires all 11 canonical cases on Debian 13 Trixie at the current stable point release verified when the lab is provisioned, and genuine RHEL 9.8 or later (prefer the latest verified minor). Ubuntu is supplemental only and cannot substitute for either profile.",
       },
       {
         title: "Required scenario set",

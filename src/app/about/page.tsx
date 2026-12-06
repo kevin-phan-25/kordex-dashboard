@@ -81,12 +81,10 @@ export default function AboutPage() {
             <Eyebrow>HONEST PRODUCT MATURITY</Eyebrow>
             <h2>Confidence comes from evidence, not labels.</h2>
             <p>
-              Current Kordex implementation supports fleet inventory, signed approval-driven
-              campaigns, and constrained stateless-worker drain/recovery. M3 is NOT COMPLETE: 11
-              real-host scenarios are required on Debian 13 Trixie at an approved exact point
-              release (current handoff: 13.8) and 11 on genuine RHEL 9.8+ at an approved exact
-              image/minor. All 22 rows remain NOT RUN, 0/22 are accepted, and host/provider upgrade
-              gates remain off.
+              Kordex supports fleet inventory, signed approval-driven campaigns, and constrained
+              stateless-worker drain/recovery. Host package and provider upgrade paths remain
+              opt-in, disabled by default, and not production-qualified. The public roadmap links to
+              the current M3 requirements and evidence status.
             </p>
           </div>
           <Link className="button button-secondary" href="/roadmap">

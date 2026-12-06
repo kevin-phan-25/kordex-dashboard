@@ -30,7 +30,7 @@ test("all public routes render meaningful page content", async ({ page }) => {
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("main h1").first(), route).toBeVisible();
-    await expect(page).toHaveTitle(/Kordex Fleet Platform/);
+    await expect(page).toHaveTitle(/Kordex/);
   }
 });
 
@@ -45,14 +45,15 @@ test("editions explain the shared safety rule and proposed commercial boundary",
   page,
 }) => {
   await page.goto("/editions");
-  await expect(page.getByRole("heading", { name: "One core. Two editions." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /shared operational core.*proposed Enterprise direction/i }),
+  ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Production safety is never a paid feature." }),
   ).toBeVisible();
   await expect(
-    page.getByText("No pricing, trial, or orderable Enterprise package is published."),
+    page.getByText(/No pricing, trial, or orderable Enterprise package is published/),
   ).toBeVisible();
-  await expect(page.getByText(/M3 remains NOT COMPLETE, with 0\/22/)).toBeVisible();
 });
 
 test("desktop and mobile navigation expose working links", async ({ page }, testInfo) => {
@@ -62,33 +63,34 @@ test("desktop and mobile navigation expose working links", async ({ page }, test
     await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
     await page
       .getByRole("navigation", { name: "Mobile navigation" })
-      .getByRole("link", { name: "Security" })
+      .getByRole("link", { name: "Solutions" })
       .click();
-    await expect(page).toHaveURL(/\/security$/);
+    await expect(page).toHaveURL(/\/solutions$/);
   } else {
-    await page.getByRole("button", { name: "Platform" }).click();
-    await page.getByRole("menuitem", { name: /Fleet management/ }).click();
-    await expect(page).toHaveURL(/\/platform\/fleet-management$/);
-    await expect(page.locator("main h1")).toContainText("fleet");
+    await page.getByRole("link", { name: "Platform", exact: true }).click();
+    await expect(page).toHaveURL(/\/platform$/);
+    await expect(page.locator("main h1")).toContainText("maintenance");
   }
 });
 
-test("editions navigation opens the comparison on desktop and mobile", async ({
+test("editions navigation opens the proposed product model on desktop and mobile", async ({
   page,
 }, testInfo) => {
   await page.goto("/");
   if (testInfo.project.name === "desktop") {
-    await page.getByRole("button", { name: "Editions" }).click();
-    await page.getByRole("menuitem", { name: "Compare editions" }).click();
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Community & Enterprise", exact: true })
+      .click();
   } else {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await page
       .getByRole("navigation", { name: "Mobile navigation" })
-      .getByRole("link", { name: "Compare editions" })
+      .getByRole("link", { name: "Community & Enterprise" })
       .click();
   }
   await expect(page).toHaveURL(/\/editions$/);
-  await expect(page.locator("main h1")).toContainText("One core. Two editions.");
+  await expect(page.locator("main h1")).toContainText("proposed Enterprise direction");
 });
 
 test("architecture component selection updates its trust boundary details", async ({ page }) => {
@@ -126,10 +128,12 @@ test("product tour walks an isolated simulated campaign without network calls", 
     await page.getByRole("button", { name: label, exact: true }).click();
   };
   await goTo("Campaigns");
+  await expect(page.getByText(/payments-api PDB allows 0 disruptions/)).toBeVisible();
+  await page.getByRole("button", { name: /Simulate resolving the blocker/ }).click();
   await goTo("Approval review");
   await page.getByRole("button", { name: /Simulate independent approval/ }).click();
   await goTo("Execution timeline");
-  for (let i = 0; i < 4; i += 1)
+  for (let i = 0; i < 3; i += 1)
     await page.getByRole("button", { name: /Advance simulated step/ }).click();
   await goTo("Recovery & verification");
   await expect(page.getByRole("heading", { name: "Sample workflow verified" })).toBeVisible();
@@ -140,16 +144,18 @@ test("product tour walks an isolated simulated campaign without network calls", 
   expect(externalRequests).toEqual([]);
 });
 
-test("contact form reports that no submission occurred without an endpoint", async ({ page }) => {
+test("contact page presents an email handoff and documentation path", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByLabel("Name").fill("Sample User");
-  await page.getByLabel("Work email").fill("sample@example.test");
-  await page.getByLabel("What would you like to discuss?").selectOption("Technical evaluation");
-  await page
-    .getByLabel("Message")
-    .fill("I would like to learn more about a Kordex technical evaluation.");
-  await page.getByRole("button", { name: "Send inquiry" }).click();
-  await expect(page.getByRole("status")).toContainText("Your message was not sent");
+  await expect(page.getByText(/Submitting opens your default email application/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "kordex.fleet.platform@gmail.com" })).toHaveAttribute(
+    "href",
+    "mailto:kordex.fleet.platform@gmail.com",
+  );
+  await expect(page.getByRole("link", { name: "Explore documentation" })).toHaveAttribute(
+    "href",
+    "/docs",
+  );
+  await expect(page.getByText(/Contact delivery is not configured/)).toHaveCount(0);
 });
 
 test("contact form requires valid fields before submission", async ({ page }) => {
@@ -166,6 +172,39 @@ test("contact form requires valid fields before submission", async ({ page }) =>
         .evaluate((element) => (element as HTMLInputElement).validity.valid),
     )
     .toBe(false);
+});
+
+test("interactive safety illustration distinguishes eligible and blocked cases", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const eligible = page.getByRole("button", { name: /Eligible operation/ });
+  const blocked = page.getByRole("button", { name: /Blocked by disruption budget/ });
+  await eligible.click();
+  await expect(eligible).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("ELIGIBLE", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Eligibility is not a guarantee/)).toBeVisible();
+  await blocked.click();
+  await expect(blocked).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("BLOCKED", { exact: true })).toBeVisible();
+  await expect(page.getByText(/payments-api PDB allows 0 disruptions/)).toBeVisible();
+});
+
+test("homepage share metadata matches the new positioning", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Upgrade infrastructure. Not your risk. | Kordex");
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /Coordinate Kubernetes and Linux infrastructure maintenance/,
+  );
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    "content",
+    "Upgrade infrastructure. Not your risk. | Kordex",
+  );
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    /opengraph-image/,
+  );
 });
 
 test("key public pages have no critical or serious axe violations", async ({ page }) => {
@@ -214,6 +253,33 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
       width.viewport,
     );
   }
+});
+
+test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", async ({ page }) => {
+  for (const width of [1440, 1280, 768, 390, 375]) {
+    await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
+    await page.goto("/");
+    const layout = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(layout.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(
+      layout.viewport,
+    );
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explore Kordex" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Request an evaluation" }).first()).toBeVisible();
+  }
+});
+
+test("mobile navigation Escape restores focus to its trigger", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeFocused();
 });
 
 test("SEO endpoints and canonical metadata are present", async ({ page, request }) => {

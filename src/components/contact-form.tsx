@@ -5,9 +5,7 @@ import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react
 import { contactEmail } from "@/lib/contact";
 
 export function ContactForm() {
-  const [state, setState] = useState<
-    "idle" | "sending" | "sent" | "failed" | "handoff"
-  >("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "handoff">("idle");
   const [notice, setNotice] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

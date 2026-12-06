@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Kordex — One control plane for clusters, nodes, and maintenance.";
+export const alt = "Kordex — Upgrade infrastructure. Not your risk.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <span style={{ color: "#38BDF8", fontSize: 14, letterSpacing: 3 }}>
-          CLUSTERS · NODES · MAINTENANCE
+          KUBERNETES · LINUX · CONTROLLED MAINTENANCE
         </span>
         <div
           style={{
@@ -56,11 +56,12 @@ export default function OpenGraphImage() {
             letterSpacing: -2,
           }}
         >
-          <span>One control plane for</span>
-          <span style={{ color: "#94A3B8" }}>clusters, nodes,</span>
-          <span style={{ color: "#94A3B8" }}>and maintenance.</span>
+          <span>Upgrade infrastructure.</span>
+          <span style={{ color: "#7DD3FC" }}>Not your risk.</span>
         </div>
-        <span style={{ color: "#94A3B8", fontSize: 19 }}>Plan. Approve. Execute. Verify.</span>
+        <span style={{ color: "#94A3B8", fontSize: 19 }}>
+          Central coordination. Independent local safety.
+        </span>
       </div>
       <div
         style={{ display: "flex", alignItems: "center", gap: 14, color: "#64748B", fontSize: 13 }}

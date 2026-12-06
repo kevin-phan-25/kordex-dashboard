@@ -10,6 +10,7 @@ export type DetailPage = {
   eyebrow: string;
   description: string;
   summary: string;
+  audience?: string;
   sections: ContentSection[];
   status?: string;
 };
@@ -116,7 +117,7 @@ export const platformPages: DetailPage[] = [
       },
     ],
     status:
-      "M3 is NOT COMPLETE: all 22 required real-host rows remain NOT RUN and 0/22 are accepted. M3 requires Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; those exact guest/image identities are not recorded in the current matrix. Host/provider upgrade gates remain off.",
+      "Host and provider upgrade paths are opt-in and not production-qualified. The public roadmap links to the current real-host qualification requirements and evidence status.",
   },
   {
     slug: "recovery",
@@ -158,57 +159,61 @@ export const platformPages: DetailPage[] = [
 export const solutionPages: DetailPage[] = [
   {
     slug: "enterprise",
-    title: "Operational coordination for complex estates.",
+    title: "Give complex infrastructure work a shared operating record.",
     eyebrow: "ENTERPRISE INFRASTRUCTURE",
     description:
-      "Give infrastructure teams a shared view of inventory, campaign intent, approval, execution state, and audit evidence across organization-scoped environments.",
+      "For infrastructure directors, SRE managers, platform leaders, and security reviewers coordinating maintenance across teams and sites.",
     summary:
-      "Kordex is designed for enterprise workflows; production scale, availability targets, and customer value measurements are not claimed without deployment evidence.",
+      "Kordex organizes fleet context, campaign intent, independent approval, execution state, and audit evidence. Production scale, customer savings, and service guarantees are not claimed.",
+    audience: "Infrastructure leadership, platform engineering, SRE, and security teams",
     sections: [
       {
-        title: "A clear operating model",
-        body: "Organization, fleet, site, and cluster boundaries structure inventory and API authorization. Membership roles are checked on API requests.",
+        title: "Coordinate across teams and sites",
+        body: "Use organization, fleet, site, and cluster boundaries to give operators a shared view before work starts. Campaigns make target selection, limits, approval, blockers, and status visible together.",
         points: [
-          "Viewer, operator, approver, and administrator roles",
-          "Tenant-scoped inventory and audit requests",
-          "Revision-checked organization concurrency settings",
+          "Inventory and campaign records are organization-scoped",
+          "Approval is separate from campaign creation and start",
+          "API roles are enforced by the management service",
         ],
       },
       {
-        title: "Coordinate change across teams",
-        body: "Use explicit campaigns to surface target selection, policy, approval, concurrency, and outcome. Separate actors can review and approve work.",
+        title: "Work alongside your existing systems",
+        body: "Kordex is a coordination layer for maintenance. Kubernetes, automation, identity, cloud, and ticketing systems keep their own responsibilities; integrations are listed only where implemented.",
       },
       {
-        title: "Evaluate with evidence",
-        body: "Start with an isolated technical evaluation. Review the deployment model and current qualification matrix before selecting an operation for a real environment.",
+        title: "Evaluate with a bounded workflow",
+        body: "Start with inventory, campaign planning, signed approval, and constrained stateless-worker drain/recovery. Review the deployment and maturity record before selecting a real target.",
       },
     ],
+    status:
+      "Current implementation supports inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery. Production scale and customer value have not been measured.",
   },
   {
     slug: "kubernetes",
-    title: "Kubernetes operations with a local safety boundary.",
+    title: "Coordinate Kubernetes maintenance with local safety in the loop.",
     eyebrow: "KUBERNETES OPERATIONS",
     description:
-      "Coordinate inventory and supported maintenance workflows while the in-cluster operator retains local policy enforcement, reconciliation, and recovery responsibility.",
+      "For platform teams managing multiple clusters, worker pools, disruption budgets, and workload placement constraints.",
     summary:
-      "Kubernetes inventory and constrained stateless-worker drain/recovery have implementation evidence. Distribution support does not imply upgrade qualification.",
+      "Kordex combines reported cluster and node inventory with constrained worker drain/recovery. A local operator checks conditions and keeps the authority to stop work.",
+    audience: "Kubernetes platform and SRE teams",
     sections: [
       {
-        title: "Agent and operator roles",
-        body: "The agent reports identity, heartbeat, inventory, and capability hints. The operator watches maintenance resources and uses Kubernetes APIs for local safety checks and reconciliation.",
+        title: "See cluster and workload context",
+        body: "Agents report inventory and freshness. Workload status and issue visibility are being expanded in bounded steps; they are not a complete observability system.",
       },
       {
-        title: "Start with a bounded workflow",
-        body: "Existing maintenance supports validation and constrained worker drain/recovery. Host upgrades and GKE node-pool upgrades remain separately gated and unqualified.",
+        title: "Keep the drain decision local",
+        body: "The in-cluster operator checks local policy and Kubernetes disruption conditions during the supported worker drain/recovery path. Missing or unsafe evidence can stop the operation.",
         points: [
-          "Disruption budgets and readiness are local inputs",
-          "Kubernetes compatibility entries are not qualification",
-          "Unknown distribution hints remain unknown",
+          "Disruption budgets and readiness are evaluated at the cluster boundary",
+          "Unknown distribution and version signals remain unqualified",
+          "A catalog entry is not a production qualification result",
         ],
       },
       {
-        title: "Know the deployment boundary",
-        body: "Kordex does not require the web dashboard to hold Kubernetes credentials. The management UI calls the organization-scoped API; execution happens through deployed agents and operators.",
+        title: "Separate maintenance from upgrades",
+        body: "Constrained stateless-worker drain/recovery has implementation evidence. Host package and GKE node-pool upgrade paths remain opt-in, disabled by default, and not production-qualified.",
       },
     ],
     status:
@@ -216,54 +221,55 @@ export const solutionPages: DetailPage[] = [
   },
   {
     slug: "linux",
-    title: "A governed path for Linux fleet operations.",
+    title: "Bring Linux hosts into the maintenance conversation.",
     eyebrow: "LINUX INFRASTRUCTURE",
     description:
-      "Understand node identity and policy readiness, then evaluate gated Linux maintenance workflows with explicit safety and qualification boundaries.",
+      "For infrastructure teams coordinating Linux host maintenance alongside the Kubernetes workloads and teams that depend on those hosts.",
     summary:
-      "Host package and reboot execution is opt-in and not production-qualified. M3 requires all 11 scenarios on Debian 13 Trixie at an explicitly approved exact point release (the current handoff specifies 13.8) and genuine RHEL 9.8+ at an approved exact image/minor. All 22 host rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE.",
+      "Linux identity and host maintenance paths can be reviewed in Kordex, but package and reboot execution remains opt-in, disabled by default, and not production-qualified.",
+    audience: "Linux fleet operators and infrastructure engineering teams",
     sections: [
       {
-        title: "Discover before mutation",
-        body: "Linux discovery uses bounded filesystem evidence and explicit OS release identity. Unknown or ambiguous identity must not select a mutating driver.",
+        title: "Keep host identity explicit",
+        body: "Kordex uses bounded host identity and policy evidence. Unknown or ambiguous operating-system identity must not select a mutating executor.",
       },
       {
-        title: "Treat qualification as a release gate",
-        body: "Fixtures, simulators, contract tests, and Kubernetes envtest results do not count as real-host qualification. They do not substitute for real package transactions, reboot, interruption, and verified recovery on disposable systems.",
+        title: "Treat package execution as experimental",
+        body: "A bounded lab package-and-reboot demonstration is not production qualification, workload-drain proof, or evidence of safe recovery across a fleet.",
         points: [
-          "Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor are required",
-          "All 22 required OS/scenario rows remain NOT RUN; 0/22 are accepted and M3 is NOT COMPLETE",
-          "Ubuntu 24.04 is supplemental only; GKE node-pool upgrade qualification is deferred until M3 evidence is accepted",
-          "Offline artifacts and transfer workflows remain under qualification",
+          "The host-upgrade gate is off by default",
+          "Real package, reboot, interruption, and recovery evidence is still required",
+          "Review the public maturity page before evaluating any mutating path",
         ],
       },
       {
-        title: "Make the safety state visible",
-        body: "Gated operations remain disabled by default. A failed or uncertain operation should remain blocked for review rather than be presented as a successful upgrade.",
+        title: "Use Kordex for coordination today",
+        body: "Fleet inventory, signed approvals, constrained campaign execution, and reported recovery state are available for evaluation within their documented limits.",
       },
     ],
-    status: "No host upgrade executor is production-qualified.",
+    status: "No host package or reboot executor is production-qualified.",
   },
   {
     slug: "private-infrastructure",
-    title: "Keep infrastructure under your operational control.",
+    title: "Coordinate maintenance from inside your environment.",
     eyebrow: "PRIVATE INFRASTRUCTURE",
     description:
-      "Explore self-managed and private-network deployment paths with clear boundaries around what has been tested and what still needs site qualification.",
+      "For operators in private, restricted-egress, and disconnected environments who need a clear control-plane and local-execution boundary.",
     summary:
-      "A gated control-plane deployment workflow and private/offline packaging paths are documented. The deployment workflow has not run against a customer target; customer network enforcement and disconnected upgrade workflows are not qualified.",
+      "Kordex documents a self-managed hub-and-spoke deployment path. Customer deployment, network enforcement, fully disconnected operations, and upgrade workflows still require site-specific validation.",
+    audience: "Private cloud, hybrid, restricted-egress, and on-premises infrastructure teams",
     sections: [
       {
-        title: "Self-managed control plane",
-        body: "Kordex includes Kubernetes-based self-managed hub packaging through Helm and Kustomize, plus a gated target-bound deployment controller. It requires customer inputs and an immutable signed release; no customer deployment has been run. The dashboard receives no Kubernetes credentials.",
+        title: "Keep coordination in your network",
+        body: "The hub is customer-operated. Cluster agents initiate outbound connections; the hub does not open a route into remote clusters. The public marketing site and isolated tour never connect to the control plane.",
       },
       {
-        title: "Private and restricted connectivity",
-        body: "Private agent relay and restricted-egress manifests are available. Endpoint addresses, DNS selectors, customer PKI, and CNI policy enforcement require deployment-specific validation.",
+        title: "Validate each network boundary",
+        body: "Private and restricted-egress paths are documented. DNS, certificates, customer PKI, routing, ingress, and network policy need review in the target environment.",
       },
       {
-        title: "Offline workflows need evidence",
-        body: "Signed image bundle and offline artifact tooling exist, but disconnected customer installation, package dependency closure, network enforcement, and host-upgrade qualification remain unverified.",
+        title: "Plan for disconnected limits",
+        body: "Offline packaging and artifact tools exist with documented limits. A fully disconnected cluster cannot send fresh inventory or receive new central commands; disconnected installation and upgrade workflows remain unqualified.",
       },
     ],
     status:
@@ -339,9 +345,15 @@ export const maturityItems = [
   },
   {
     status: "IN QUALIFICATION",
+    title: "Workload issue visibility",
+    detail:
+      "Bounded pod identity, status, and issue-history capabilities are developing. Event, log, and metric coverage plus complete workload recovery evidence remain incomplete.",
+  },
+  {
+    status: "IN QUALIFICATION",
     title: "Linux host package and reboot",
     detail:
-      "Opt-in and disabled by default. M3 requires 11 scenarios each on Debian 13 Trixie at an approved exact point release (current handoff: 13.8) and genuine RHEL 9.8+ at an approved exact image/minor; all 22 rows are NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu 24.04 is supplemental only.",
+      "Opt-in and disabled by default. M3 requires real-host scenarios on Debian 13 Trixie at the current stable point release selected for the lab and genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN and M3 is NOT COMPLETE; Ubuntu is supplemental only.",
   },
   {
     status: "IN QUALIFICATION",
@@ -353,7 +365,7 @@ export const maturityItems = [
     status: "IN QUALIFICATION",
     title: "M3 host evidence and qualification controller",
     detail:
-      "The controller validates evidence dependencies and emits the canonical 22-row matrix as NOT RUN. 0/22 required real-host scenarios are accepted; M3 is NOT COMPLETE. Controller and test implementation is not real-host qualification.",
+      "The controller validates evidence dependencies; it does not qualify host operations. All 22 canonical M3 rows remain NOT RUN and M3 is NOT COMPLETE.",
   },
   {
     status: "IN QUALIFICATION",
@@ -383,6 +395,6 @@ export const maturityItems = [
     status: "IN QUALIFICATION",
     title: "Production upgrade qualification",
     detail:
-      "M3 requires 11 real-host scenarios on Debian 13 Trixie at the explicitly approved exact point release (current handoff: 13.8) and 11 on genuine RHEL 9.8+ at its approved exact image/minor. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
+      "M3 requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release verified when the lab is provisioned and 11 on genuine RHEL 9.8 or later. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
   },
 ];

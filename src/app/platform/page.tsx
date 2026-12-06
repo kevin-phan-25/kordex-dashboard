@@ -6,7 +6,7 @@ import { WorkflowTimeline } from "@/components/visuals";
 export const metadata = {
   title: "Platform overview",
   description:
-    "Explore the Kordex infrastructure lifecycle orchestration platform: fleet inventory, campaigns, local safety, and operational evidence.",
+    "See how Kordex coordinates fleet inventory and infrastructure maintenance with signed campaigns, local safety checks, and auditable outcomes.",
   alternates: { canonical: "/platform" },
   openGraph: { url: "/platform" },
 };
@@ -16,8 +16,8 @@ export default function PlatformPage() {
     <>
       <PageHero
         eyebrow="THE PLATFORM"
-        title="A coordinated control plane for infrastructure lifecycle operations."
-        description="Kordex brings inventory, operational planning, authorization, controlled execution, and outcome visibility together—while keeping local safety enforcement close to infrastructure."
+        title="Coordinate infrastructure maintenance with local safety in the loop."
+        description="Kordex brings fleet inventory, maintenance planning, independent approval, controlled execution, and outcome visibility together."
         actions={
           <>
             <Link className="button button-primary" href="/product-tour">
@@ -35,7 +35,7 @@ export default function PlatformPage() {
         <div className="shell">
           <SectionHeading
             eyebrow="CAPABILITY MODEL"
-            title="An operational lifecycle with explicit boundaries."
+            title="A clear path from inventory to outcome."
             description="Each stage builds on current evidence and leaves a record that teams can inspect."
           />
           <WorkflowTimeline />
@@ -49,13 +49,12 @@ export default function PlatformPage() {
             <h2>Implemented capability and production qualification are different questions.</h2>
             <p>
               Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker
-              drain/recovery are implemented. M3 is NOT COMPLETE: 11 real-host scenarios are
-              required on Debian 13 Trixie at an approved exact point release (current handoff:
-              13.8) and 11 on genuine RHEL 9.8+ at an approved exact image/minor. All 22 rows remain
-              NOT RUN, 0/22 are accepted, and host/provider upgrade gates remain off.
+              drain/recovery are implemented. M3 is NOT COMPLETE: host package and provider upgrade
+              paths are not production-qualified, and their execution gates remain off. The roadmap
+              links to the current real-host requirements and evidence status.
             </p>
             <Link className="text-link" href="/roadmap">
-              See the maturity matrix
+              See current maturity
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -69,12 +68,12 @@ export default function PlatformPage() {
               <span className="status-pip amber" />
               IN QUALIFICATION
             </div>
-            <p>Host package/reboot · GKE node-pool upgrade · disconnected operation</p>
+            <p>Host package/reboot · GKE node-pool upgrade</p>
             <div>
               <span className="status-pip gray" />
               PLANNED
             </div>
-            <p>Broader lifecycle adapters · additional qualified targets</p>
+            <p>Additional providers and qualified targets</p>
           </div>
         </div>
       </section>
