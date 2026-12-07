@@ -72,8 +72,10 @@ test("homepage states the commercial value without a qualification report in the
   const image = await source("src/app/opengraph-image.tsx");
   assert.match(overview, /Upgrade infrastructure\./);
   assert.match(overview, /Not your risk\./);
-  assert.match(overview, /Request evaluation/);
-  assert.match(overview, /Explore Community/);
+  assert.match(overview, /Get Started with Community/);
+  assert.match(overview, /View on GitHub/);
+  assert.match(overview, /RC2 artifacts are not available to download yet/);
+  assert.match(overview, /communityGettingStartedUrl/);
   assert.match(overview, /communityRepoUrl/);
   assert.match(overview, /href="\/docs"/);
   assert.match(overview, /local safety/);

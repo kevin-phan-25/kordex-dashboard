@@ -542,11 +542,11 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator(".home-hero-actions a.button-primary")).toHaveAttribute(
       "href",
-      "/contact",
+      "https://github.com/kevin-phan-25/kordex/blob/develop/docs/community-early-adopter.md",
     );
     await expect(page.locator(".home-docs-link").first()).toHaveAttribute("href", "/docs");
-    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "View on GitHub" }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "View on GitHub" }).first()).toHaveAttribute(
       "href",
       "https://github.com/kevin-phan-25/kordex",
     );

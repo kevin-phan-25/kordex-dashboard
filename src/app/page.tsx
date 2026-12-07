@@ -13,7 +13,7 @@ import {
 } from "@/components/home-sections";
 import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
-import { communityRepoUrl } from "@/lib/site";
+import { communityDiscussionsUrl, communityGettingStartedUrl, communityRepoUrl } from "@/lib/site";
 
 const homeShareTitle = "Upgrade infrastructure. Not your risk. | Kordex";
 const homeDescription =
@@ -63,11 +63,11 @@ export default function HomePage() {
             control, and inspect the outcome.
           </p>
           <div className="home-hero-actions">
-            <Link className="button button-primary" href="/contact">
-              Request evaluation <ArrowRight size={16} />
-            </Link>
+            <a className="button button-primary" href={communityGettingStartedUrl}>
+              Get Started with Community <ArrowRight size={16} />
+            </a>
             <a className="button button-secondary" href={communityRepoUrl}>
-              Explore Community <ArrowUpRight size={15} />
+              View on GitHub <ArrowUpRight size={15} />
             </a>
           </div>
           <Link className="home-docs-link" href="/docs">
@@ -130,12 +130,17 @@ export default function HomePage() {
           </div>
           <div className="home-edition-cards">
             <article id="community" className="home-edition-card community">
-              <span>COMMUNITY · PUBLIC REPOSITORY</span>
-              <h3>Explore Community</h3>
-              <p>Review the current source, documented workflows, and qualification boundaries.</p>
-              <small>No public release or software license is published yet.</small>
-              <a href={communityRepoUrl}>
-                Explore Community on GitHub <ArrowUpRight size={15} />
+              <span>COMMUNITY · RELEASE CANDIDATE PREPARATION</span>
+              <h3>Get Started with Community</h3>
+              <p>
+                Review the early-adopter path, current source, and supported capability boundaries.
+              </p>
+              <small>RC2 artifacts are not available to download yet.</small>
+              <a href={communityGettingStartedUrl}>
+                Read the Community testing guide <ArrowUpRight size={15} />
+              </a>
+              <a href={communityDiscussionsUrl}>
+                Join GitHub Discussions <ArrowUpRight size={15} />
               </a>
             </article>
             <article id="enterprise" className="home-edition-card enterprise">
@@ -160,20 +165,23 @@ export default function HomePage() {
       <section className="home-final-cta">
         <div className="shell home-final-inner">
           <div>
-            <span className="section-kicker">START WITH A REALISTIC VIEW</span>
-            <h2>Take control of your next infrastructure maintenance window.</h2>
+            <span className="section-kicker">START WITH COMMUNITY</span>
+            <h2>Explore the Community release candidate.</h2>
             <p>
-              Review the current product boundaries, explore the public Community repository, or
-              request a technical evaluation.
+              Read the tester guide, explore the public repository, or request an Enterprise
+              evaluation.
             </p>
           </div>
           <div className="home-final-actions">
-            <Link className="button button-primary" href="/contact">
-              Request evaluation <ArrowRight size={15} />
-            </Link>
-            <a className="button button-secondary" href={communityRepoUrl}>
-              Explore Community <ArrowUpRight size={15} />
+            <a className="button button-primary" href={communityGettingStartedUrl}>
+              Get Started with Community <ArrowRight size={15} />
             </a>
+            <a className="button button-secondary" href={communityRepoUrl}>
+              View on GitHub <ArrowUpRight size={15} />
+            </a>
+            <Link className="home-docs-link" href="/contact">
+              Request Enterprise evaluation <ArrowRight size={13} />
+            </Link>
             <Link className="home-docs-link" href="/docs">
               Read the documentation <ArrowRight size={13} />
             </Link>

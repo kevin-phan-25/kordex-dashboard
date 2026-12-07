@@ -10,5 +10,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 export const siteName = "Kordex Fleet Platform";
 export const communityRepoUrl = "https://github.com/kevin-phan-25/kordex";
+export const communityGettingStartedUrl = `${communityRepoUrl}/blob/develop/docs/community-early-adopter.md`;
+export const communityDiscussionsUrl = `${communityRepoUrl}/discussions`;
 export const defaultDescription =
   "Coordinate Kubernetes and Linux infrastructure maintenance across cloud, on-premises, and restricted environments—with independent local safety, controlled execution, and auditable recovery.";
