@@ -328,7 +328,7 @@ export function MarketingFooter({
             )}
             <span className="brand-copy">
               <strong>KORDEX</strong>
-              <small>FLEET PLATFORM</small>
+              <small>INFRASTRUCTURE ORCHESTRATION</small>
             </span>
           </Link>
           <p>Upgrade infrastructure. Not your risk.</p>
@@ -366,7 +366,7 @@ export function MarketingFooter({
         </div>
       </div>
       <div className="shell footer-bottom">
-        <span>© {new Date().getFullYear()} Kordex Fleet Platform</span>
+        <span>© {new Date().getFullYear()} KORDEX</span>
         <span>
           Sample views use fictional data. Product capabilities and qualification status are stated
           transparently.
