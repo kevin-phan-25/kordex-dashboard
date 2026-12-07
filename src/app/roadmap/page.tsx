@@ -1,5 +1,5 @@
 import { ArrowRight, Check, CircleAlert, Clock3, Compass } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { maturityItems } from "@/lib/content";
 
 export const metadata = {
@@ -97,7 +97,6 @@ export default function RoadmapPage() {
           </div>
         </div>
       </section>
-      <CallToAction />
     </>
   );
 }

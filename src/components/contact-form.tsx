@@ -66,13 +66,13 @@ export function ContactForm() {
         </label>
       </div>
       <label>
-        Organization
-        <input required name="organization" autoComplete="organization" maxLength={160} />
+        Organization <span className="form-optional">Optional</span>
+        <input name="organization" autoComplete="organization" maxLength={160} />
       </label>
       <div className="form-two-col">
         <label>
-          Role
-          <select required name="role" defaultValue="">
+          Role <span className="form-optional">Optional</span>
+          <select name="role" defaultValue="">
             <option value="" disabled>
               Select your role
             </option>
@@ -85,8 +85,8 @@ export function ContactForm() {
           </select>
         </label>
         <label>
-          Approximate infrastructure size
-          <select required name="infrastructureSize" defaultValue="">
+          Approximate infrastructure size <span className="form-optional">Optional</span>
+          <select name="infrastructureSize" defaultValue="">
             <option value="" disabled>
               Select a range
             </option>
@@ -99,8 +99,8 @@ export function ContactForm() {
         </label>
       </div>
       <label>
-        Deployment environment
-        <select required name="environment" defaultValue="">
+        Deployment environment <span className="form-optional">Optional</span>
+        <select name="environment" defaultValue="">
           <option value="" disabled>
             Select an environment
           </option>
@@ -113,15 +113,16 @@ export function ContactForm() {
         </select>
       </label>
       <label>
-        Evaluation interest
+        Inquiry category
         <select required name="inquiry" defaultValue="">
           <option value="" disabled>
-            Select an evaluation interest
+            Select a topic
           </option>
-          <option>Technical evaluation</option>
-          <option>Enterprise governance requirements</option>
-          <option>Design partner conversation</option>
-          <option>General question</option>
+          <option>General inquiry</option>
+          <option>Community feedback</option>
+          <option>Technical questions</option>
+          <option>Enterprise evaluation</option>
+          <option>Partnership inquiry</option>
         </select>
       </label>
       <label>
@@ -130,7 +131,7 @@ export function ContactForm() {
           name="message"
           rows={5}
           maxLength={5000}
-          placeholder="Share any context that would help the evaluation conversation. Keep sensitive details out."
+          placeholder="Share any context that may help. Keep sensitive infrastructure details out."
         />
       </label>
       <p className="form-privacy">

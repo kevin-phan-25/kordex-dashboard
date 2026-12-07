@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero } from "@/components/marketing";
+import { Eyebrow, PageHero } from "@/components/marketing";
 import { SiteMediaSlot } from "@/components/site-media";
 import { communityRepoUrl } from "@/lib/site";
 
@@ -185,9 +185,14 @@ export default function EditionsPage() {
                     </a>
                   </>
                 ) : (
-                  <span className="edition-product-state">
-                    Not a generally available commercial package
-                  </span>
+                  <>
+                    <span className="edition-product-state">
+                      Not a generally available commercial package
+                    </span>
+                    <Link className="button button-secondary" href="/contact">
+                      Request Enterprise Evaluation <ArrowRight size={14} />
+                    </Link>
+                  </>
                 )}
               </article>
             ))}
@@ -239,15 +244,6 @@ export default function EditionsPage() {
           </Link>
         </div>
       </section>
-
-      <CallToAction
-        title="Evaluate the current Kordex foundation."
-        body="Review the architecture and maturity record, then discuss whether a technical evaluation fits your operating model."
-        primaryHref="/contact"
-        primaryLabel="Request evaluation"
-        secondaryHref="/editions#community"
-        secondaryLabel="Explore Community"
-      />
     </>
   );
 }

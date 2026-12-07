@@ -72,17 +72,37 @@ test("homepage states the commercial value without a qualification report in the
   const image = await source("src/app/opengraph-image.tsx");
   assert.match(overview, /Upgrade infrastructure\./);
   assert.match(overview, /Not your risk\./);
-  assert.match(overview, /Request evaluation/);
+  assert.match(overview, /Explore KORDEX/);
+  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.match(overview, /Explore Community/);
   assert.match(overview, /RC2 artifacts are not available to download yet/);
-  assert.match(overview, /href="\/contact"/);
-  assert.match(overview, /href="\/editions#community"/);
+  assert.match(overview, /href="\/product-tour"/);
   assert.match(overview, /href="\/docs"/);
   assert.match(overview, /local safety/);
   assert.doesNotMatch(overview, /0\/22|22 required real-host|NOT RUN/);
   assert.doesNotMatch(overview, /lifecycle orchestration/i);
   assert.match(layout, /Upgrade infrastructure\. Not your risk\./);
   assert.match(image, /Upgrade infrastructure\./);
+});
+
+test("enterprise evaluation calls to action stay contextual", async () => {
+  const layout = await source("src/components/site.tsx");
+  const marketing = await source("src/components/marketing.tsx");
+  const editions = await source("src/app/editions/page.tsx");
+  const contact = await source("src/components/contact-form.tsx");
+  assert.doesNotMatch(layout, /Request evaluation|Request Enterprise Evaluation/);
+  assert.doesNotMatch(marketing, /CallToAction|Request evaluation/);
+  assert.equal((editions.match(/Request Enterprise Evaluation/g) || []).length, 1);
+  assert.match(layout, /href="\/editions#enterprise">Enterprise</);
+  for (const category of [
+    "General inquiry",
+    "Community feedback",
+    "Technical questions",
+    "Enterprise evaluation",
+    "Partnership inquiry",
+  ]) {
+    assert.ok(contact.includes(`<option>${category}</option>`), `${category} is available`);
+  }
 });
 
 test("KORDEX signature uses the official acronym and scoped capability language", async () => {

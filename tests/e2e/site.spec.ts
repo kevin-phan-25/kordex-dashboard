@@ -298,7 +298,9 @@ test("desktop navigation stays available above 767px and mobile navigation start
         expect(link.width, `${label} has a clickable box at ${width}px`).toBeGreaterThan(0);
         expect(link.height, `${label} has a clickable box at ${width}px`).toBeGreaterThan(0);
       }
-      await expect(page.locator(".nav-actions a", { hasText: "Request evaluation" })).toBeVisible();
+      await expect(
+        page.locator(".site-header").getByRole("link", { name: /Request/i }),
+      ).toHaveCount(0);
       expect(layout.main.y).toBeGreaterThanOrEqual(layout.header.height - 1);
       expect(layout.header.height, `header stays compact at ${width}px`).toBeLessThanOrEqual(136);
       continue;
@@ -537,16 +539,16 @@ test("contact form requires valid fields before submission", async ({ page }) =>
   await page.getByRole("button", { name: "Send inquiry" }).click();
   await expect(page.getByLabel("Name")).toBeFocused();
   await expect(page.getByLabel("Name")).toHaveAttribute("required", "");
+  for (const label of ["Work email", "Inquiry category"]) {
+    await expect(page.getByLabel(label)).toHaveAttribute("required", "");
+  }
   for (const label of [
-    "Work email",
     "Organization",
     "Role",
     "Approximate infrastructure size",
     "Deployment environment",
-    "Evaluation interest",
-  ]) {
-    await expect(page.getByLabel(label)).toHaveAttribute("required", "");
-  }
+  ])
+    await expect(page.getByLabel(new RegExp(label))).not.toHaveAttribute("required", "");
   await expect(page.getByLabel("Message Optional")).not.toHaveAttribute("required", "");
   await page.getByLabel("Name").fill("Sample User");
   await page.getByLabel("Work email").fill("not-an-email");
@@ -680,22 +682,70 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       layout.viewport,
     );
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /Request Enterprise Evaluation/ }).first(),
-    ).toHaveAttribute("href", "/contact");
-    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Explore KORDEX" })).toHaveAttribute(
       "href",
-      "/editions#community",
+      "/product-tour",
+    );
+    await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
+    await expect(page.locator(".home-edition-card.enterprise").getByRole("link")).toHaveAttribute(
+      "href",
+      "/editions#enterprise",
     );
     await expect(
       page.getByRole("link", { name: /Discover How KORDEX Works/ }).first(),
     ).toHaveAttribute("href", "/how-it-works");
     await expect(page.locator(".home-docs-link").last()).toHaveAttribute("href", "/docs");
     await expect(page.locator(".kordex-hub-visual")).toBeVisible();
-    await expect(
-      page.getByRole("link", { name: /Request Enterprise Evaluation/ }).first(),
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toBeVisible();
   }
+});
+
+test("Enterprise evaluation links stay on the homepage and Editions page", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
+  await expect(page.locator(".site-header").getByRole("link", { name: /Request/i })).toHaveCount(0);
+  await expect(
+    page.locator(".site-footer").getByRole("link", { name: /Request|Evaluation/i }),
+  ).toHaveCount(0);
+  await expect(page.locator(".site-footer").getByRole("heading")).toHaveText([
+    "Product",
+    "Resources",
+    "Community",
+    "Company",
+  ]);
+  await expect(
+    page.locator(".site-footer").getByRole("link", { name: "Enterprise", exact: true }),
+  ).toHaveAttribute("href", "/editions#enterprise");
+
+  for (const route of routes.filter((path) => !["/", "/editions", "/contact"].includes(path))) {
+    await page.goto(route);
+    await expect(page.getByRole("link", { name: /Request (Enterprise )?Evaluation/i })).toHaveCount(
+      0,
+      {
+        timeout: 10000,
+      },
+    );
+  }
+
+  await page.goto("/editions");
+  const enterprise = page.locator("#enterprise");
+  await expect(
+    enterprise.getByRole("link", { name: "Request Enterprise Evaluation" }),
+  ).toHaveAttribute("href", "/contact");
+  await expect(
+    page.locator("#community").getByRole("link", { name: /Browse the Community repository/ }),
+  ).toBeVisible();
+
+  await page.goto("/contact");
+  const category = page.getByLabel("Inquiry category");
+  await expect(category.locator("option")).toHaveText([
+    "Select a topic",
+    "General inquiry",
+    "Community feedback",
+    "Technical questions",
+    "Enterprise evaluation",
+    "Partnership inquiry",
+  ]);
 });
 
 test("mobile navigation Escape restores focus to its trigger", async ({ page }) => {
@@ -729,6 +779,12 @@ test("SEO endpoints and canonical metadata are present", async ({ page, request 
 test("footer keeps secondary pages and policy routes discoverable", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator(".site-footer");
+  await expect(footer.getByRole("heading")).toHaveText([
+    "Product",
+    "Resources",
+    "Community",
+    "Company",
+  ]);
   for (const [label, href] of [
     ["Architecture", "/architecture"],
     ["Roadmap", "/roadmap"],
@@ -740,12 +796,14 @@ test("footer keeps secondary pages and policy routes discoverable", async ({ pag
     ["Terms", "/terms"],
     ["Deploy", "/deploy"],
     ["Documentation", "/docs"],
+    ["Enterprise", "/editions#enterprise"],
   ]) {
     await expect(footer.getByRole("link", { name: label, exact: true })).toHaveAttribute(
       "href",
       href,
     );
   }
+  await expect(footer.getByRole("link", { name: /Request|Evaluation/i })).toHaveCount(0);
 });
 
 test("internal links on public routes resolve successfully", async ({ page, request }) => {

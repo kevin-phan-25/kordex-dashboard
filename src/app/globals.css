@@ -96,10 +96,10 @@ a {
 }
 .nav-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "brand actions"
-    "nav nav";
+    "brand"
+    "nav";
   align-items: center;
   gap: 2px 12px;
   padding-block: 8px 6px;
@@ -195,14 +195,6 @@ a {
 .nav-link.is-active {
   color: #fff;
   box-shadow: inset 0 -2px var(--accent);
-}
-.nav-actions {
-  grid-area: actions;
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  gap: 12px;
-  margin-left: 0;
 }
 .button {
   min-height: 46px;
@@ -313,12 +305,6 @@ a {
   color: #b4c2d1;
   font-size: 13px;
 }
-.mobile-nav-ctas {
-  margin-top: 16px;
-}
-.mobile-nav-ctas .button {
-  width: 100%;
-}
 .mobile-menu-toggle:focus-visible,
 .mobile-nav-links a:focus-visible,
 .mobile-nav-group summary:focus-visible,
@@ -333,8 +319,8 @@ a {
   }
   .nav-inner {
     height: 72px;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas: "brand nav actions";
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "brand nav";
     gap: 12px;
     padding-block: 0;
   }
@@ -356,8 +342,7 @@ a {
     gap: 12px;
     padding-block: 0;
   }
-  .desktop-nav,
-  .nav-actions {
+  .desktop-nav {
     display: none;
   }
   .mobile-menu-toggle {
@@ -404,9 +389,6 @@ a {
     font-size: 13px;
     line-height: 1.35;
   }
-  .mobile-nav-ctas {
-    margin-top: 10px;
-  }
   .mobile-nav-group > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -452,8 +434,7 @@ a {
   font-size: 12px;
   transition: color 0.15s;
 }
-.footer-links a:focus-visible,
-.cta-docs-link:focus-visible {
+.footer-links a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -1418,54 +1399,6 @@ a {
 .technical-points svg {
   color: var(--muted-text);
 }
-.cta-panel {
-  margin-top: 82px;
-  padding: 39px;
-  border: 1px solid #30455d;
-  border-radius: 11px;
-  background: linear-gradient(110deg, #15253a, #121e30 68%, #171f36);
-}
-.cta-grid {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 35px;
-}
-.cta-grid h2 {
-  max-width: 620px;
-  margin: 12px 0 8px;
-  font-size: clamp(26px, 3vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -0.04em;
-  font-weight: 620;
-}
-.cta-grid p {
-  margin: 0;
-  color: var(--secondary);
-  font-size: 12px;
-}
-.cta-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  flex: 0 0 auto;
-}
-.cta-actions .button {
-  min-width: 207px;
-}
-.cta-docs-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 2px;
-  color: #b9c8d8;
-  font-size: 12px;
-  font-weight: 580;
-}
-.cta-docs-link:hover {
-  color: #83d8f4;
-}
-
 .product-frame {
   position: relative;
   overflow: hidden;
@@ -1971,9 +1904,6 @@ a {
   color: var(--warning);
 }
 
-.cta-panel + .site-footer {
-  margin-top: 50px;
-}
 .home-hero + .positioning-band + .section-pad {
   padding-top: 87px;
 }
@@ -4432,14 +4362,6 @@ a {
   .demo-overview-grid > section:last-child {
     order: 0;
   }
-  .cta-grid {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .cta-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
 }
 @media (max-width: 560px) {
   .shell {
@@ -4691,21 +4613,6 @@ a {
   }
   .technical-points small {
     font-size: 8px;
-  }
-  .cta-panel {
-    width: calc(100% - 36px);
-    margin-top: 53px;
-    padding: 24px 19px;
-  }
-  .cta-grid h2 {
-    font-size: 27px;
-  }
-  .cta-actions {
-    width: 100%;
-    flex-direction: column;
-  }
-  .cta-actions .button {
-    width: 100%;
   }
   .page-hero + .shell > .qualification-note {
     margin-top: 0;
@@ -7242,8 +7149,7 @@ a {
 .home-section-heading h2,
 .ecosystem-intro h2,
 .buyer-outcomes h2,
-.home-editions h2,
-.home-final-cta h2 {
+.home-editions h2 {
   margin: 13px 0 0;
   color: #f2f6fa;
   font-size: clamp(32px, 3.7vw, 47px);
@@ -7252,8 +7158,7 @@ a {
   line-height: 1.12;
 }
 .home-section-heading > p,
-.ecosystem-intro > p,
-.home-final-cta > .shell > div:first-child > p {
+.ecosystem-intro > p {
   max-width: 650px;
   margin: 14px 0 0;
   color: #aebdcb;
@@ -8023,32 +7928,6 @@ a {
 .home-edition-card.enterprise > a {
   color: #b8b6fa;
 }
-.home-final-cta {
-  padding-block: 76px;
-  border-top: 1px solid #28394d;
-  background: #101c2a;
-}
-.home-final-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 52px;
-}
-.home-final-cta h2 {
-  max-width: 670px;
-}
-.home-final-actions {
-  display: grid;
-  justify-items: start;
-  gap: 11px;
-}
-.home-final-actions .button {
-  min-width: 238px;
-  justify-content: center;
-}
-.home-final-actions .home-docs-link {
-  margin-top: 2px;
-}
 .security-qualification-details {
   margin-block: 0 26px;
 }
@@ -8238,17 +8117,8 @@ a {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .home-final-inner {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
   .footer-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-final-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
   }
   .home-maturity-inner {
     grid-template-columns: 25px minmax(0, 1fr);
@@ -8338,8 +8208,7 @@ a {
   }
   .home-section-heading h2,
   .ecosystem-intro h2,
-  .buyer-outcomes h2,
-  .home-final-cta h2 {
+  .buyer-outcomes h2 {
     font-size: 32px;
   }
   .home-section-heading > p,
@@ -8435,16 +8304,6 @@ a {
   .home-edition-card {
     min-height: 0;
     padding: 19px;
-  }
-  .home-final-cta {
-    padding-block: 55px;
-  }
-  .home-final-actions {
-    display: grid;
-    justify-items: stretch;
-  }
-  .home-final-actions .button {
-    width: 100%;
   }
   .home-hero .frame-activity-panel {
     display: block;
@@ -10582,20 +10441,11 @@ body:has(.studio-login-page) > main#main-content {
   color: #d1c19c;
   font-size: 11px;
 }
-.cta-docs-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #bfd2df;
-  font-size: 11px;
-}
-.cta-docs-link:hover,
 .footer-links a:hover {
   color: #9ae2fa;
 }
 .edition-repository-link:focus-visible,
-.deploy-guides-section a:focus-visible,
-.cta-docs-link:focus-visible {
+.deploy-guides-section a:focus-visible {
   outline: 3px solid #83ddfa;
   outline-offset: 3px;
 }

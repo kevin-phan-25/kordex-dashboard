@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Eye, LockKeyhole, ShieldCheck, Workflow } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
@@ -135,14 +135,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-      <CallToAction
-        title="Start with a technical conversation."
-        body="Discuss an evaluation, deployment model, or the implementation evidence behind Kordex."
-        primaryHref="/contact"
-        primaryLabel="Request evaluation"
-        secondaryHref="/editions#community"
-        secondaryLabel="Explore Community"
-      />
     </>
   );
 }

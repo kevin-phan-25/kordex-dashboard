@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Check, Search, ShieldCheck, Workflow } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 
 export const metadata = {
   title: "How Kordex works",
@@ -40,11 +40,11 @@ export default function HowItWorksPage() {
         description="Kordex brings fleet context, approval, local safeguards, and operational evidence into one coordinated path. The managed environment keeps its own authority to reject unsafe work."
         actions={
           <>
-            <Link className="button button-primary" href="/contact">
-              Request evaluation <ArrowRight size={15} />
+            <Link className="button button-primary" href="/architecture">
+              Explore architecture <ArrowRight size={15} />
             </Link>
-            <Link className="button button-secondary" href="/product-tour">
-              Explore the sample tour
+            <Link className="button button-secondary" href="/docs">
+              Read technical documentation
             </Link>
           </>
         }
@@ -109,8 +109,6 @@ export default function HowItWorksPage() {
           </Link>
         </div>
       </section>
-
-      <CallToAction />
     </>
   );
 }

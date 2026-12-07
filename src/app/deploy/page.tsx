@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleAlert, Network, Server, WifiOff } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
@@ -144,11 +144,6 @@ export default function DeployPage() {
           until an actual public release is available.
         </p>
       </div>
-
-      <CallToAction
-        title="Review a deployment path with the Kordex team."
-        body="Share your environment at a high level. Do not send credentials, cluster configuration, or sensitive infrastructure data."
-      />
     </>
   );
 }

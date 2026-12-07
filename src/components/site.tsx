@@ -4,7 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { communityDiscussionsUrl, communityGettingStartedUrl, communityRepoUrl } from "@/lib/site";
 
 type NavigationLink = { href: string; label: string };
 
@@ -184,16 +185,6 @@ export function MarketingNavbar({
           ))}
         </nav>
 
-        <div className="nav-actions">
-          <Link
-            className="button button-small button-primary"
-            href="/contact"
-            onClick={() => closeMobileMenu()}
-          >
-            Request evaluation <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-
         <button
           type="button"
           className="mobile-menu-toggle"
@@ -239,15 +230,6 @@ export function MarketingNavbar({
               onNavigate={() => closeMobileMenu()}
             />
           </div>
-          <div className="mobile-nav-ctas">
-            <Link
-              className="button button-primary"
-              href="/contact"
-              onClick={() => closeMobileMenu()}
-            >
-              Request evaluation <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </nav>
       <noscript>
@@ -280,7 +262,6 @@ export function MarketingNavbar({
                   {item.label}
                 </Link>
               ))}
-              <Link href="/contact">Request evaluation</Link>
             </div>
           </div>
         </nav>
@@ -333,37 +314,38 @@ export function MarketingFooter({
           </Link>
           <p>Upgrade infrastructure. Not your risk.</p>
         </div>
-        <div className="footer-links">
+        <nav className="footer-links" aria-label="Footer navigation">
           <div>
-            <h2>Platform</h2>
+            <h2>Product</h2>
             <Link href="/platform">Overview</Link>
             <Link href="/solutions">Solutions</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/product-tour">Product Tour</Link>
-            <Link href="/editions">Community &amp; Enterprise</Link>
+            <Link href="/editions">Editions</Link>
           </div>
           <div>
             <h2>Resources</h2>
-            <Link href="/deploy">Deploy</Link>
-            <Link href="/architecture">Architecture</Link>
             <Link href="/docs">Documentation</Link>
+            <Link href="/architecture">Architecture</Link>
+            <Link href="/security">Security</Link>
+            <Link href="/deploy">Deploy</Link>
             <Link href="/roadmap">Roadmap</Link>
-            <a href="https://github.com/kevin-phan-25/kordex">Public Community repository</a>
           </div>
           <div>
-            <h2>Trust</h2>
-            <Link href="/security">Security</Link>
-            <Link href="/roadmap">Product maturity</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
+            <h2>Community</h2>
+            <a href={communityRepoUrl}>Public repository</a>
+            <a href={communityGettingStartedUrl}>Community testing guide</a>
+            <a href={communityDiscussionsUrl}>GitHub Discussions</a>
           </div>
           <div>
             <h2>Company</h2>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
-            <Link href="/contact">Request evaluation</Link>
+            <Link href="/editions#enterprise">Enterprise</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
-        </div>
+        </nav>
       </div>
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} KORDEX</span>

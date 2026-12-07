@@ -7,25 +7,35 @@ import { contactEmail } from "@/lib/contact";
 export const metadata = {
   title: "Contact",
   description:
-    "Contact the Kordex team about a technical evaluation, enterprise deployment, pilot program, or general question.",
+    "Contact KORDEX for general inquiries, Community feedback, technical questions, Enterprise evaluation, or partnership inquiries.",
   alternates: { canonical: "/contact" },
   openGraph: { url: "/contact" },
 };
 const topics = [
   {
+    icon: MessagesSquare,
+    title: "General inquiry",
+    text: "Ask a question about KORDEX or the public project.",
+  },
+  {
     icon: Boxes,
-    title: "Technical evaluation",
-    text: "Discuss a workflow, architecture boundary, or qualification question.",
+    title: "Community feedback",
+    text: "Share feedback about Community development and documentation.",
+  },
+  {
+    icon: BookOpen,
+    title: "Technical questions",
+    text: "Ask about architecture, supported workflows, or product maturity.",
   },
   {
     icon: ShieldCheck,
-    title: "Enterprise deployment",
-    text: "Review self-managed, private network, and deployment-specific requirements.",
+    title: "Enterprise evaluation",
+    text: "Discuss governance and deployment requirements. Enterprise is not generally available.",
   },
   {
-    icon: MessagesSquare,
-    title: "Pilot program",
-    text: "Share the infrastructure context and outcomes you want to evaluate.",
+    icon: Boxes,
+    title: "Partnership inquiry",
+    text: "Contact the team about a potential technical or community partnership.",
   },
 ];
 
@@ -36,8 +46,8 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="CONTACT"
-        title="Talk through your infrastructure operations."
-        description="Share what you are evaluating, and the Kordex team can help you review architecture, deployment, and product maturity."
+        title="Choose the conversation that fits."
+        description="Send a general question, Community feedback, technical question, Enterprise evaluation inquiry, or partnership note."
       />
       <section className="shell contact-layout">
         <div className="contact-context">
@@ -69,7 +79,9 @@ export default function ContactPage() {
           <div>
             <Eyebrow>GET IN TOUCH</Eyebrow>
             <h2>Send an inquiry</h2>
-            <p>Share what you want to evaluate. We will make the delivery method clear.</p>
+            <p>
+              Share enough context for the right person to respond. We will make delivery clear.
+            </p>
           </div>
           <ContactForm />
           <div className="contact-config-note">

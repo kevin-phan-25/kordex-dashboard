@@ -62,47 +62,6 @@ export function SectionHeading({
   );
 }
 
-export function CallToAction({
-  title = "Take control of your next maintenance window.",
-  body = "Review the current product boundaries, then discuss a technical evaluation or explore the public Community project.",
-  primaryHref = "/contact",
-  primaryLabel = "Request evaluation",
-  secondaryHref = "/editions#community",
-  secondaryLabel = "Explore Community",
-}: {
-  title?: string;
-  body?: string;
-  primaryHref?: string;
-  primaryLabel?: string;
-  secondaryHref?: string;
-  secondaryLabel?: string;
-}) {
-  return (
-    <section className="cta-panel shell">
-      <div className="cta-grid">
-        <div>
-          <Eyebrow>START A CONVERSATION</Eyebrow>
-          <h2>{title}</h2>
-          <p>{body}</p>
-        </div>
-        <div className="cta-actions">
-          <Link className="button button-primary" href={primaryHref}>
-            {primaryLabel}
-            <ArrowRight size={16} />
-          </Link>
-          <Link className="button button-secondary" href={secondaryHref}>
-            {secondaryLabel}
-            <ArrowUpRight size={15} />
-          </Link>
-          <Link className="cta-docs-link" href="/docs">
-            Read documentation <ArrowRight size={14} />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function CapabilityGrid() {
   return (
     <div className="capability-grid">
@@ -167,12 +126,12 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
         description={page.description}
         actions={
           <>
-            <Link className="button button-primary" href="/contact">
-              Request evaluation
+            <Link className="button button-primary" href="/product-tour">
+              Explore the product tour
               <ArrowRight size={15} />
             </Link>
-            <Link className="button button-secondary" href="/product-tour">
-              Explore the product tour
+            <Link className="button button-secondary" href="/docs">
+              Read documentation
               <ArrowUpRight size={15} />
             </Link>
           </>
@@ -220,7 +179,6 @@ export function DetailPageContent({ page }: { page: DetailPage }) {
           ))}
         </div>
       </section>
-      <CallToAction />
     </>
   );
 }

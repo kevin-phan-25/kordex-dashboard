@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Database, Fingerprint, KeyRound, Layers3, ShieldCheck } from "lucide-react";
 import { ArchitectureDiagram } from "@/components/visuals";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 
 export const metadata = {
   title: "Architecture",
@@ -163,7 +163,6 @@ export default function ArchitecturePage() {
           </div>
         </div>
       </section>
-      <CallToAction />
     </>
   );
 }

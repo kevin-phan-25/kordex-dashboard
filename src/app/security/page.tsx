@@ -9,7 +9,7 @@ import {
   Network,
   ShieldCheck,
 } from "lucide-react";
-import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
@@ -237,7 +237,6 @@ export default function SecurityPage() {
           <ArrowRight size={14} />
         </Link>
       </div>
-      <CallToAction />
     </>
   );
 }

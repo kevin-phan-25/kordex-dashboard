@@ -15,7 +15,7 @@ import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
 import { SiteMediaSlot } from "@/components/site-media";
 import { BrandFilmPlayer, KordexHubVisual, KordexSignature } from "@/components/brand-experience";
-import { communityDiscussionsUrl, communityGettingStartedUrl, communityRepoUrl } from "@/lib/site";
+import { communityDiscussionsUrl, communityGettingStartedUrl } from "@/lib/site";
 import { getPublishedMediaAsset } from "@/lib/studio/local-store";
 
 const homeShareTitle = "KORDEX | Upgrade infrastructure. Not your risk.";
@@ -80,8 +80,8 @@ export default function HomePage() {
             work can proceed.
           </p>
           <div className="home-hero-actions">
-            <Link className="button button-primary" href="/editions#community">
-              Explore Community <ArrowRight size={16} />
+            <Link className="button button-primary" href="/product-tour">
+              Explore KORDEX <ArrowRight size={16} />
             </Link>
             <Link className="button button-secondary" href="/contact">
               Request Enterprise Evaluation <ArrowRight size={15} />
@@ -189,7 +189,7 @@ export default function HomePage() {
           <div className="home-edition-cards">
             <article id="community" className="home-edition-card community">
               <span>COMMUNITY · RELEASE CANDIDATE PREPARATION</span>
-              <h3>Get Started with Community</h3>
+              <h3>Explore Community</h3>
               <p>
                 Review the early-adopter path, current source, and supported capability boundaries.
               </p>
@@ -203,7 +203,7 @@ export default function HomePage() {
             </article>
             <article id="enterprise" className="home-edition-card enterprise">
               <span>ENTERPRISE · PLANNED DIRECTION</span>
-              <h3>Discuss an evaluation</h3>
+              <h3>Enterprise direction</h3>
               <p>
                 Share governance and deployment requirements with the team. Enterprise is not a
                 generally available commercial package.
@@ -212,37 +212,10 @@ export default function HomePage() {
                 Identity, delegated governance, and reporting remain under development or
                 acceptance.
               </small>
-              <Link href="/contact">
-                Request evaluation <ArrowRight size={15} />
+              <Link href="/editions#enterprise">
+                Review the proposed edition <ArrowRight size={15} />
               </Link>
             </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="home-final-cta">
-        <div className="shell home-final-inner">
-          <div>
-            <span className="section-kicker">START WITH COMMUNITY</span>
-            <h2>Explore the Community release candidate.</h2>
-            <p>
-              Read the tester guide, explore the public repository, or request an Enterprise
-              evaluation.
-            </p>
-          </div>
-          <div className="home-final-actions">
-            <a className="button button-primary" href={communityGettingStartedUrl}>
-              Get Started with Community <ArrowRight size={15} />
-            </a>
-            <a className="button button-secondary" href={communityRepoUrl}>
-              View on GitHub <ArrowUpRight size={15} />
-            </a>
-            <Link className="home-docs-link" href="/contact">
-              Request Enterprise evaluation <ArrowRight size={13} />
-            </Link>
-            <Link className="home-docs-link" href="/docs">
-              Read the documentation <ArrowRight size={13} />
-            </Link>
           </div>
         </div>
       </section>
