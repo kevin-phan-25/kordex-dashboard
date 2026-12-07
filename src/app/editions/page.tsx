@@ -10,6 +10,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { CallToAction, Eyebrow, PageHero } from "@/components/marketing";
+import { SiteMediaSlot } from "@/components/site-media";
 import { communityRepoUrl } from "@/lib/site";
 
 export const metadata = {
@@ -158,6 +159,11 @@ export default function EditionsPage() {
                   <span className="edition-product-label">{label}</span>
                 </div>
                 <p className="edition-product-summary">{summary}</p>
+                {id === "community" ? (
+                  <SiteMediaSlot slot="community-banner" className="edition-media-slot" />
+                ) : (
+                  <SiteMediaSlot slot="enterprise-banner" className="edition-media-slot" />
+                )}
                 <ul>
                   {features.map(({ name: feature, status }) => (
                     <li key={feature}>

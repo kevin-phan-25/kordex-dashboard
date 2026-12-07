@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
   title: "Security",
@@ -80,6 +81,7 @@ export default function SecurityPage() {
         title="Security boundaries you can inspect."
         description="Kordex separates user authorization, agent identity, durable coordination, and local execution safeguards. The current implementation and remaining qualification work are stated directly."
       />
+      <SiteMediaSlot slot="security-illustration" className="shell site-media-secondary" />
       <section className="section-pad">
         <div className="shell">
           <SectionHeading

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleAlert, Network, Server, WifiOff } from "lucide-react";
 import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
   title: "Deployment options",
@@ -70,6 +71,7 @@ export default function DeployPage() {
           </>
         }
       />
+      <SiteMediaSlot slot="deployment-illustration" className="shell site-media-secondary" />
 
       <section className="section-pad deploy-options-section">
         <div className="shell">

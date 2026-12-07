@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -46,7 +47,15 @@ function MobileLinkGroup({
   );
 }
 
-export function MarketingNavbar() {
+type ManagedBrandImage = { id: string; width: number; height: number; alt: string };
+
+export function MarketingNavbar({
+  brandImage,
+  brandIcon,
+}: {
+  brandImage?: ManagedBrandImage | null;
+  brandIcon?: ManagedBrandImage | null;
+}) {
   const pathname = usePathname();
   const [mobileOpenState, setMobileOpenState] = useState(false);
   const mobileOpen = useRef(false);
@@ -57,11 +66,11 @@ export function MarketingNavbar() {
   const desktopLinks: NavigationLink[] = [
     { href: "/platform", label: "Platform" },
     { href: "/solutions", label: "Solutions" },
-    { href: "/how-it-works", label: "How it works" },
+    { href: "/how-it-works", label: "How It Works" },
     { href: "/security", label: "Security" },
     { href: "/deploy", label: "Deploy" },
     { href: "/editions", label: "Editions" },
-    { href: docsHref, label: "Documentation" },
+    { href: docsHref, label: "Docs" },
   ];
   const mobileLinks: NavigationLink[] = [
     { href: "/", label: "Home" },
@@ -128,14 +137,36 @@ export function MarketingNavbar() {
     <header className="site-header" ref={header}>
       <div className="nav-inner shell">
         <Link href="/" className="brand" onClick={() => closeMobileMenu()}>
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
+          {brandImage ? (
+            <Image
+              className="managed-brand-image"
+              src={`/api/media/${brandImage.id}`}
+              width={brandImage.width}
+              height={brandImage.height}
+              alt={brandImage.alt || "Kordex"}
+              unoptimized
+            />
+          ) : brandIcon ? (
+            <Image
+              className="managed-brand-icon"
+              src={`/api/media/${brandIcon.id}`}
+              width={brandIcon.width}
+              height={brandIcon.height}
+              alt={brandIcon.alt || "Kordex"}
+              unoptimized
+            />
+          ) : (
+            <span className="brand-mark" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
           <span className="brand-copy">
-            <strong>KORDEX</strong>
-            <small>FLEET PLATFORM</small>
+            <strong aria-label="KORDEX">
+              KORDE<span className="brand-wordmark-x">X</span>
+            </strong>
+            <small>INFRASTRUCTURE ORCHESTRATION</small>
           </span>
         </Link>
 
@@ -258,17 +289,43 @@ export function MarketingNavbar() {
   );
 }
 
-export function MarketingFooter() {
+export function MarketingFooter({
+  brandImage,
+  brandIcon,
+}: {
+  brandImage?: ManagedBrandImage | null;
+  brandIcon?: ManagedBrandImage | null;
+}) {
   return (
     <footer className="site-footer">
       <div className="shell footer-main">
         <div className="footer-brand-block">
           <Link href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
+            {brandImage ? (
+              <Image
+                className="managed-brand-image"
+                src={`/api/media/${brandImage.id}`}
+                width={brandImage.width}
+                height={brandImage.height}
+                alt={brandImage.alt || "Kordex"}
+                unoptimized
+              />
+            ) : brandIcon ? (
+              <Image
+                className="managed-brand-icon"
+                src={`/api/media/${brandIcon.id}`}
+                width={brandIcon.width}
+                height={brandIcon.height}
+                alt={brandIcon.alt || "Kordex"}
+                unoptimized
+              />
+            ) : (
+              <span className="brand-mark" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            )}
             <span className="brand-copy">
               <strong>KORDEX</strong>
               <small>FLEET PLATFORM</small>

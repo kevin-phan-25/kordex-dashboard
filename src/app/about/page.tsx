@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Eye, LockKeyhole, ShieldCheck, Workflow } from "lucide-react";
 import { CallToAction, Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
+import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
   title: "About Kordex",
   description:
-    "The Kordex vision: infrastructure operations that are coordinated, controlled, observable, and accountable.",
+    "KORDEX means Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Kordex is a vendor-neutral infrastructure lifecycle and fleet orchestration platform.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 };
@@ -31,28 +32,69 @@ const principles = [
     body: "A feature is not production-ready because an interface exists. Qualification must reflect evidence from realistic failure conditions.",
   },
 ];
+const acronymPrinciples = [
+  [
+    "K",
+    "Kubernetes",
+    "Coordinate supported cluster maintenance with current node and workload context.",
+  ],
+  [
+    "O",
+    "Orchestrated",
+    "Plan explicit targets and follow the work from a central management plane.",
+  ],
+  ["R", "Reliable", "Check safety conditions before action and inspect the reported recovery."],
+  [
+    "D",
+    "Delegation",
+    "Carry bounded, signed authorization to the system responsible for execution.",
+  ],
+  ["E", "Enforced", "Keep the local operator's independent veto in force."],
+  ["X", "eXecution", "Perform supported operations and tie outcomes to the reviewed plan."],
+];
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="ABOUT KORDEX"
-        title="Infrastructure operations should be coordinated, controlled, observable, and accountable."
-        description="Kordex is being built around the operational discipline infrastructure teams need when changes affect shared, distributed systems."
+        title="Infrastructure flexibility, without giving up safety."
+        description="KORDEX is a vendor-neutral infrastructure lifecycle and fleet orchestration platform designed around independent local safety and auditable maintenance."
       />
+      <SiteMediaSlot slot="about-banner" className="shell site-media-secondary" />
       <section className="about-statement">
         <div className="shell about-statement-inner">
-          <span>THE KORDEX PRINCIPLE</span>
-          <h2>
-            Make the plan visible.
-            <br />
-            <em>Keep safety enforceable.</em>
-            <br />
-            Record what happened.
+          <span>THE KORDEX NAME · THE ENGINEERING PHILOSOPHY</span>
+          <p className="about-kordex-wordmark" aria-label="KORDEX">
+            KORDE<span>X</span>
+          </p>
+          <h2 aria-label="Kubernetes Orchestrated Reliable Delegation with Enforced eXecution">
+            Kubernetes Orchestrated Reliable Delegation with Enforced e
+            <span className="brand-x">X</span>ecution
           </h2>
           <p>
-            Infrastructure teams need automation that respects the authority of the systems and
-            people responsible for them.
+            Upgrade infrastructure. Not your risk. Infrastructure teams should not have to choose
+            between operational flexibility, vendor independence, and maintenance safety. KORDEX
+            coordinates approved work while local systems retain authority to reject unsafe action.
           </p>
+        </div>
+      </section>
+      <section className="about-acronym-section" aria-labelledby="about-acronym-title">
+        <div className="shell">
+          <div className="about-acronym-heading">
+            <span className="section-kicker">SIX PRINCIPLES, MADE OPERATIONAL</span>
+            <h2 id="about-acronym-title">Every letter points to a system responsibility.</h2>
+          </div>
+          <ol className="about-acronym-grid">
+            {acronymPrinciples.map(([letter, word, detail]) => (
+              <li key={letter} className={letter === "X" ? "is-x" : undefined}>
+                <span>{letter}</span>
+                <div>
+                  <h3>{word}</h3>
+                  <p>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <section className="section-pad">

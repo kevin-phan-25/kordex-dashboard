@@ -218,16 +218,18 @@ export function AudienceStrip() {
       <div className="shell audience-strip-inner">
         <div>
           <span className="section-kicker">FOR PLATFORM AND SRE TEAMS</span>
-          <h2 id="audience-title">Built for people responsible for infrastructure at scale.</h2>
+          <h2 id="audience-title">Your infrastructure. Your rules. Your environment.</h2>
           <p>
-            Designed for distributed Kubernetes fleets, Linux hosts, data centers, and hybrid
-            environments where maintenance crosses team and system boundaries.
+            KORDEX is designed for the teams coordinating Kubernetes fleets and Linux hosts across
+            virtualized or bare-metal estates, on-premises data centers, cloud, and restricted
+            networks.
           </p>
         </div>
         <ul aria-label="Representative operating environments">
-          <li>Enterprise data centers</li>
-          <li>Self-managed Kubernetes</li>
-          <li>Hybrid infrastructure</li>
+          <li>Kubernetes clusters</li>
+          <li>Linux hosts · bare metal and VMs</li>
+          <li>On-premises data centers</li>
+          <li>Public and private cloud</li>
           <li>Restricted networks</li>
         </ul>
         <small>Deployment and compatibility still require site-specific validation.</small>

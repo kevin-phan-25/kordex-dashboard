@@ -13,44 +13,60 @@ import {
 } from "@/components/home-sections";
 import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
+import { SiteMediaSlot } from "@/components/site-media";
+import { BrandFilmPlayer, KordexHubVisual, KordexSignature } from "@/components/brand-experience";
 import { communityDiscussionsUrl, communityGettingStartedUrl, communityRepoUrl } from "@/lib/site";
+import { getPublishedMediaAsset } from "@/lib/studio/local-store";
 
-const homeShareTitle = "Upgrade infrastructure. Not your risk. | Kordex";
+const homeShareTitle = "KORDEX | Upgrade infrastructure. Not your risk.";
 const homeDescription =
-  "Plan and coordinate Kubernetes fleet maintenance across self-managed, cloud, data center, and restricted environments—with independent local safety and auditable outcomes.";
+  "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate supported Kubernetes maintenance with signed authorization, independent local safety, and verified outcomes.";
 
-export const metadata: Metadata = {
-  title: homeShareTitle,
-  description: homeDescription,
-  alternates: { canonical: "/" },
-  openGraph: {
-    url: "/",
+export async function generateMetadata(): Promise<Metadata> {
+  const social = await getPublishedMediaAsset("social-sharing");
+  const shareImage = social ? `/api/media/${social.id}` : "/images/brand/kordex-social.webp";
+  return {
     title: homeShareTitle,
     description: homeDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Kordex — Upgrade infrastructure. Not your risk.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: homeShareTitle,
-    description: homeDescription,
-    images: ["/opengraph-image"],
-  },
-};
+    alternates: { canonical: "/" },
+    openGraph: {
+      url: "/",
+      title: homeShareTitle,
+      description: homeDescription,
+      images: [
+        {
+          url: shareImage,
+          width: social?.width ?? 1200,
+          height: social?.height ?? 630,
+          alt: social?.alt || "KORDEX — Upgrade infrastructure. Not your risk.",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: homeShareTitle,
+      description: homeDescription,
+      images: [shareImage],
+    },
+  };
+}
 
 export default function HomePage() {
   return (
     <>
       <section className="home-hero shell">
         <div className="home-hero-copy">
+          <div className="home-hero-brand-lockup">
+            <p className="home-hero-wordmark" aria-label="KORDEX">
+              KORDE<span>X</span>
+            </p>
+            <p className="home-hero-full-acronym">
+              Kubernetes Orchestrated Reliable Delegation with Enforced e
+              <span className="brand-x">X</span>ecution
+            </p>
+          </div>
           <span className="home-hero-eyebrow">
-            <i aria-hidden="true" /> VENDOR-NEUTRAL INFRASTRUCTURE LIFECYCLE COORDINATION
+            <i aria-hidden="true" /> VENDOR-NEUTRAL INFRASTRUCTURE COORDINATION
           </span>
           <h1>
             Upgrade infrastructure.
@@ -58,26 +74,51 @@ export default function HomePage() {
             <em>Not your risk.</em>
           </h1>
           <p>
-            Plan and coordinate Kubernetes and Linux maintenance across self-managed fleets, data
-            centers, cloud, and restricted environments. Require approval, keep local safety in
-            control, and inspect the outcome.
+            Vendor-neutral lifecycle coordination for supported Kubernetes environments and Linux
+            hosts, whether virtualized or bare metal, across data centers, cloud, and restricted
+            networks. Plan each change, require approval, and let local safeguards decide whether
+            work can proceed.
           </p>
           <div className="home-hero-actions">
-            <a className="button button-primary" href={communityGettingStartedUrl}>
-              Get Started with Community <ArrowRight size={16} />
-            </a>
-            <a className="button button-secondary" href={communityRepoUrl}>
-              View on GitHub <ArrowUpRight size={15} />
-            </a>
+            <Link className="button button-primary" href="/editions#community">
+              Explore Community <ArrowRight size={16} />
+            </Link>
+            <Link className="button button-secondary" href="/contact">
+              Request Enterprise Evaluation <ArrowRight size={15} />
+            </Link>
           </div>
-          <Link className="home-docs-link" href="/docs">
-            <BookOpen size={15} /> Read the documentation <ArrowRight size={13} />
-          </Link>
+          <div className="home-hero-secondary-links">
+            <Link className="home-docs-link" href="/how-it-works">
+              Discover How KORDEX Works <ArrowRight size={13} />
+            </Link>
+            <Link className="home-docs-link" href="/docs">
+              <BookOpen size={15} /> Documentation <ArrowRight size={13} />
+            </Link>
+          </div>
         </div>
-        <ProductScreenshotFrame />
+        <div className="home-hero-visual-stack">
+          <KordexHubVisual />
+          <SiteMediaSlot
+            slot="homepage-hero"
+            className="home-hero-owner-art"
+            sizes="(max-width: 800px) 100vw, 50vw"
+          />
+        </div>
       </section>
 
+      <KordexSignature />
       <HomePrinciples />
+      <section className="brand-film-section" aria-labelledby="brand-film-title">
+        <div className="shell brand-film-inner">
+          <div className="brand-film-heading">
+            <span className="section-kicker">THE STORY IN SIX LETTERS</span>
+            <h2 id="brand-film-title">Discover the meaning behind KORDEX.</h2>
+            <p>Watch the owner-provided introduction with playback and sound under your control.</p>
+          </div>
+          <BrandFilmPlayer />
+        </div>
+      </section>
+      <SafetyDemo />
 
       <section className="home-credibility" aria-label="Current product status">
         <div className="shell home-credibility-inner">
@@ -94,11 +135,28 @@ export default function HomePage() {
       </section>
 
       <AudienceStrip />
+      <section
+        className="home-section home-console-preview"
+        aria-labelledby="home-console-preview-title"
+      >
+        <div className="shell">
+          <div className="home-section-heading">
+            <span className="section-kicker">ILLUSTRATIVE PRODUCT PREVIEW</span>
+            <h2 id="home-console-preview-title">Review the campaign before work reaches a node.</h2>
+            <p>
+              Sample fleet context brings readiness, workload blockers, approvals, and recovery
+              status into one maintenance review. The preview is not connected to live
+              infrastructure.
+            </p>
+          </div>
+          <ProductScreenshotFrame />
+        </div>
+      </section>
       <OperatingModel />
+      <SiteMediaSlot slot="homepage-architecture" className="shell site-media-secondary" />
       <ProductAreas />
       <Differentiators />
       <InfrastructureRealities />
-      <SafetyDemo />
       <ToolEcosystem />
       <BuyerOutcomes />
 

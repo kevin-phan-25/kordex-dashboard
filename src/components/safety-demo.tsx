@@ -14,11 +14,21 @@ export function SafetyDemo() {
       <div className="shell safety-demo-layout">
         <div className="safety-demo-copy">
           <span className="section-kicker">INDEPENDENT LOCAL SAFETY</span>
-          <h2>Approval starts the review. It does not remove the local veto.</h2>
+          <h2>Central authority does not mean unlimited authority.</h2>
           <p>
             The hub binds an approved operation to exact targets and a plan. The local operator
             checks current conditions before execution and reports why work can or cannot proceed.
           </p>
+          <ol className="safety-demo-sequence" aria-label="Kordex maintenance coordination flow">
+            {["Discover", "Evaluate", "Authorize", "Delegate", "Enforce", "Verify"].map(
+              (step, index) => (
+                <li key={step}>
+                  <span>0{index + 1}</span>
+                  <b>{step}</b>
+                </li>
+              ),
+            )}
+          </ol>
           <div
             className="scenario-selector"
             role="group"

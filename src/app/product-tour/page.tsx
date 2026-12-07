@@ -1,4 +1,5 @@
 import { ProductTour } from "@/components/product-tour";
+import { SiteMediaSlot } from "@/components/site-media";
 
 export const metadata = {
   title: "Interactive product tour",
@@ -8,5 +9,10 @@ export const metadata = {
   openGraph: { url: "/product-tour" },
 };
 export default function ProductTourPage() {
-  return <ProductTour />;
+  return (
+    <>
+      <SiteMediaSlot slot="product-tour" className="shell site-media-secondary" />
+      <ProductTour />
+    </>
+  );
 }

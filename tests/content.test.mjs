@@ -72,17 +72,41 @@ test("homepage states the commercial value without a qualification report in the
   const image = await source("src/app/opengraph-image.tsx");
   assert.match(overview, /Upgrade infrastructure\./);
   assert.match(overview, /Not your risk\./);
-  assert.match(overview, /Get Started with Community/);
-  assert.match(overview, /View on GitHub/);
+  assert.match(overview, /Request evaluation/);
+  assert.match(overview, /Explore Community/);
   assert.match(overview, /RC2 artifacts are not available to download yet/);
-  assert.match(overview, /communityGettingStartedUrl/);
-  assert.match(overview, /communityRepoUrl/);
+  assert.match(overview, /href="\/contact"/);
+  assert.match(overview, /href="\/editions#community"/);
   assert.match(overview, /href="\/docs"/);
   assert.match(overview, /local safety/);
   assert.doesNotMatch(overview, /0\/22|22 required real-host|NOT RUN/);
   assert.doesNotMatch(overview, /lifecycle orchestration/i);
   assert.match(layout, /Upgrade infrastructure\. Not your risk\./);
   assert.match(image, /Upgrade infrastructure\./);
+});
+
+test("KORDEX signature uses the official acronym and scoped capability language", async () => {
+  const home = await source("src/app/page.tsx");
+  const experience = await source("src/components/brand-experience.tsx");
+  const sections = await source("src/components/home-sections.tsx");
+  const about = await source("src/app/about/page.tsx");
+  const all = `${home}\n${experience}\n${sections}\n${about}`;
+  for (const word of [
+    "Kubernetes",
+    "Orchestrated",
+    "Reliable",
+    "Delegation",
+    "Enforced",
+    "eXecution",
+  ]) {
+    assert.ok(all.includes(word), `${word} appears in the brand acronym`);
+  }
+  assert.match(all, /Six letters\. One engineering philosophy\./);
+  assert.match(
+    all,
+    /host package and provider upgrade paths remain opt-in and not production-qualified/i,
+  );
+  assert.doesNotMatch(all, /eXception/);
 });
 
 test("contact fallback remains public and honest without a provider endpoint", async () => {

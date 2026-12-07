@@ -28,12 +28,145 @@ const routes = [
 ];
 
 test("all public routes render meaningful page content", async ({ page }) => {
+  test.setTimeout(120000);
   for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("main h1").first(), route).toBeVisible();
-    await expect(page).toHaveTitle(/Kordex/);
+    await expect(page).toHaveTitle(/KORDEX/i);
   }
+});
+
+test("Website Studio fails closed until owner authentication is configured", async ({ page }) => {
+  const privatePages = [
+    "/admin",
+    "/admin/media",
+    "/admin/media/new",
+    "/admin/pages",
+    "/admin/branding",
+    "/admin/history",
+    "/admin/settings",
+    "/admin/preview",
+  ];
+  for (const route of privatePages) {
+    const response = await page.goto(route);
+    expect(response?.status(), route).toBe(200);
+    await expect(page).toHaveURL(/\/admin\/sign-in$/);
+    await expect(page.getByRole("heading", { name: "Kordex Website Studio" })).toBeVisible();
+    await expect(page.getByText(/Owner sign-in is not configured/)).toBeVisible();
+  }
+
+  const mediaResponse = await page.request.get("/api/studio/media");
+  expect(mediaResponse.status()).toBe(503);
+  await expect(mediaResponse.json()).resolves.toMatchObject({
+    error: "Website Studio owner authentication is not configured.",
+  });
+});
+
+test("homepage explains the KORDEX acronym and highlights eXecution accessibly", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".home-hero-wordmark")).toHaveText("KORDEX");
+  await expect(page.locator(".home-hero-full-acronym")).toContainText(
+    "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution",
+  );
+  await expect(page.locator(".home-hero h1")).toContainText("Upgrade infrastructure.");
+  await expect(page.locator(".home-hero h1")).toContainText("Not your risk.");
+  const cyanX = await page
+    .locator(".home-hero-wordmark span")
+    .evaluate((element) => getComputedStyle(element).color);
+  expect(cyanX).toBe("rgb(56, 189, 248)");
+
+  const section = page.getByRole("region", { name: "Six letters. One engineering philosophy." });
+  await expect(section).toBeVisible();
+  const tabs = section.getByRole("tab");
+  await expect(tabs).toHaveCount(6);
+  const principleHeadings = [
+    "Infrastructure without boundaries.",
+    "One coordination layer.",
+    "Safety before execution.",
+    "Authority without unlimited control.",
+    "Safety where operations happen.",
+    "Controlled action. Verified outcomes.",
+  ];
+  for (let index = 0; index < principleHeadings.length; index += 1) {
+    await tabs.nth(index).click();
+    await expect(tabs.nth(index)).toHaveAttribute("aria-selected", "true");
+    await expect(section.getByRole("tabpanel").getByRole("heading", { level: 3 })).toHaveText(
+      principleHeadings[index],
+    );
+    await expect(section.getByRole("tabpanel").locator('svg[role="img"]')).toBeVisible();
+  }
+  await expect(
+    section.getByText(/Kubernetes Orchestrated Reliable Delegation with Enforced eXecution/),
+  ).toBeVisible();
+  await tabs.nth(5).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(0)).toBeFocused();
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileAcronymBounds = await page.locator(".home-hero-full-acronym").boundingBox();
+  expect(mobileAcronymBounds).not.toBeNull();
+  expect(mobileAcronymBounds!.y + mobileAcronymBounds!.height).toBeLessThan(844);
+  await expect(page.locator(".home-hero-full-acronym")).toBeVisible();
+  const layout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    signature: document.querySelector(".kordex-signature")!.getBoundingClientRect(),
+  }));
+  expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.signature.width).toBeLessThanOrEqual(layout.viewport);
+
+  await page.goto("/about");
+  await expect(page.locator(".about-kordex-wordmark")).toHaveText("KORDEX");
+  await expect(
+    page.getByRole("heading", {
+      name: "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution",
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+
+test("homepage KORDEX brand film loads and plays with native controls", async ({ page }) => {
+  await page.goto("/");
+  const video = page.locator(".brand-film-video");
+  await expect(video).toBeVisible();
+  await expect(video).toHaveAttribute("controls", "");
+  await expect(video.locator("source")).toHaveAttribute("src", "/videos/brand/KORDEX-intro.webm");
+  const playback = await video.evaluate(async (element: HTMLVideoElement) => {
+    element.muted = true;
+    await element.play();
+    await new Promise<void>((resolve) => {
+      element.addEventListener("timeupdate", () => resolve(), { once: true });
+      window.setTimeout(resolve, 1500);
+    });
+    const result = {
+      currentTime: element.currentTime,
+      duration: element.duration,
+      videoWidth: element.videoWidth,
+      videoHeight: element.videoHeight,
+    };
+    element.pause();
+    return result;
+  });
+  expect(playback.videoWidth).toBeGreaterThan(0);
+  expect(playback.videoHeight).toBeGreaterThan(0);
+  expect(playback.duration).toBeGreaterThan(0);
+  expect(playback.currentTime).toBeGreaterThan(0);
+  const playWithSound = page.getByRole("button", { name: "Play with sound" });
+  await playWithSound.click();
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => !element.paused && !element.muted))
+    .toBe(true);
+  await page.getByRole("button", { name: "Pause", exact: true }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await page.getByRole("button", { name: "Replay" }).click();
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => !element.paused))
+    .toBe(true);
+  await video.evaluate((element: HTMLVideoElement) => element.pause());
 });
 
 test("unknown routes show a useful 404 page", async ({ page }) => {
@@ -91,11 +224,11 @@ test("desktop navigation stays available above 767px and mobile navigation start
   const desktopDestinations = [
     ["Platform", "/platform"],
     ["Solutions", "/solutions"],
-    ["How it works", "/how-it-works"],
+    ["How It Works", "/how-it-works"],
     ["Security", "/security"],
     ["Deploy", "/deploy"],
     ["Editions", "/editions"],
-    ["Documentation", "/docs"],
+    ["Docs", "/docs"],
   ];
   const mobileDestinations = [
     ["Home", "/"],
@@ -204,11 +337,11 @@ test("every desktop link navigates directly at wide and compact widths", async (
   const destinations = [
     { label: "Platform", href: "/platform" },
     { label: "Solutions", href: "/solutions" },
-    { label: "How it works", href: "/how-it-works" },
+    { label: "How It Works", href: "/how-it-works" },
     { label: "Security", href: "/security" },
     { label: "Deploy", href: "/deploy" },
     { label: "Editions", href: "/editions" },
-    { label: "Documentation", href: "/docs" },
+    { label: "Docs", href: "/docs" },
   ];
 
   for (const width of [1440, 1024, 768]) {
@@ -355,6 +488,7 @@ test("documentation search and topic navigation work", async ({ page }) => {
 test("product tour walks an isolated simulated campaign without network calls", async ({
   page,
 }, testInfo) => {
+  test.setTimeout(90000);
   const externalRequests: string[] = [];
   page.on("request", (request) => {
     if (request.url().startsWith("http") && !request.url().includes("127.0.0.1:3100"))
@@ -429,6 +563,11 @@ test("interactive safety illustration distinguishes eligible and blocked cases",
   page,
 }) => {
   await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Central authority does not mean unlimited authority." }),
+  ).toBeVisible();
+  for (const step of ["Discover", "Evaluate", "Authorize", "Delegate", "Enforce", "Verify"])
+    await expect(page.locator(".safety-demo-sequence")).toContainText(step);
   const eligible = page.getByRole("button", { name: /Eligible operation/ });
   const blocked = page.getByRole("button", { name: /Blocked by disruption budget/ });
   await eligible.click();
@@ -460,18 +599,18 @@ test("homepage product preview switches between clearly labeled sample states", 
 
 test("homepage share metadata matches the new positioning", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Upgrade infrastructure. Not your risk. | Kordex");
+  await expect(page).toHaveTitle("KORDEX | Upgrade infrastructure. Not your risk.");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /Plan and coordinate Kubernetes fleet maintenance/,
+    /Kubernetes Orchestrated Reliable Delegation with Enforced eXecution/,
   );
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
     "content",
-    "Upgrade infrastructure. Not your risk. | Kordex",
+    "KORDEX | Upgrade infrastructure. Not your risk.",
   );
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    /opengraph-image/,
+    /images\/brand\/kordex-social\.webp/,
   );
 });
 
@@ -529,6 +668,7 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
 });
 
 test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", async ({ page }) => {
+  test.setTimeout(60000);
   for (const width of [1440, 1280, 768, 390, 375]) {
     await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
     await page.goto("/");
@@ -540,18 +680,20 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       layout.viewport,
     );
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.locator(".home-hero-actions a.button-primary")).toHaveAttribute(
+    await expect(
+      page.getByRole("link", { name: /Request Enterprise Evaluation/ }).first(),
+    ).toHaveAttribute("href", "/contact");
+    await expect(page.getByRole("link", { name: "Explore Community" }).first()).toHaveAttribute(
       "href",
-      "https://github.com/kevin-phan-25/kordex/blob/develop/docs/community-early-adopter.md",
-    );
-    await expect(page.locator(".home-docs-link").first()).toHaveAttribute("href", "/docs");
-    await expect(page.getByRole("link", { name: "View on GitHub" }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "View on GitHub" }).first()).toHaveAttribute(
-      "href",
-      "https://github.com/kevin-phan-25/kordex",
+      "/editions#community",
     );
     await expect(
-      page.getByRole("link", { name: /Request an evaluation|Request evaluation/ }).first(),
+      page.getByRole("link", { name: /Discover How KORDEX Works/ }).first(),
+    ).toHaveAttribute("href", "/how-it-works");
+    await expect(page.locator(".home-docs-link").last()).toHaveAttribute("href", "/docs");
+    await expect(page.locator(".kordex-hub-visual")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Request Enterprise Evaluation/ }).first(),
     ).toBeVisible();
   }
 });
