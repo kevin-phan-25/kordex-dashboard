@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
-import {
-  AudienceStrip,
-  BuyerOutcomes,
-  Differentiators,
-  HomePrinciples,
-  InfrastructureRealities,
-  OperatingModel,
-  ProductAreas,
-  ToolEcosystem,
-} from "@/components/home-sections";
+import { AudienceStrip, HomePrinciples, ProductAreas } from "@/components/home-sections";
 import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
 import { SiteMediaSlot } from "@/components/site-media";
@@ -118,7 +109,6 @@ export default function HomePage() {
           <BrandFilmPlayer />
         </div>
       </section>
-      <SafetyDemo />
 
       <section className="home-credibility" aria-label="Current product status">
         <div className="shell home-credibility-inner">
@@ -152,13 +142,8 @@ export default function HomePage() {
           <ProductScreenshotFrame />
         </div>
       </section>
-      <OperatingModel />
-      <SiteMediaSlot slot="homepage-architecture" className="shell site-media-secondary" />
       <ProductAreas />
-      <Differentiators />
-      <InfrastructureRealities />
-      <ToolEcosystem />
-      <BuyerOutcomes />
+      <SafetyDemo />
 
       <section className="home-maturity">
         <div className="shell home-maturity-inner">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { PageHero, CapabilityGrid, SectionHeading } from "@/components/marketing";
+import { PageHero, CapabilityGrid, SectionHeading, CallToAction } from "@/components/marketing";
 import { WorkflowTimeline } from "@/components/visuals";
 
 export const metadata = {
@@ -77,6 +77,12 @@ export default function PlatformPage() {
           </div>
         </div>
       </section>
+      <CallToAction
+        title="Evaluate the workflow against your infrastructure."
+        body="Review the current capability boundaries, then discuss whether a technical evaluation fits your operating context."
+        secondaryHref="/product-tour"
+        secondaryLabel="Explore product tour"
+      />
     </>
   );
 }

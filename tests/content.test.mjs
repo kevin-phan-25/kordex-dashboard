@@ -88,10 +88,28 @@ test("homepage states the commercial value without a qualification report in the
 test("enterprise evaluation calls to action stay contextual", async () => {
   const layout = await source("src/components/site.tsx");
   const marketing = await source("src/components/marketing.tsx");
+  const platform = await source("src/app/platform/page.tsx");
+  const solutions = await source("src/app/solutions/page.tsx");
+  const howItWorks = await source("src/app/how-it-works/page.tsx");
+  const security = await source("src/app/security/page.tsx");
+  const deploy = await source("src/app/deploy/page.tsx");
+  const about = await source("src/app/about/page.tsx");
   const editions = await source("src/app/editions/page.tsx");
   const contact = await source("src/components/contact-form.tsx");
-  assert.doesNotMatch(layout, /Request evaluation|Request Enterprise Evaluation/);
-  assert.doesNotMatch(marketing, /CallToAction|Request evaluation/);
+  assert.match(layout, /Request Evaluation/);
+  assert.match(marketing, /export function CallToAction/);
+  assert.match(platform, /<CallToAction/);
+  assert.match(solutions, /<CallToAction/);
+  for (const page of [howItWorks, security, deploy, about]) {
+    assert.doesNotMatch(page, /<CallToAction/);
+  }
+  const detailPage = await source("src/components/marketing.tsx");
+  assert.doesNotMatch(
+    detailPage.slice(detailPage.indexOf("export function DetailPageContent")),
+    /<CallToAction/,
+  );
+  const overview = await source("src/app/page.tsx");
+  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.equal((editions.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.match(layout, /href="\/editions#enterprise">Enterprise</);
   for (const category of [

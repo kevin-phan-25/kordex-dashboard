@@ -62,6 +62,46 @@ export function SectionHeading({
   );
 }
 
+export function CallToAction({
+  title,
+  body,
+  primaryHref = "/contact",
+  primaryLabel = "Request Enterprise Evaluation",
+  secondaryHref,
+  secondaryLabel,
+}: {
+  title: string;
+  body: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}) {
+  return (
+    <section className="cta-panel shell">
+      <div className="cta-grid">
+        <div>
+          <Eyebrow>CONTINUE THE CONVERSATION</Eyebrow>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+        <div className="cta-actions">
+          <Link className="button button-primary" href={primaryHref}>
+            {primaryLabel}
+            <ArrowRight size={16} />
+          </Link>
+          {secondaryHref && secondaryLabel && (
+            <Link className="button button-secondary" href={secondaryHref}>
+              {secondaryLabel}
+              <ArrowUpRight size={15} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function CapabilityGrid() {
   return (
     <div className="capability-grid">

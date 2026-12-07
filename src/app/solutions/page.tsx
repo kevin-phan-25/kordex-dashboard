@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Building2, Cloud, Database, LockKeyhole } from "lucide-react";
-import { PageHero, SectionHeading } from "@/components/marketing";
+import { CallToAction, PageHero, SectionHeading } from "@/components/marketing";
 import { solutionPages } from "@/lib/content";
 
 export const metadata = {
@@ -67,6 +67,12 @@ export default function SolutionsPage() {
           </Link>
         </div>
       </section>
+      <CallToAction
+        title="Discuss a relevant infrastructure use case."
+        body="Bring the deployment context and maintenance workflow you want to evaluate. Current support and qualification boundaries remain part of that conversation."
+        secondaryHref="/roadmap"
+        secondaryLabel="Review current maturity"
+      />
     </>
   );
 }

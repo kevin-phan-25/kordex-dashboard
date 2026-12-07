@@ -299,8 +299,8 @@ test("desktop navigation stays available above 767px and mobile navigation start
         expect(link.height, `${label} has a clickable box at ${width}px`).toBeGreaterThan(0);
       }
       await expect(
-        page.locator(".site-header").getByRole("link", { name: /Request/i }),
-      ).toHaveCount(0);
+        page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
+      ).toBeVisible();
       expect(layout.main.y).toBeGreaterThanOrEqual(layout.header.height - 1);
       expect(layout.header.height, `header stays compact at ${width}px`).toBeLessThanOrEqual(136);
       continue;
@@ -687,6 +687,13 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       "/product-tour",
     );
     await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
+    if (width >= 768) {
+      await expect(
+        page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
+      ).toBeVisible();
+    } else {
+      await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
+    }
     await expect(page.locator(".home-edition-card.enterprise").getByRole("link")).toHaveAttribute(
       "href",
       "/editions#enterprise",
@@ -700,32 +707,46 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
   }
 });
 
-test("Enterprise evaluation links stay on the homepage and Editions page", async ({ page }) => {
+test("Enterprise evaluation links appear in the header and approved page contexts", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
-  await expect(page.locator(".site-header").getByRole("link", { name: /Request/i })).toHaveCount(0);
   await expect(
-    page.locator(".site-footer").getByRole("link", { name: /Request|Evaluation/i }),
-  ).toHaveCount(0);
+    page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
+  ).toBeVisible();
   await expect(page.locator(".site-footer").getByRole("heading")).toHaveText([
-    "Product",
+    "Platform",
     "Resources",
-    "Community",
+    "Trust",
     "Company",
   ]);
   await expect(
     page.locator(".site-footer").getByRole("link", { name: "Enterprise", exact: true }),
   ).toHaveAttribute("href", "/editions#enterprise");
 
-  for (const route of routes.filter((path) => !["/", "/editions", "/contact"].includes(path))) {
+  for (const route of routes.filter(
+    (path) => !["/", "/platform", "/solutions", "/editions", "/contact"].includes(path),
+  )) {
     await page.goto(route);
-    await expect(page.getByRole("link", { name: /Request (Enterprise )?Evaluation/i })).toHaveCount(
-      0,
-      {
-        timeout: 10000,
-      },
-    );
+    await expect(page.locator(".cta-panel")).toHaveCount(0);
   }
+
+  for (const route of ["/platform", "/solutions"]) {
+    await page.goto(route);
+    await expect(page.locator(".cta-panel")).toHaveCount(1);
+    await expect(
+      page.locator(".cta-panel").getByRole("link", { name: "Request Enterprise Evaluation" }),
+    ).toHaveAttribute("href", "/contact");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await expect(
+    page.locator(".mobile-nav-ctas").getByRole("link", { name: /Request evaluation/i }),
+  ).toBeVisible();
 
   await page.goto("/editions");
   const enterprise = page.locator("#enterprise");
@@ -780,9 +801,9 @@ test("footer keeps secondary pages and policy routes discoverable", async ({ pag
   await page.goto("/");
   const footer = page.locator(".site-footer");
   await expect(footer.getByRole("heading")).toHaveText([
-    "Product",
+    "Platform",
     "Resources",
-    "Community",
+    "Trust",
     "Company",
   ]);
   for (const [label, href] of [

@@ -4,8 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
-import { communityDiscussionsUrl, communityGettingStartedUrl, communityRepoUrl } from "@/lib/site";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { communityRepoUrl } from "@/lib/site";
 
 type NavigationLink = { href: string; label: string };
 
@@ -185,6 +185,16 @@ export function MarketingNavbar({
           ))}
         </nav>
 
+        <div className="nav-actions">
+          <Link
+            className="button button-small button-primary"
+            href="/contact"
+            onClick={() => closeMobileMenu()}
+          >
+            Request Evaluation <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+        </div>
+
         <button
           type="button"
           className="mobile-menu-toggle"
@@ -230,6 +240,15 @@ export function MarketingNavbar({
               onNavigate={() => closeMobileMenu()}
             />
           </div>
+          <div className="mobile-nav-ctas">
+            <Link
+              className="button button-primary"
+              href="/contact"
+              onClick={() => closeMobileMenu()}
+            >
+              Request Evaluation <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </nav>
       <noscript>
@@ -262,6 +281,7 @@ export function MarketingNavbar({
                   {item.label}
                 </Link>
               ))}
+              <Link href="/contact">Request Evaluation</Link>
             </div>
           </div>
         </nav>
@@ -316,34 +336,33 @@ export function MarketingFooter({
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
           <div>
-            <h2>Product</h2>
+            <h2>Platform</h2>
             <Link href="/platform">Overview</Link>
             <Link href="/solutions">Solutions</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/product-tour">Product Tour</Link>
-            <Link href="/editions">Editions</Link>
+            <Link href="/editions">Community &amp; Enterprise</Link>
           </div>
           <div>
             <h2>Resources</h2>
-            <Link href="/docs">Documentation</Link>
-            <Link href="/architecture">Architecture</Link>
-            <Link href="/security">Security</Link>
             <Link href="/deploy">Deploy</Link>
+            <Link href="/architecture">Architecture</Link>
+            <Link href="/docs">Documentation</Link>
             <Link href="/roadmap">Roadmap</Link>
+            <a href={communityRepoUrl}>Public Community repository</a>
           </div>
           <div>
-            <h2>Community</h2>
-            <a href={communityRepoUrl}>Public repository</a>
-            <a href={communityGettingStartedUrl}>Community testing guide</a>
-            <a href={communityDiscussionsUrl}>GitHub Discussions</a>
+            <h2>Trust</h2>
+            <Link href="/security">Security</Link>
+            <Link href="/roadmap">Product maturity</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
           <div>
             <h2>Company</h2>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/editions#enterprise">Enterprise</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
           </div>
         </nav>
       </div>
