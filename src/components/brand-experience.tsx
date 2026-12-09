@@ -17,7 +17,7 @@ const letters = [
   {
     letter: "K",
     word: "Kubernetes",
-    line: "Infrastructure without boundaries.",
+    line: "Supported fleet context",
     detail:
       "Bring cluster, node, and workload context into one maintenance view across the environments you operate.",
     architecture:
@@ -28,7 +28,7 @@ const letters = [
   {
     letter: "O",
     word: "Orchestrated",
-    line: "One coordination layer.",
+    line: "Coordinate reviewed changes",
     detail:
       "Plan a change against explicit targets, review the impact, and follow its status from the management plane.",
     architecture: "Campaigns bind maintenance intent to selected targets and a reviewable plan.",
@@ -37,7 +37,7 @@ const letters = [
   {
     letter: "R",
     word: "Reliable",
-    line: "Safety before execution.",
+    line: "Check safety, verify recovery",
     detail:
       "Check readiness and disruption conditions before a supported operation proceeds, then verify the reported recovery.",
     architecture:
@@ -48,7 +48,7 @@ const letters = [
   {
     letter: "D",
     word: "Delegation",
-    line: "Authority without unlimited control.",
+    line: "Delegate bounded work",
     detail:
       "Authorize bounded work centrally and delegate it to the environment responsible for execution.",
     architecture:
@@ -58,7 +58,7 @@ const letters = [
   {
     letter: "E",
     word: "Enforced",
-    line: "Safety where operations happen.",
+    line: "Local checks can veto",
     detail:
       "The local operator checks current cluster conditions and can veto a centrally authorized operation.",
     architecture:
@@ -68,7 +68,7 @@ const letters = [
   {
     letter: "X",
     word: "eXecution",
-    line: "Controlled action. Verified outcomes.",
+    line: "Execute supported paths",
     detail:
       "Execute only supported maintenance paths, observe workload recovery, and keep the result tied to its authorization.",
     architecture:
@@ -555,8 +555,8 @@ export function BrandFilmPlayer() {
         <span>Volume is available in the player controls when the source includes audio.</span>
       </div>
       <figcaption>
-        Owner-provided KORDEX introduction · playback is user controlled. No caption or transcript
-        file was supplied with this video.
+        Owner-provided KORDEX introduction · playback is user controlled. Captions and a transcript
+        were not supplied; this illustrative video is not connected to live infrastructure.
         {error && (
           <span className="brand-film-error" role="status">
             {error}

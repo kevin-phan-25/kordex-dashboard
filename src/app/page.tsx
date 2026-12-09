@@ -65,10 +65,9 @@ export default function HomePage() {
             <em>Not your risk.</em>
           </h1>
           <p>
-            Vendor-neutral lifecycle coordination for supported Kubernetes environments and Linux
-            hosts, whether virtualized or bare metal, across data centers, cloud, and restricted
-            networks. Plan each change, require approval, and let local safeguards decide whether
-            work can proceed.
+            Centralized coordination. Distributed execution. Independent local safety. Plan
+            supported Kubernetes maintenance with review; local safeguards can hold work when
+            current conditions are not met.
           </p>
           <div className="home-hero-actions">
             <Link className="button button-primary" href="/product-tour">
