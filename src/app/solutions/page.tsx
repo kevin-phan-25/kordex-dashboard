@@ -6,7 +6,7 @@ import { solutionPages } from "@/lib/content";
 export const metadata = {
   title: "Solutions",
   description:
-    "Explore Kordex for enterprise infrastructure, Kubernetes operations, Linux fleets, and private environments.",
+    "KORDEX for enterprise infrastructure, Kubernetes operations, Linux fleets, and private environments.",
   alternates: { canonical: "/solutions" },
   openGraph: { url: "/solutions" },
 };
@@ -17,15 +17,14 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="SOLUTIONS"
-        title="Bring operational discipline to the infrastructure you run."
-        description="Kordex helps platform and infrastructure teams coordinate change across complex environments, with current capabilities and qualification boundaries in view."
+        title="Operational discipline for the infrastructure you run."
+        description="Coordinate maintenance across cloud, on-premises, and restricted environments—without giving up local safety."
       />
       <section className="section-pad">
         <div className="shell">
           <SectionHeading
-            eyebrow="BUILT AROUND REAL OPERATING CONTEXT"
-            title="A shared workflow for different infrastructure teams."
-            description="Start from your operating environment and review the implementation boundaries before planning an evaluation."
+            eyebrow="OPERATING ENVIRONMENTS"
+            title="One workflow across teams and estates."
           />
           <div className="solution-grid">
             {solutionPages.map((solution, index) => {
@@ -57,8 +56,8 @@ export default function SolutionsPage() {
             <span className="overline">FOR INFRASTRUCTURE LEADERS</span>
             <h2>One operational language across teams.</h2>
             <p>
-              Connect platform engineers, SREs, infrastructure operators, and security reviewers
-              around a visible plan and an auditable outcome.
+              Align platform engineers, SREs, and security reviewers around a single signed plan and
+              auditable outcome.
             </p>
           </div>
           <Link className="button button-primary" href="/product-tour">
@@ -68,10 +67,10 @@ export default function SolutionsPage() {
         </div>
       </section>
       <CallToAction
-        title="Discuss a relevant infrastructure use case."
-        body="Bring the deployment context and maintenance workflow you want to evaluate. Current support and qualification boundaries remain part of that conversation."
+        title="Discuss your infrastructure use case."
+        body="Share your deployment model and maintenance goals to plan an evaluation."
         secondaryHref="/roadmap"
-        secondaryLabel="Review current maturity"
+        secondaryLabel="View roadmap"
       />
     </>
   );

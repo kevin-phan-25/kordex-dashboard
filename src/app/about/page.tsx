@@ -6,64 +6,55 @@ import { SiteMediaSlot } from "@/components/site-media";
 export const metadata = {
   title: "About Kordex",
   description:
-    "KORDEX means Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Kordex is a vendor-neutral infrastructure lifecycle and fleet orchestration platform.",
+    "KORDEX — Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Vendor-neutral fleet orchestration with independent local safety.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 };
+
 const principles = [
   {
     icon: Workflow,
     title: "Operational discipline",
-    body: "Routine work deserves a clear plan, visible authorization, controlled sequencing, and a record of the outcome.",
+    body: "Every change gets an explicit target list, independent approval, and an auditable outcome.",
   },
   {
     icon: ShieldCheck,
     title: "Automation with guardrails",
-    body: "Coordination should make operations repeatable while local systems keep the authority to stop unsafe work.",
+    body: "Central orchestration speeds up coordination while local operators keep final veto power.",
   },
   {
     icon: LockKeyhole,
-    title: "Security-first engineering",
-    body: "Identity, authorization, trust boundaries, and recovery behavior belong in the design—not just a final checklist.",
+    title: "Security by boundary",
+    body: "Separate human OIDC roles, Ed25519 agent keys, and in-cluster Kubernetes RBAC.",
   },
   {
     icon: Eye,
-    title: "Transparent qualification",
-    body: "A feature is not production-ready because an interface exists. Qualification must reflect evidence from realistic failure conditions.",
+    title: "Evidence over claims",
+    body: "A feature is qualified only when real-world failure and recovery scenarios pass.",
   },
 ];
+
 const acronymPrinciples = [
-  [
-    "K",
-    "Kubernetes",
-    "Coordinate supported cluster maintenance with current node and workload context.",
-  ],
-  [
-    "O",
-    "Orchestrated",
-    "Plan explicit targets and follow the work from a central management plane.",
-  ],
-  ["R", "Reliable", "Check safety conditions before action and inspect the reported recovery."],
-  [
-    "D",
-    "Delegation",
-    "Carry bounded, signed authorization to the system responsible for execution.",
-  ],
-  ["E", "Enforced", "Keep the local operator's independent veto in force."],
-  ["X", "eXecution", "Perform supported operations and tie outcomes to the reviewed plan."],
+  ["K", "Kubernetes", "Unified cluster, node, and workload context across your fleet."],
+  ["O", "Orchestrated", "Explicit campaign plans with concurrency caps and policy binding."],
+  ["R", "Reliable", "Pre-flight safety checks and verified recovery checkpoints."],
+  ["D", "Delegation", "Signed, bounded work sent to outbound agents—no hub kubeconfigs."],
+  ["E", "Enforced", "In-cluster operator veto that central approval cannot override."],
+  ["X", "eXecution", "Controlled, audited maintenance tied directly to its approval."],
 ];
+
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="ABOUT KORDEX"
         title="Infrastructure flexibility, without giving up safety."
-        description="KORDEX is a vendor-neutral infrastructure lifecycle and fleet orchestration platform designed around independent local safety and auditable maintenance."
+        description="Vendor-neutral fleet coordination built around signed delegation and independent local enforcement."
       />
       <SiteMediaSlot slot="about-banner" className="shell site-media-secondary" />
       <section className="about-statement">
         <div className="shell about-statement-inner">
-          <span>THE KORDEX NAME · THE ENGINEERING PHILOSOPHY</span>
+          <span>THE NAME IS THE ARCHITECTURE</span>
           <p className="about-kordex-wordmark" aria-label="KORDEX">
             KORDE<span>X</span>
           </p>
@@ -72,17 +63,16 @@ export default function AboutPage() {
             <span className="brand-x">X</span>ecution
           </h2>
           <p>
-            Upgrade infrastructure. Not your risk. Infrastructure teams should not have to choose
-            between operational flexibility, vendor independence, and maintenance safety. KORDEX
-            coordinates approved work while local systems retain authority to reject unsafe action.
+            Upgrade infrastructure. Not your risk. Teams shouldn&apos;t have to trade vendor
+            independence or speed for operational safety.
           </p>
         </div>
       </section>
       <section className="about-acronym-section" aria-labelledby="about-acronym-title">
         <div className="shell">
           <div className="about-acronym-heading">
-            <span className="section-kicker">SIX PRINCIPLES, MADE OPERATIONAL</span>
-            <h2 id="about-acronym-title">Every letter points to a system responsibility.</h2>
+            <span className="section-kicker">SIX LETTERS, SIX RESPONSIBILITIES</span>
+            <h2 id="about-acronym-title">How each letter maps to the system.</h2>
           </div>
           <ol className="about-acronym-grid">
             {acronymPrinciples.map(([letter, word, detail]) => (
@@ -102,7 +92,6 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="ENGINEERING PRINCIPLES"
             title="Guardrails are part of the product."
-            description="These principles shape how Kordex represents capabilities, authorizes operations, and reports outcomes."
           />
           <div className="principles-grid">
             {principles.map(({ icon: Icon, title, body }) => (
@@ -120,17 +109,15 @@ export default function AboutPage() {
       <section className="about-qualification">
         <div className="shell">
           <div>
-            <Eyebrow>HONEST PRODUCT MATURITY</Eyebrow>
-            <h2>Confidence comes from evidence, not labels.</h2>
+            <Eyebrow>PRODUCT MATURITY</Eyebrow>
+            <h2>Confidence comes from evidence.</h2>
             <p>
-              Kordex supports fleet inventory, signed approval-driven campaigns, and constrained
-              stateless-worker drain/recovery. Host package and provider upgrade paths remain
-              opt-in, disabled by default, and not production-qualified. The public roadmap links to
-              the current M3 requirements and evidence status.
+              Inventory, signed campaigns, and constrained worker drain/recovery are implemented.
+              Host and provider upgrade paths remain opt-in and gated pending M3 qualification.
             </p>
           </div>
           <Link className="button button-secondary" href="/roadmap">
-            Review the maturity record
+            View roadmap &amp; status
             <ArrowRight size={15} />
           </Link>
         </div>

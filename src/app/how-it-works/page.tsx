@@ -5,7 +5,7 @@ import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 export const metadata = {
   title: "How Kordex works",
   description:
-    "See how Kordex coordinates fleet discovery, maintenance governance, local safety checks, execution, and recovery review.",
+    "Discover fleets, govern changes with signed approvals, and enforce local safety during execution.",
   alternates: { canonical: "/how-it-works" },
   openGraph: { url: "/how-it-works" },
 };
@@ -14,20 +14,20 @@ const steps = [
   {
     icon: Search,
     title: "Discover",
-    body: "Review connected clusters, nodes, workload signals, and inventory freshness before planning a change.",
-    detail: "Unknown or stale evidence stays visible and cannot be treated as approval to proceed.",
+    body: "Inspect connected clusters, nodes, workloads, Events, and heartbeat freshness.",
+    detail: "Stale or unknown state stays visible and blocks unsafe planning.",
   },
   {
     icon: ShieldCheck,
     title: "Govern",
-    body: "Choose explicit targets, review the plan and safety blockers, and obtain a separate authorized approval.",
-    detail: "Approval is tied to the reviewed campaign. It does not override the local operator.",
+    body: "Select explicit targets, bind current local policy, and collect independent approval.",
+    detail: "Approvers are separate from campaign creators and starters.",
   },
   {
     icon: Workflow,
-    title: "Execute and verify",
-    body: "The local operator evaluates current conditions, permits supported work or blocks it, then reports operation and recovery state.",
-    detail: "Host package and provider upgrade paths remain opt-in and not production-qualified.",
+    title: "Execute & verify",
+    body: "The in-cluster operator checks live disruption budgets, runs or holds the work, and reports recovery.",
+    detail: "Central approval can never bypass a local operator veto.",
   },
 ];
 
@@ -36,15 +36,15 @@ export default function HowItWorksPage() {
     <>
       <PageHero
         eyebrow="HOW KORDEX WORKS"
-        title="A maintenance workflow teams can review before work begins."
-        description="Kordex brings fleet context, approval, local safeguards, and operational evidence into one coordinated path. The managed environment keeps its own authority to reject unsafe work."
+        title="A maintenance workflow you can review before it runs."
+        description="Centralized coordination meets local enforcement—so every change is explicit, signed, and verifiable."
         actions={
           <>
             <Link className="button button-primary" href="/architecture">
               Explore architecture <ArrowRight size={15} />
             </Link>
             <Link className="button button-secondary" href="/docs">
-              Read technical documentation
+              Read documentation
             </Link>
           </>
         }
@@ -52,11 +52,7 @@ export default function HowItWorksPage() {
 
       <section className="section-pad how-it-works-section">
         <div className="shell">
-          <SectionHeading
-            eyebrow="THREE STEPS"
-            title="Discover. Govern. Execute and verify."
-            description="Each step uses explicit targets and current evidence. No diagram or sample view is connected to live infrastructure."
-          />
+          <SectionHeading eyebrow="THREE STEPS" title="Discover. Govern. Execute & verify." />
           <ol className="how-it-works-steps">
             {steps.map(({ icon: Icon, title, body, detail }) => (
               <li key={title}>
@@ -75,21 +71,20 @@ export default function HowItWorksPage() {
       <section className="how-it-works-boundary">
         <div className="shell how-it-works-boundary-inner">
           <div>
-            <Eyebrow>INDEPENDENT LOCAL SAFETY</Eyebrow>
-            <h2>Central authorization does not override local safety.</h2>
+            <Eyebrow>ENFORCED EXECUTION</Eyebrow>
+            <h2>Central authorization never overrides local safety.</h2>
             <p>
-              The management plane coordinates and records an approved plan. The in-cluster operator
-              independently checks current conditions and retains the ability to block unsafe
-              disruption.
+              The hub delegates signed, bounded work. The in-cluster operator evaluates live cluster
+              conditions and retains final veto authority.
             </p>
           </div>
           <div className="how-it-works-local-flow" aria-label="Local safety decision flow">
-            <span>Approved request</span>
+            <span>Signed request</span>
             <ArrowRight size={16} aria-hidden="true" />
-            <span>Local evaluation</span>
+            <span>Local operator check</span>
             <ArrowRight size={16} aria-hidden="true" />
             <span className="how-it-works-decision">
-              <Check size={14} aria-hidden="true" /> Proceed or block
+              <Check size={14} aria-hidden="true" /> Proceed or veto
             </span>
           </div>
         </div>
@@ -99,13 +94,13 @@ export default function HowItWorksPage() {
         <div className="shell how-it-works-links">
           <div>
             <Eyebrow>KEEP EXPLORING</Eyebrow>
-            <h2>See the architecture and the illustrative product flow.</h2>
+            <h2>Inspect the architecture and qualification status.</h2>
           </div>
           <Link className="text-link" href="/architecture">
-            Review architecture <ArrowRight size={15} />
+            Architecture <ArrowRight size={15} />
           </Link>
           <Link className="text-link" href="/roadmap">
-            Review current maturity <ArrowRight size={15} />
+            Roadmap &amp; maturity <ArrowRight size={15} />
           </Link>
         </div>
       </section>

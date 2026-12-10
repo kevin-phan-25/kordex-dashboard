@@ -17,60 +17,50 @@ const letters = [
   {
     letter: "K",
     word: "Kubernetes",
-    line: "Supported fleet context",
-    detail:
-      "Bring cluster, node, and workload context into one maintenance view across the environments you operate.",
-    architecture:
-      "Kordex coordinates supported Kubernetes environments; inventory visibility does not imply every provider path is production-qualified.",
+    line: "Unified fleet context",
+    detail: "See clusters, nodes, pods, Events, and readiness in one organization-scoped view.",
+    architecture: "Agent heartbeats report live inventory and freshness outbound to the hub.",
     visual:
       "Kubernetes clusters across cloud, data-center, and restricted environments, connected to one fleet view.",
   },
   {
     letter: "O",
     word: "Orchestrated",
-    line: "Coordinate reviewed changes",
-    detail:
-      "Plan a change against explicit targets, review the impact, and follow its status from the management plane.",
-    architecture: "Campaigns bind maintenance intent to selected targets and a reviewable plan.",
+    line: "Explicit, reviewed plans",
+    detail: "Target specific clusters, bind current policy, and require an independent approver.",
+    architecture: "Campaigns, reservations, and concurrency limits are persisted in PostgreSQL.",
     visual: "A Kordex hub coordinating three distributed environments through a shared plan.",
   },
   {
     letter: "R",
     word: "Reliable",
-    line: "Check safety, verify recovery",
-    detail:
-      "Check readiness and disruption conditions before a supported operation proceeds, then verify the reported recovery.",
-    architecture:
-      "A blocked operation remains held until its safety conditions are met; recovery is observed and recorded.",
+    line: "Verify before and after",
+    detail: "Check workload health before draining and verify recovery checkpoints before moving on.",
+    architecture: "Blocked or recovery-required states stay fenced and visible until resolved.",
     visual:
       "A maintenance path gated by workload readiness, disruption checks, and recovery verification.",
   },
   {
     letter: "D",
     word: "Delegation",
-    line: "Delegate bounded work",
-    detail:
-      "Authorize bounded work centrally and delegate it to the environment responsible for execution.",
-    architecture:
-      "Signed requests carry target and policy context to local components; authorization is distinct from local approval to proceed.",
+    line: "Bounded, signed work",
+    detail: "Authorize exact operations centrally and delegate execution to the target cluster.",
+    architecture: "Enrolled agents pull Ed25519-signed requests—no kubeconfigs on the hub.",
     visual: "A signed, target-bound request moving from the Kordex hub to a local agent.",
   },
   {
     letter: "E",
     word: "Enforced",
-    line: "Local checks can veto",
-    detail:
-      "The local operator checks current cluster conditions and can veto a centrally authorized operation.",
-    architecture:
-      "The management plane cannot bypass local blockers such as a PodDisruptionBudget constraint.",
+    line: "Local operator veto",
+    detail: "The in-cluster operator checks live PDBs and readiness—and can hold any operation.",
+    architecture: "Central approval can never bypass a local safety denial.",
     visual: "A local safety shield holding an authorized operation when disruption is not allowed.",
   },
   {
     letter: "X",
     word: "eXecution",
-    line: "Execute supported paths",
-    detail:
-      "Execute only supported maintenance paths, observe workload recovery, and keep the result tied to its authorization.",
+    line: "Controlled, audited action",
+    detail: "Run supported maintenance paths with every phase tied to its signed approval.",
     architecture:
       "Host package and provider upgrade paths remain opt-in and not production-qualified.",
     visual:
@@ -552,11 +542,9 @@ export function BrandFilmPlayer() {
         <button type="button" onClick={() => void fullscreen()}>
           <Maximize2 size={15} /> Fullscreen
         </button>
-        <span>Volume is available in the player controls when the source includes audio.</span>
       </div>
       <figcaption>
-        Owner-provided KORDEX introduction · playback is user controlled. Captions and a transcript
-        were not supplied; this illustrative video is not connected to live infrastructure.
+        KORDEX architecture and safety overview.
         {error && (
           <span className="brand-film-error" role="status">
             {error}

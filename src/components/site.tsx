@@ -393,8 +393,8 @@ export function MarketingFooter({
       <div className="shell footer-bottom">
         <span>© {new Date().getFullYear()} KORDEX</span>
         <span>
-          Sample views use fictional data. Product capabilities and qualification status are stated
-          transparently.
+          Kubernetes Orchestrated Reliable Delegation with Enforced eXecution · Sample views use
+          fictional data.
         </span>
       </div>
     </footer>

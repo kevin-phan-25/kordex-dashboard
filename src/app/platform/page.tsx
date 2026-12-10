@@ -6,7 +6,7 @@ import { WorkflowTimeline } from "@/components/visuals";
 export const metadata = {
   title: "Platform overview",
   description:
-    "See how Kordex coordinates fleet inventory and infrastructure maintenance with signed campaigns, local safety checks, and auditable outcomes.",
+    "Coordinate Kubernetes fleet inventory and maintenance with signed campaigns, local safety vetoes, and verifiable outcomes.",
   alternates: { canonical: "/platform" },
   openGraph: { url: "/platform" },
 };
@@ -17,7 +17,7 @@ export default function PlatformPage() {
       <PageHero
         eyebrow="THE PLATFORM"
         title="Coordinate infrastructure maintenance with local safety in the loop."
-        description="Kordex brings fleet inventory, maintenance planning, independent approval, controlled execution, and outcome visibility together."
+        description="Fleet visibility, signed approvals, local operator enforcement, and auditable recovery in one self-hosted control plane."
         actions={
           <>
             <Link className="button button-primary" href="/product-tour">
@@ -35,8 +35,8 @@ export default function PlatformPage() {
         <div className="shell">
           <SectionHeading
             eyebrow="CAPABILITY MODEL"
-            title="A clear path from inventory to outcome."
-            description="Each stage builds on current evidence and leaves a record that teams can inspect."
+            title="From fleet visibility to verified recovery."
+            description="Every stage runs on live evidence and leaves a signed audit record."
           />
           <WorkflowTimeline />
           <CapabilityGrid />
@@ -45,16 +45,15 @@ export default function PlatformPage() {
       <section className="platform-boundary section-pad">
         <div className="shell boundary-grid">
           <div>
-            <span className="eyebrow-text">CURRENT QUALIFICATION</span>
-            <h2>Implemented capability and production qualification are different questions.</h2>
+            <span className="eyebrow-text">CURRENT STATUS</span>
+            <h2>Clear capability boundaries.</h2>
             <p>
-              Fleet inventory, signed approval-driven campaigns, and constrained stateless-worker
-              drain/recovery are implemented. M3 is NOT COMPLETE: host package and provider upgrade
-              paths are not production-qualified, and their execution gates remain off. The roadmap
-              links to the current real-host requirements and evidence status.
+              Fleet inventory, signed campaigns, and constrained worker drain/recovery are
+              implemented. Host package and provider upgrade paths remain opt-in and not
+              production-qualified while M3 is NOT COMPLETE.
             </p>
             <Link className="text-link" href="/roadmap">
-              See current maturity
+              View maturity record
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -63,23 +62,23 @@ export default function PlatformPage() {
               <span className="status-pip green" />
               IMPLEMENTED
             </div>
-            <p>Inventory · campaigns · constrained Kubernetes drain/recovery</p>
+            <p>Inventory · workloads · signed campaigns · PDB-safe worker drain</p>
             <div>
               <span className="status-pip amber" />
               IN QUALIFICATION
             </div>
-            <p>Host package/reboot · GKE node-pool upgrade</p>
+            <p>Host package/reboot (M3) · GKE node-pool upgrades</p>
             <div>
               <span className="status-pip gray" />
               PLANNED
             </div>
-            <p>Additional providers and qualified targets</p>
+            <p>EKS, AKS, and additional OS adapters</p>
           </div>
         </div>
       </section>
       <CallToAction
-        title="Evaluate the workflow against your infrastructure."
-        body="Review the current capability boundaries, then discuss whether a technical evaluation fits your operating context."
+        title="Evaluate KORDEX on your infrastructure."
+        body="Walk through the sample workflow or talk with the team about your environment."
         secondaryHref="/product-tour"
         secondaryLabel="Explore product tour"
       />

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
-import { AudienceStrip, HomePrinciples, ProductAreas } from "@/components/home-sections";
+import { HomePrinciples, ProductAreas } from "@/components/home-sections";
 import { SafetyDemo } from "@/components/safety-demo";
 import { ProductScreenshotFrame } from "@/components/visuals";
 import { SiteMediaSlot } from "@/components/site-media";
@@ -11,7 +11,7 @@ import { getPublishedMediaAsset } from "@/lib/studio/local-store";
 
 const homeShareTitle = "KORDEX | Upgrade infrastructure. Not your risk.";
 const homeDescription =
-  "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate supported Kubernetes maintenance with signed authorization, independent local safety, and verified outcomes.";
+  "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate Kubernetes maintenance with signed approvals, local operator safety vetoes, and verified recovery.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const social = await getPublishedMediaAsset("social-sharing");
@@ -57,7 +57,7 @@ export default function HomePage() {
             </p>
           </div>
           <span className="home-hero-eyebrow">
-            <i aria-hidden="true" /> VENDOR-NEUTRAL INFRASTRUCTURE COORDINATION
+            <i aria-hidden="true" /> VENDOR-NEUTRAL FLEET COORDINATION
           </span>
           <h1>
             Upgrade infrastructure.
@@ -65,9 +65,8 @@ export default function HomePage() {
             <em>Not your risk.</em>
           </h1>
           <p>
-            Centralized coordination. Distributed execution. Independent local safety. Plan
-            supported Kubernetes maintenance with review; local safeguards can hold work when
-            current conditions are not met.
+            Coordinate Kubernetes maintenance from a self-hosted hub. Local operators enforce
+            independent local safety and can veto unsafe work.
           </p>
           <div className="home-hero-actions">
             <Link className="button button-primary" href="/product-tour">
@@ -79,7 +78,7 @@ export default function HomePage() {
           </div>
           <div className="home-hero-secondary-links">
             <Link className="home-docs-link" href="/how-it-works">
-              Discover How KORDEX Works <ArrowRight size={13} />
+              How it works <ArrowRight size={13} />
             </Link>
             <Link className="home-docs-link" href="/docs">
               <BookOpen size={15} /> Documentation <ArrowRight size={13} />
@@ -96,53 +95,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      <KordexSignature />
       <HomePrinciples />
-      <section className="brand-film-section" aria-labelledby="brand-film-title">
-        <div className="shell brand-film-inner">
-          <div className="brand-film-heading">
-            <span className="section-kicker">THE STORY IN SIX LETTERS</span>
-            <h2 id="brand-film-title">Discover the meaning behind KORDEX.</h2>
-            <p>Watch the owner-provided introduction with playback and sound under your control.</p>
-          </div>
-          <BrandFilmPlayer />
-        </div>
-      </section>
+      <KordexSignature />
+      <ProductAreas />
 
-      <section className="home-credibility" aria-label="Current product status">
-        <div className="shell home-credibility-inner">
-          <div>
-            <span className="status-led green" /> Self-managed hub path documented
-          </div>
-          <div>
-            <span className="status-led cyan" /> Local operator retains safety authority
-          </div>
-          <div>
-            <span className="status-led amber" /> Qualification in progress
-          </div>
-        </div>
-      </section>
-
-      <AudienceStrip />
       <section
         className="home-section home-console-preview"
         aria-labelledby="home-console-preview-title"
       >
         <div className="shell">
           <div className="home-section-heading">
-            <span className="section-kicker">ILLUSTRATIVE PRODUCT PREVIEW</span>
-            <h2 id="home-console-preview-title">Review the campaign before work reaches a node.</h2>
+            <span className="section-kicker">CONSOLE PREVIEW</span>
+            <h2 id="home-console-preview-title">Review every campaign before it hits a node.</h2>
             <p>
-              Sample fleet context brings readiness, workload blockers, approvals, and recovery
-              status into one maintenance review. The preview is not connected to live
-              infrastructure.
+              Cluster readiness, workload blockers, approvals, and recovery state in one place.
             </p>
           </div>
           <ProductScreenshotFrame />
         </div>
       </section>
-      <ProductAreas />
+
       <SafetyDemo />
+
+      <section className="brand-film-section" aria-labelledby="brand-film-title">
+        <div className="shell brand-film-inner">
+          <div className="brand-film-heading">
+            <span className="section-kicker">KORDEX IN MOTION</span>
+            <h2 id="brand-film-title">The meaning behind KORDEX.</h2>
+            <p>A quick overview of centralized delegation and local enforcement.</p>
+          </div>
+          <BrandFilmPlayer />
+        </div>
+      </section>
 
       <section className="home-maturity">
         <div className="shell home-maturity-inner">
@@ -150,12 +134,12 @@ export default function HomePage() {
             <ShieldCheck size={18} aria-hidden="true" />
           </span>
           <p>
-            <b>Current status:</b> Fleet inventory, signed campaigns, and constrained drain/recovery
-            are implemented. Host package and GKE upgrade paths remain opt-in and not
-            production-qualified.
+            <b>Status:</b> Fleet inventory, workload visibility, signed campaigns, and constrained
+            worker drain/recovery are implemented. Host package and GKE upgrade paths remain opt-in
+            and not production-qualified.
           </p>
           <Link href="/roadmap">
-            View maturity <ArrowRight size={14} />
+            Roadmap <ArrowRight size={14} />
           </Link>
         </div>
       </section>
@@ -163,41 +147,36 @@ export default function HomePage() {
       <section className="home-editions">
         <div className="shell">
           <div className="home-editions-heading">
-            <span className="section-kicker">COMMUNITY AND ENTERPRISE</span>
-            <h2>A useful public foundation. A proposed enterprise direction.</h2>
-            <p>
-              Safety stays shared across future editions. Commercial packaging and licensing are not
-              published.
-            </p>
+            <span className="section-kicker">EDITIONS</span>
+            <h2>Self-hosted Community core. Proposed Enterprise direction.</h2>
+            <p>Production safety stays shared across editions.</p>
           </div>
           <div className="home-edition-cards">
             <article id="community" className="home-edition-card community">
-              <span>COMMUNITY · RELEASE CANDIDATE PREPARATION</span>
+              <span>COMMUNITY · RELEASE CANDIDATE PREP</span>
               <h3>Explore Community</h3>
               <p>
-                Review the early-adopter path, current source, and supported capability boundaries.
+                Self-hosted fleet visibility, workload diagnostics, signed campaigns, and PDB-safe
+                worker drains.
               </p>
               <small>RC2 artifacts are not available to download yet.</small>
               <a href={communityGettingStartedUrl}>
-                Read the Community testing guide <ArrowUpRight size={15} />
+                Early-adopter testing guide <ArrowUpRight size={15} />
               </a>
               <a href={communityDiscussionsUrl}>
-                Join GitHub Discussions <ArrowUpRight size={15} />
+                GitHub Discussions <ArrowUpRight size={15} />
               </a>
             </article>
             <article id="enterprise" className="home-edition-card enterprise">
               <span>ENTERPRISE · PLANNED DIRECTION</span>
               <h3>Enterprise direction</h3>
               <p>
-                Share governance and deployment requirements with the team. Enterprise is not a
-                generally available commercial package.
+                Delegated governance, multi-site administration, and advanced reporting for
+                distributed organizations.
               </p>
-              <small>
-                Identity, delegated governance, and reporting remain under development or
-                acceptance.
-              </small>
+              <small>In development — not a generally available commercial package.</small>
               <Link href="/editions#enterprise">
-                Review the proposed edition <ArrowRight size={15} />
+                View proposed edition <ArrowRight size={15} />
               </Link>
             </article>
           </div>

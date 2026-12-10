@@ -10,7 +10,7 @@ export const siteUrl = (
 ).replace(/\/$/, "");
 export const siteName = "KORDEX";
 export const communityRepoUrl = "https://github.com/kevin-phan-25/kordex";
-export const communityGettingStartedUrl = `${communityRepoUrl}/blob/develop/docs/community-early-adopter.md`;
+export const communityGettingStartedUrl = `${communityRepoUrl}/blob/main/docs/community-early-adopter.md`;
 export const communityDiscussionsUrl = `${communityRepoUrl}/discussions`;
 export const defaultDescription =
-  "KORDEX means Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate supported Kubernetes maintenance through signed authorization, independent local safety, and verified outcomes.";
+  "KORDEX — Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate Kubernetes maintenance with signed approvals, local operator safety vetoes, and verified recovery.";

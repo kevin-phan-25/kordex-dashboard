@@ -6,7 +6,7 @@ import { SiteMediaSlot } from "@/components/site-media";
 export const metadata = {
   title: "Deployment options",
   description:
-    "Review documented Kordex self-managed, private-network, and offline deployment paths with their current validation limits.",
+    "Self-hosted Helm and Kustomize hub deployments, outbound private-network agents, and signed offline bundles.",
   alternates: { canonical: "/deploy" },
   openGraph: { url: "/deploy" },
 };
@@ -14,41 +14,38 @@ export const metadata = {
 const deploymentPaths = [
   {
     icon: Server,
-    title: "Self-managed",
-    status: "PACKAGING DOCUMENTED",
-    body: "Helm and Kustomize paths describe a customer-operated hub with cluster agents and operators in the managed environment.",
-    limit:
-      "Customer deployment, production authentication, backup/restore, and network enforcement are not production-qualified.",
+    title: "Self-managed hub",
+    status: "HELM & KUSTOMIZE",
+    body: "Deploy the API, scheduler, PostgreSQL, and console in your own Kubernetes cluster with digest-pinned images.",
+    limit: "Site TLS, OIDC, backups, and HA require local validation.",
   },
   {
     icon: Network,
     title: "Private network",
-    status: "SITE VALIDATION REQUIRED",
-    body: "Agents initiate their management connection outbound to the customer-operated control plane. The core does not require cloud-provider APIs.",
-    limit:
-      "DNS, certificates, PKI, routing, ingress, and network policy must be reviewed and validated at each site.",
+    status: "OUTBOUND AGENTS",
+    body: "Cluster agents initiate outbound HTTPS connections—no inbound route from the hub and no cloud API dependency.",
+    limit: "DNS, PKI, ingress, and network policies remain site-owned.",
   },
   {
     icon: WifiOff,
-    title: "Offline and air-gapped paths",
-    status: "DOCUMENTED WITH LIMITS",
-    body: "The public repository documents offline image and artifact packaging procedures for controlled operator transfer.",
-    limit:
-      "A fully disconnected cluster cannot send fresh inventory or receive central commands. End-to-end offline installation and upgrade qualification remains open.",
+    title: "Offline & air-gapped",
+    status: "SIGNED BUNDLES",
+    body: "Signed OCI image and artifact bundle workflows support controlled transfer into restricted environments.",
+    limit: "Disconnected clusters cannot report live state; offline upgrade qualification is open.",
   },
 ];
 
 const publicGuides = [
   {
-    label: "Self-managed deployment overview",
+    label: "Kustomize hub & spoke guide",
     href: "https://github.com/kevin-phan-25/kordex/blob/main/deployments/kustomize/README.md",
   },
   {
-    label: "Private and offline deployment guide",
+    label: "Private & offline deployment guide",
     href: "https://github.com/kevin-phan-25/kordex/blob/main/docs/air-gapped-deployment.md",
   },
   {
-    label: "Deployment documentation index",
+    label: "All deployment manifests",
     href: "https://github.com/kevin-phan-25/kordex/tree/main/deployments",
   },
 ];
@@ -59,14 +56,14 @@ export default function DeployPage() {
       <PageHero
         eyebrow="DEPLOY KORDEX"
         title="Run the coordination plane in your environment."
-        description="Kordex is designed around a self-managed hub and outbound cluster connections. Deployment packaging and architecture are documented; customer production readiness and disconnected operation still require validation."
+        description="Self-hosted hub, outbound-only cluster agents, and guided Helm or Kustomize enrollment."
         actions={
           <>
             <Link className="button button-primary" href="/docs">
-              Read deployment documentation <ArrowRight size={15} />
+              Deployment docs <ArrowRight size={15} />
             </Link>
             <Link className="button button-secondary" href="/architecture#deployment">
-              View deployment architecture
+              Deployment architecture
             </Link>
           </>
         }
@@ -75,11 +72,7 @@ export default function DeployPage() {
 
       <section className="section-pad deploy-options-section">
         <div className="shell">
-          <SectionHeading
-            eyebrow="DOCUMENTED PATHS"
-            title="Choose the environment you need to evaluate."
-            description="These options describe deployment intent and public procedures, not a claim that every target configuration is qualified."
-          />
+          <SectionHeading eyebrow="DEPLOYMENT MODELS" title="Built for the network you operate." />
           <div className="deploy-options-grid">
             {deploymentPaths.map(({ icon: Icon, title, status, body, limit }) => (
               <article key={title}>
@@ -102,29 +95,25 @@ export default function DeployPage() {
       <section className="deploy-prerequisites">
         <div className="shell deploy-prerequisites-inner">
           <div>
-            <Eyebrow>BEFORE AN EVALUATION</Eyebrow>
-            <h2>Plan identity, network, and recovery responsibilities up front.</h2>
+            <Eyebrow>OPERATOR RESPONSIBILITIES</Eyebrow>
+            <h2>You own your environment and credentials.</h2>
             <p>
-              The customer owns the deployment environment, TLS termination, identity-provider
-              configuration, database operations, backups, and site network policy. Keep credentials
-              and cluster configuration out of the public website and evaluation form.
+              KORDEX runs inside your infrastructure without telemetry or SaaS lock-in. Plan these
+              four operational inputs before deploying:
             </p>
           </div>
           <ul>
-            <li>Customer-managed control plane and persistent state</li>
-            <li>Reviewed OIDC, certificates, DNS, and ingress configuration</li>
-            <li>Outbound agent connectivity and local operator permissions</li>
-            <li>Recovery, backup, retention, and maintenance ownership</li>
+            <li>Kubernetes cluster &amp; PostgreSQL for the hub</li>
+            <li>OIDC provider, TLS certificates, DNS, and ingress</li>
+            <li>Outbound HTTPS path from agents to the hub</li>
+            <li>Backup, retention, and recovery procedures</li>
           </ul>
         </div>
       </section>
 
       <section className="section-pad deploy-guides-section">
         <div className="shell">
-          <SectionHeading
-            eyebrow="PUBLIC TECHNICAL GUIDES"
-            title="Read the source procedures before planning a deployment."
-          />
+          <SectionHeading eyebrow="SOURCE GUIDES" title="Inspect the deployment manifests." />
           <ul>
             {publicGuides.map(({ label, href }) => (
               <li key={href}>
@@ -140,8 +129,8 @@ export default function DeployPage() {
       <div className="shell deploy-release-note">
         <CircleAlert size={18} aria-hidden="true" />
         <p>
-          Community release preparation is not a published release. No download button is shown
-          until an actual public release is available.
+          Community release artifacts are in verification and not yet published for download. Track
+          status on the <Link href="/roadmap">Roadmap</Link>.
         </p>
       </div>
     </>

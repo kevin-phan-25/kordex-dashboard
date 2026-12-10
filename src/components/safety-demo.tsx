@@ -13,11 +13,11 @@ export function SafetyDemo() {
     <section className="home-section safety-demo-section" id="local-safety">
       <div className="shell safety-demo-layout">
         <div className="safety-demo-copy">
-          <span className="section-kicker">INDEPENDENT LOCAL SAFETY</span>
-          <h2>Central authority does not mean unlimited authority.</h2>
+          <span className="section-kicker">ENFORCED EXECUTION</span>
+          <h2>Central approval cannot override local safety.</h2>
           <p>
-            The hub binds an approved operation to exact targets and a plan. The local operator
-            checks current conditions before execution and reports why work can or cannot proceed.
+            The hub signs and delegates bounded work. The in-cluster operator checks live disruption
+            budgets and holds the operation if conditions aren&apos;t safe.
           </p>
           <ol className="safety-demo-sequence" aria-label="Kordex maintenance coordination flow">
             {["Discover", "Evaluate", "Authorize", "Delegate", "Enforce", "Verify"].map(
@@ -51,10 +51,6 @@ export function SafetyDemo() {
               <CircleAlert size={15} /> Blocked by disruption budget
             </button>
           </div>
-          <p className="illustration-disclaimer">
-            Illustrative only. This page does not contact a Kordex service or execute infrastructure
-            work.
-          </p>
         </div>
 
         <div className="safety-demo-card" aria-live="polite">
@@ -73,7 +69,7 @@ export function SafetyDemo() {
                 <Check size={13} />
               </span>
               <div>
-                <b>Targets selected</b>
+                <b>Target bound</b>
                 <small>example-east-01 / worker-02</small>
               </div>
             </li>
@@ -83,7 +79,7 @@ export function SafetyDemo() {
               </span>
               <div>
                 <b>Plan approved</b>
-                <small>Separate reviewer · bound to this plan</small>
+                <small>Independent reviewer · signed request</small>
               </div>
             </li>
             <li className={blocked ? "blocked" : "complete"}>
@@ -93,18 +89,18 @@ export function SafetyDemo() {
                 <small>
                   {blocked
                     ? "payments-api PDB allows 0 disruptions"
-                    : "Required local checks report eligible"}
+                    : "All local disruption checks pass"}
                 </small>
               </div>
             </li>
             <li className={blocked ? "held" : "complete"}>
               <span>{blocked ? <LockKeyhole size={13} /> : <ShieldCheck size={13} />}</span>
               <div>
-                <b>{blocked ? "Operation held" : "Operation may proceed"}</b>
+                <b>{blocked ? "Operation held" : "Ready to proceed"}</b>
                 <small>
                   {blocked
-                    ? "Approval cannot bypass the operator veto"
-                    : "Bounded work is still checked at execution"}
+                    ? "Hub approval cannot bypass operator veto"
+                    : "Re-checked at execution admission"}
                 </small>
               </div>
             </li>
@@ -113,13 +109,13 @@ export function SafetyDemo() {
             {blocked ? <CircleAlert size={16} /> : <ShieldCheck size={16} />}
             <p>
               {blocked
-                ? "The local operator keeps this operation blocked because disruption is not currently allowed. Resolve the workload condition and review the plan again."
-                : "This sample meets the illustrated local checks. Eligibility is not a guarantee; the operator checks again when work is admitted."}
+                ? "Held by the local operator until the disruption budget allows eviction."
+                : "Eligible under current checks; the operator re-verifies before draining."}
             </p>
           </div>
           <div className="safety-demo-foot">
             <span>
-              <LockKeyhole size={13} /> Signed operation · local policy applies
+              <LockKeyhole size={13} /> Signed operation · local veto active
             </span>
             <span>Sample scenario</span>
           </div>

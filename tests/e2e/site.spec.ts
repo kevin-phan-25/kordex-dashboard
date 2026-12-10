@@ -83,12 +83,12 @@ test("homepage explains the KORDEX acronym and highlights eXecution accessibly",
   const tabs = section.getByRole("tab");
   await expect(tabs).toHaveCount(6);
   const principleHeadings = [
-    "Infrastructure without boundaries.",
-    "One coordination layer.",
-    "Safety before execution.",
-    "Authority without unlimited control.",
-    "Safety where operations happen.",
-    "Controlled action. Verified outcomes.",
+    "Unified fleet context",
+    "Explicit, reviewed plans",
+    "Verify before and after",
+    "Bounded, signed work",
+    "Local operator veto",
+    "Controlled, audited action",
   ];
   for (let index = 0; index < principleHeadings.length; index += 1) {
     await tabs.nth(index).click();

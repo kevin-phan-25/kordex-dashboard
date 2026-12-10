@@ -5,10 +5,11 @@ import { maturityItems } from "@/lib/content";
 export const metadata = {
   title: "Roadmap and maturity",
   description:
-    "Review Kordex implemented capabilities, qualification work, and planned product directions without delivery date promises.",
+    "Canonical KORDEX implementation status, M3 qualification record, and planned capabilities.",
   alternates: { canonical: "/roadmap" },
   openGraph: { url: "/roadmap" },
 };
+
 const icons = { IMPLEMENTED: Check, "IN QUALIFICATION": Clock3, PLANNED: Compass };
 
 export default function RoadmapPage() {
@@ -17,15 +18,15 @@ export default function RoadmapPage() {
     <>
       <PageHero
         eyebrow="ROADMAP & MATURITY"
-        title="Clear product status. No implied delivery dates."
-        description="This maturity view reflects the current implementation and qualification record. Implementation evidence, disposable infrastructure evidence, and production readiness are distinct."
+        title="Clear status. No implied delivery dates."
+        description="The single canonical record of what is implemented, what is in M3 qualification, and what comes next."
       />
       <section className="section-pad">
         <div className="shell">
           <SectionHeading
-            eyebrow="CURRENT PRODUCT MATURITY"
-            title="Know what is available and what remains to qualify."
-            description="Delivery workstreams are not release promises. Execution gates remain disabled until their acceptance evidence is complete."
+            eyebrow="CAPABILITY MATRIX"
+            title="Implemented vs. in qualification."
+            description="Execution gates stay off until required real-host evidence is accepted."
           />
           {groups.map((group) => {
             const Icon = icons[group];
@@ -39,10 +40,10 @@ export default function RoadmapPage() {
                     <h2>{group}</h2>
                     <p>
                       {group === "IMPLEMENTED"
-                        ? "Available implementation with its specific operational boundaries."
+                        ? "Available in source with documented operational boundaries."
                         : group === "IN QUALIFICATION"
-                          ? "Code and deployment work exists; required real-world evidence remains incomplete."
-                          : "Future direction without a published date or qualified capability."}
+                          ? "Code exists; real-infrastructure qualification evidence is still open."
+                          : "Future direction without a published release date."}
                     </p>
                   </div>
                   <span className="maturity-count">
@@ -77,21 +78,20 @@ export default function RoadmapPage() {
             <CircleAlert size={18} />
           </span>
           <div>
-            <Eyebrow>QUALIFICATION PRINCIPLE</Eyebrow>
+            <Eyebrow>M3 QUALIFICATION BAR</Eyebrow>
             <h2>A simulator pass is not production upgrade evidence.</h2>
             <p>
               M3 is NOT COMPLETE: 0/22 real-host qualification scenarios are accepted. Fixtures,
               simulators, and Kubernetes envtest results do not count as real-host qualification.
-              The required real-host coverage is 11 scenarios on Debian 13 Trixie at the current
-              stable point release selected for the lab and 11 on genuine RHEL 9.8 or later. The
-              single bounded package-and-reboot demonstration does not accept a matrix row. M4, M5,
-              and M6 remain gated until their required preceding milestones are accepted.
+              Required coverage is 11 scenarios on Debian 13 Trixie at the current stable point
+              release and 11 on genuine RHEL 9.8 or later (Ubuntu is supplemental only). M4, M5, and
+              M6 remain gated until their required preceding milestones are accepted.
             </p>
             <a
               className="text-link"
               href="https://github.com/kevin-phan-25/kordex/blob/main/docs/production-upgrade-requirements.md"
             >
-              Open the source qualification record
+              Read full qualification record on GitHub
               <ArrowRight size={15} />
             </a>
           </div>

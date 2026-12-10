@@ -18,262 +18,238 @@ export type DetailPage = {
 export const platformPages: DetailPage[] = [
   {
     slug: "fleet-management",
-    title: "Know what is connected to your fleet.",
+    title: "See every cluster, node, and workload in context.",
     eyebrow: "FLEET MANAGEMENT",
     description:
-      "Bring organization, site, fleet, cluster, and node inventory into one operational view, with freshness and source context alongside each record.",
+      "Organization, site, fleet, cluster, and node inventory with live heartbeat freshness.",
     summary:
-      "The agent reports heartbeats and node inventory to the management API. Kubernetes distribution and role hints are advisory; unknown evidence remains unknown.",
+      "Agents report heartbeats, node identity, and workload signals outbound to the hub. Unknown or stale signals stay explicit.",
     sections: [
       {
-        title: "Inventory with context",
-        body: "Follow infrastructure from an organization to sites, fleets, clusters, and individual nodes. Review identity, platform hints, and observed status together.",
+        title: "Structured fleet inventory",
+        body: "Navigate from organization to sites, fleets, clusters, and individual nodes with platform and compatibility hints alongside observed health.",
         points: [
           "Agent-reported node identity and heartbeat freshness",
-          "Cluster, site, and fleet organization",
-          "Platform and compatibility hints with their known limitations",
+          "Organization, site, fleet, and cluster grouping",
+          "Guided Helm/Kustomize cluster enrollment with single-use tokens",
         ],
       },
       {
-        title: "Freshness is part of the record",
-        body: "A last-seen time helps operators distinguish current reports from stale information. Inventory pages are bounded, and page counts should not be mistaken for fleet totals.",
+        title: "Freshness is first-class",
+        body: "Last-seen timestamps separate live state from stale reports. Read-only visibility never grants execution permission.",
         points: [
-          "Connectivity and last report time",
-          "Unknown and mixed signals remain explicit",
-          "Read-only visibility does not grant execution permission",
+          "Live connectivity and report age per cluster",
+          "Workload pods, Events, metrics, and bounded pod logs",
+          "Explicit unknown states instead of silent assumptions",
         ],
       },
       {
-        title: "Build an operational picture",
-        body: "Use inventory to understand where infrastructure belongs before planning a campaign. A selection expands to explicit cluster targets and is checked again during preview and admission.",
+        title: "Ready for campaign planning",
+        body: "Selections expand into explicit cluster IDs and are re-verified against fresh policy before admission.",
       },
     ],
   },
   {
     slug: "orchestration",
-    title: "Coordinate change with an explicit record.",
+    title: "Coordinate change with an explicit, signed record.",
     eyebrow: "CAMPAIGN ORCHESTRATION",
     description:
-      "Plan infrastructure operations against known targets, bind the plan to reported policy, collect independent approval, and track the resulting operations.",
+      "Bind targets to fresh local policy, require independent approval, and track every phase.",
     summary:
-      "Campaign state, approvals, reservations, and audit records are managed by the control plane and PostgreSQL. Local safety checks remain authoritative during execution.",
+      "The control plane and PostgreSQL manage campaigns, approvals, concurrency ceilings, and audit logs. Local operators keep execution veto authority.",
     sections: [
       {
         title: "Plan before dispatch",
-        body: "Campaign planning expands selected sites or fleets into explicit cluster IDs, discovers current local policy, and binds selected policy identity and generation into the plan.",
+        body: "Expand selected sites or fleets into explicit cluster IDs, bind current local policy generation, and review concurrency limits before creation.",
         points: [
-          "Preflight and fresh policy discovery",
-          "Explicit target lists and concurrency limits",
-          "A reviewable preview before campaign creation",
+          "Preflight checks and fresh policy binding",
+          "Explicit target lists and org/site/zone concurrency caps",
+          "Reviewable preview before campaign start",
         ],
       },
       {
-        title: "Approval has a separate actor",
-        body: "Approval is an independent step. The API rejects approval by the campaign creator, editor, or starter, including users who also have an administrator or approver role.",
+        title: "Independent approval",
+        body: "The API enforces separation of duties—campaign creators, editors, and starters cannot approve their own campaigns.",
         points: [
-          "Role-checked organization access",
-          "Approval and start are distinct actions",
+          "API-enforced viewer, operator, approver, and admin roles",
+          "Approval and start are distinct audited actions",
           "Persisted campaign limits shown at review",
         ],
       },
       {
-        title: "Track operations through outcomes",
-        body: "The scheduler delivers durable work while operation history records phases, checkpoints, receipts, and blockers. A blocked or recovery-required state is visible; it is not silently retried into success.",
+        title: "Durable operation tracking",
+        body: "The scheduler delivers signed work while operation history records phases, checkpoints, receipts, and blockers.",
       },
     ],
     status:
-      "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. Upgrade executors are not production-qualified.",
+      "Implemented for inventory, signed campaigns, and constrained worker drain/recovery. Upgrade executors are opt-in and not production-qualified.",
   },
   {
     slug: "execution-safety",
-    title: "Keep a local veto in the execution path.",
+    title: "Keep a local safety veto in the execution path.",
     eyebrow: "EXECUTION SAFETY",
     description:
-      "Central coordination does not remove the local operator's authority to check disruption conditions, enforce a signed permit, and stop when safe execution cannot be established.",
+      "Central approval delegates bounded work. The in-cluster operator verifies live conditions and can hold unsafe disruption.",
     summary:
-      "The management plane coordinates approved work. The Kubernetes operator independently enforces local safety and recovery boundaries.",
+      "The hub coordinates approved plans; the local Kubernetes operator independently enforces disruption budgets and recovery boundaries.",
     sections: [
       {
         title: "Local controls stay local",
-        body: "The operator owns the disruption veto at the cluster boundary. Workload availability checks and Kubernetes API authorization remain relevant when work reaches a node.",
+        body: "The operator owns the disruption veto at the cluster boundary, checking PDBs, readiness, and Kubernetes API authorization before acting.",
         points: [
-          "Signed, bounded operation requests",
-          "Local policy and workload-disruption checks",
+          "Ed25519-signed, target-bound operation requests",
+          "Live PodDisruptionBudget and readiness checks",
           "No hub override for a local safety denial",
         ],
       },
       {
         title: "Fail closed on missing evidence",
-        body: "Stale or missing policy and capability reports block admission. Unknown compatibility signals do not select a mutating driver or imply that a target is safe.",
+        body: "Stale policy reports, missing capability leases, or unknown OS/distribution signals block admission automatically.",
         points: [
-          "Fresh policy binding",
-          "Explicit gates for maintenance executors",
-          "Admission and reservation checks remain server-side",
+          "Fresh policy and RBAC readiness binding",
+          "Fixed operation catalogs and typed contracts",
+          "Default-off gates for unqualified upgrade executors",
         ],
-      },
-      {
-        title: "Bounded operations",
-        body: "Supported operation choices come from fixed catalogs and typed contracts. New lifecycle driver interfaces are not new executors; they remain blocked until qualification-backed activation exists.",
       },
     ],
     status:
-      "Host and provider upgrade paths are opt-in and not production-qualified. The public roadmap links to the current real-host qualification requirements and evidence status.",
+      "Host and provider upgrade paths are opt-in and not production-qualified. See /roadmap for M3 qualification status.",
   },
   {
     slug: "recovery",
-    title: "Make uncertainty visible until recovery is verified.",
+    title: "Keep recovery state visible until verified.",
     eyebrow: "RECOVERY & VERIFICATION",
     description:
-      "Follow operation checkpoints, node readiness, reported phase, and recovery blockers so operators can decide what needs attention.",
+      "Inspect checkpoints, node readiness, blockers, and held reservations without hiding uncertainty.",
     summary:
-      "Kordex preserves durable operation state and exposes recovery context. A recovery-required state is a fenced intervention condition, not proof of automatic rollback.",
+      "Kordex preserves durable operation state and surfaces recovery-required operations as fenced conditions requiring explicit verification.",
     sections: [
       {
-        title: "Follow durable checkpoints",
-        body: "Operation history exposes the latest checkpoint and receipt summaries along with recent phase transitions. Active work refreshes while the page is visible.",
+        title: "Durable checkpoints",
+        body: "Operation history displays latest checkpoints, signed receipts, and phase transitions in real time while active.",
         points: [
-          "Current operation phase and reported reason",
+          "Current phase, reason, and freshness context",
           "Checkpoint and receipt summaries",
-          "Freshness context for reported state",
+          "Searchable audit records and verifiable signed exports",
         ],
       },
       {
-        title: "Keep recovery boundaries clear",
-        body: "The read-only recovery queue displays blocked, recovery-required, and failed operations. It does not authorize retry, uncordon, or reservation release.",
+        title: "Explicit recovery boundaries",
+        body: "The recovery queue highlights blocked, recovery-required, and failed operations with their held reservations—never silently retrying past a fault.",
         points: [
-          "A held reservation remains visible",
-          "No automatic retry or rollback promise",
-          "Human intervention is explicit when safe recovery cannot be verified",
+          "Held reservations stay visible",
+          "No silent retry or unproven auto-rollback",
+          "Clear operator handoff when recovery needs intervention",
         ],
-      },
-      {
-        title: "Audit the operational outcome",
-        body: "Persisted operation transitions and audit records help teams inspect what was authorized and observed. External retention and independent review still require deployment controls.",
       },
     ],
     status:
-      "Recovery visibility is implemented; production recovery qualification for host and provider upgrades remains incomplete.",
+      "Recovery visibility is implemented; host and provider upgrade recovery qualification remains in progress.",
   },
 ];
 
 export const solutionPages: DetailPage[] = [
   {
     slug: "enterprise",
-    title: "Give complex infrastructure work a shared operating record.",
+    title: "One shared operating record across teams and sites.",
     eyebrow: "ENTERPRISE INFRASTRUCTURE",
     description:
-      "For infrastructure directors, SRE managers, platform leaders, and security reviewers coordinating maintenance across teams and sites.",
+      "For platform, SRE, and security leaders coordinating maintenance across distributed estates.",
     summary:
-      "Kordex organizes fleet context, campaign intent, independent approval, execution state, and audit evidence. Production scale, customer savings, and service guarantees are not claimed.",
+      "Kordex unifies fleet context, campaign intent, independent approval, and audit evidence across organizations and sites.",
     audience: "Infrastructure leadership, platform engineering, SRE, and security teams",
     sections: [
       {
-        title: "Coordinate across teams and sites",
-        body: "Use organization, fleet, site, and cluster boundaries to give operators a shared view before work starts. Campaigns make target selection, limits, approval, blockers, and status visible together.",
+        title: "Clear ownership across teams",
+        body: "Scope inventory, concurrency limits, and campaigns by organization, site, and fleet—with API-enforced roles and separate approvers.",
         points: [
-          "Inventory and campaign records are organization-scoped",
-          "Approval is separate from campaign creation and start",
-          "API roles are enforced by the management service",
+          "Organization-scoped inventory and audit trails",
+          "Separation of duties between creator and approver",
+          "Exportable, verifiable audit bundles",
         ],
       },
       {
-        title: "Work alongside your existing systems",
-        body: "Kordex is a coordination layer for maintenance. Kubernetes, automation, identity, cloud, and ticketing systems keep their own responsibilities; integrations are listed only where implemented.",
-      },
-      {
-        title: "Evaluate with a bounded workflow",
-        body: "Start with inventory, campaign planning, signed approval, and constrained stateless-worker drain/recovery. Review the deployment and maturity record before selecting a real target.",
+        title: "Fits your existing stack",
+        body: "Kordex is a coordination layer. Kubernetes, OIDC identity providers, GitOps, and ITSM tools keep their own responsibilities.",
       },
     ],
     status:
-      "Current implementation supports inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery. Production scale and customer value have not been measured.",
+      "Implemented for inventory, signed campaigns, and constrained worker drain/recovery. See /roadmap for qualification boundaries.",
   },
   {
     slug: "kubernetes",
-    title: "Coordinate Kubernetes maintenance with local safety in the loop.",
+    title: "Kubernetes maintenance with local safety in the loop.",
     eyebrow: "KUBERNETES OPERATIONS",
     description:
-      "For platform teams managing multiple clusters, worker pools, disruption budgets, and workload placement constraints.",
+      "For platform teams managing multi-cluster worker pools, PDBs, and workload constraints.",
     summary:
-      "Kordex combines reported cluster and node inventory with constrained worker drain/recovery. A local operator checks conditions and keeps the authority to stop work.",
+      "Combine fleet inventory, workload diagnostics, and PDB-aware worker drain/recovery with an in-cluster operator veto.",
     audience: "Kubernetes platform and SRE teams",
     sections: [
       {
-        title: "See cluster and workload context",
-        body: "Agents report inventory and freshness. Workload status and issue visibility are being expanded in bounded steps; they are not a complete observability system.",
+        title: "Workload context before eviction",
+        body: "Inspect clusters, nodes, pods, Events, metrics, and bounded logs alongside maintenance eligibility.",
       },
       {
-        title: "Keep the drain decision local",
-        body: "The in-cluster operator checks local policy and Kubernetes disruption conditions during the supported worker drain/recovery path. Missing or unsafe evidence can stop the operation.",
+        title: "Local drain decisions",
+        body: "The in-cluster operator evaluates live disruption budgets, readiness, and storage placement hints before draining a node.",
         points: [
-          "Disruption budgets and readiness are evaluated at the cluster boundary",
-          "Unknown distribution and version signals remain unqualified",
-          "A catalog entry is not a production qualification result",
+          "Cluster-boundary PDB and readiness checks",
+          "Read-only storage safety checks (Longhorn, OpenEBS LocalPV, Rook/Ceph)",
+          "Unknown distribution/version signals stay explicit",
         ],
-      },
-      {
-        title: "Separate maintenance from upgrades",
-        body: "Constrained stateless-worker drain/recovery has implementation evidence. Host package and GKE node-pool upgrade paths remain opt-in, disabled by default, and not production-qualified.",
       },
     ],
     status:
-      "Each Kubernetes distribution and version still needs specific compatibility and qualification evidence.",
+      "Constrained stateless-worker drain/recovery is implemented; host and GKE upgrade paths remain opt-in and not production-qualified.",
   },
   {
     slug: "linux",
-    title: "Bring Linux hosts into the maintenance conversation.",
+    title: "Bring Linux hosts into the maintenance plan.",
     eyebrow: "LINUX INFRASTRUCTURE",
     description:
-      "For infrastructure teams coordinating Linux host maintenance alongside the Kubernetes workloads and teams that depend on those hosts.",
+      "For teams coordinating Linux host lifecycle alongside the Kubernetes workloads running on them.",
     summary:
-      "Linux identity and host maintenance paths can be reviewed in Kordex, but package and reboot execution remains opt-in, disabled by default, and not production-qualified.",
+      "Host identity and fixed-catalog Ansible EE paths exist for lab evaluation, but package and reboot execution remains opt-in and disabled by default.",
     audience: "Linux fleet operators and infrastructure engineering teams",
     sections: [
       {
-        title: "Keep host identity explicit",
-        body: "Kordex uses bounded host identity and policy evidence. Unknown or ambiguous operating-system identity must not select a mutating executor.",
+        title: "Explicit host identity",
+        body: "Bounded OS and capability evidence ensures unknown or ambiguous host identity never selects a mutating executor.",
       },
       {
-        title: "Treat package execution as experimental",
-        body: "A bounded lab package-and-reboot demonstration is not production qualification, workload-drain proof, or evidence of safe recovery across a fleet.",
+        title: "Qualification-gated execution",
+        body: "Host package and reboot gates remain off until M3 real-host qualification scenarios are completed and accepted.",
         points: [
-          "The host-upgrade gate is off by default",
-          "Real package, reboot, interruption, and recovery evidence is still required",
-          "Review the public maturity page before evaluating any mutating path",
+          "Host-upgrade gate disabled by default",
+          "Requires real-host Debian 13 and genuine RHEL 9.8+ qualification",
+          "Coordinate inventory and approvals today while M3 completes",
         ],
-      },
-      {
-        title: "Use Kordex for coordination today",
-        body: "Fleet inventory, signed approvals, constrained campaign execution, and reported recovery state are available for evaluation within their documented limits.",
       },
     ],
     status: "No host package or reboot executor is production-qualified.",
   },
   {
     slug: "private-infrastructure",
-    title: "Coordinate maintenance from inside your environment.",
+    title: "Coordinate maintenance inside your own network.",
     eyebrow: "PRIVATE INFRASTRUCTURE",
     description:
-      "For operators in private, restricted-egress, and disconnected environments who need a clear control-plane and local-execution boundary.",
+      "For private cloud, on-premises, restricted-egress, and air-gapped environments.",
     summary:
-      "Kordex documents a self-managed hub-and-spoke deployment path. Customer deployment, network enforcement, fully disconnected operations, and upgrade workflows still require site-specific validation.",
-    audience: "Private cloud, hybrid, restricted-egress, and on-premises infrastructure teams",
+      "Self-hosted hub-and-spoke architecture with outbound-only agent connections and signed offline bundle tooling.",
+    audience: "Private cloud, hybrid, restricted-egress, and on-premises teams",
     sections: [
       {
-        title: "Keep coordination in your network",
-        body: "The hub is customer-operated. Cluster agents initiate outbound connections; the hub does not open a route into remote clusters. The public marketing site and isolated tour never connect to the control plane.",
+        title: "Outbound-only agent model",
+        body: "Run the hub inside your environment. Cluster agents connect outbound with Ed25519 signatures—no inbound route into managed clusters.",
       },
       {
-        title: "Validate each network boundary",
-        body: "Private and restricted-egress paths are documented. DNS, certificates, customer PKI, routing, ingress, and network policy need review in the target environment.",
-      },
-      {
-        title: "Plan for disconnected limits",
-        body: "Offline packaging and artifact tools exist with documented limits. A fully disconnected cluster cannot send fresh inventory or receive new central commands; disconnected installation and upgrade workflows remain unqualified.",
+        title: "Private and offline packaging",
+        body: "Helm, Kustomize, and signed OCI offline bundle workflows are documented. Site PKI, ingress, DNS, and disconnected operations require local validation.",
       },
     ],
     status:
-      "Documented deployment paths are not equivalent to a qualified production configuration.",
+      "Self-managed and offline packaging is documented; site-specific network and disconnected qualification remain open.",
   },
 ];
 
@@ -283,37 +259,37 @@ export const capabilityCards = [
   {
     icon: "Network",
     title: "Fleet intelligence",
-    text: "Inventory, node identity, platform hints, and freshness in one organization-scoped view.",
+    text: "Clusters, nodes, pods, Events, and heartbeat freshness in one organization-scoped view.",
     href: "/platform/fleet-management",
   },
   {
     icon: "Workflow",
     title: "Campaign orchestration",
-    text: "Plan explicit targets, bind fresh local policy, collect independent approval, and track operations.",
+    text: "Explicit targets, fresh policy binding, independent approval, and durable tracking.",
     href: "/platform/orchestration",
   },
   {
     icon: "ShieldCheck",
     title: "Execution safety",
-    text: "Keep local disruption checks and bounded execution controls in the operational path.",
+    text: "In-cluster operator checks and PDB vetoes that central approval cannot bypass.",
     href: "/platform/execution-safety",
   },
   {
     icon: "RotateCcw",
     title: "Recovery & verification",
-    text: "Inspect checkpoints, readiness, reported blockers, and recovery state without hiding uncertainty.",
+    text: "Durable checkpoints, held reservations, and visible blockers until recovery is verified.",
     href: "/platform/recovery",
   },
   {
     icon: "ScrollText",
     title: "Audit & governance",
-    text: "Trace organization-scoped actions, approvals, operation phases, and evidence records.",
+    text: "Signed approvals, role-checked APIs, and verifiable tenant audit exports.",
     href: "/security",
   },
   {
     icon: "Server",
     title: "Flexible deployment",
-    text: "Review self-managed, private-network, restricted-egress, and offline deployment paths with their limits.",
+    text: "Self-hosted Helm/Kustomize hub, outbound agents, and offline bundle tooling.",
     href: "/solutions/private-infrastructure",
   },
 ];
@@ -321,80 +297,56 @@ export const capabilityCards = [
 export const maturityItems = [
   {
     status: "IMPLEMENTED",
-    title: "Fleet inventory",
+    title: "Fleet inventory & workload visibility",
     detail:
-      "Organization-scoped inventory, agent heartbeats, node reports, cluster hints, and freshness context.",
+      "Organization-scoped cluster/node inventory, heartbeats, freshness, workloads, Events, metrics, and bounded pod logs.",
   },
   {
     status: "IMPLEMENTED",
-    title: "Campaign planning and approvals",
+    title: "Campaign planning & independent approvals",
     detail:
-      "Explicit target planning, fresh local policy binding, independent approvals, scheduling, and audit state.",
+      "Explicit target binding, fresh local policy checks, separate approver enforcement, concurrency limits, and verifiable audit exports.",
   },
   {
     status: "IMPLEMENTED",
     title: "Constrained Kubernetes maintenance",
     detail:
-      "Validation and stateless-worker drain/recovery with local operator checks; distribution qualification remains separate.",
+      "ValidateOnly and stateless-worker drain/recovery with local operator PDB checks; distribution qualification remains separate.",
   },
   {
     status: "IMPLEMENTED",
     title: "Agent request identity",
     detail:
-      "Enrolled Ed25519 agent signatures over HTTPS; optional client-certificate transport modes have scoped limitations.",
+      "Single-use 10-minute enrollment tokens and Ed25519-signed agent requests over HTTPS.",
   },
   {
     status: "IN QUALIFICATION",
-    title: "Workload issue visibility",
+    title: "Linux host package & reboot (M3)",
     detail:
-      "Bounded pod identity, status, and issue-history capabilities are developing. Event, log, and metric coverage plus complete workload recovery evidence remain incomplete.",
-  },
-  {
-    status: "IN QUALIFICATION",
-    title: "Linux host package and reboot",
-    detail:
-      "Opt-in and disabled by default. M3 requires real-host scenarios on Debian 13 Trixie at the current stable point release selected for the lab and genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN and M3 is NOT COMPLETE; Ubuntu is supplemental only.",
+      "Opt-in and disabled by default. M3 requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release and 11 on genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN (0/22 accepted) and M3 is NOT COMPLETE; Ubuntu is supplemental only. Tooling implementation is not real-host qualification.",
   },
   {
     status: "IN QUALIFICATION",
     title: "GKE node-pool upgrades",
     detail:
-      "Separately gated and not production-qualified. Core qualification requirements defer expansion until Debian 13 and genuine RHEL 9.8+ M3 evidence is accepted.",
+      "Separately gated and not production-qualified; deferred until Debian 13 and genuine RHEL 9.8+ M3 evidence is accepted.",
   },
   {
     status: "IN QUALIFICATION",
-    title: "M3 host evidence and qualification controller",
+    title: "Trust-state & recovery witness integration",
     detail:
-      "The controller validates evidence dependencies; it does not qualify host operations. All 22 canonical M3 rows remain NOT RUN and M3 is NOT COMPLETE.",
+      "Standalone trust-state, recovery-signer, recovery-witness, and replay-registry services have local PostgreSQL/mTLS conformance tests; independent customer deployment remains unverified.",
   },
   {
     status: "IN QUALIFICATION",
-    title: "Self-managed control-plane deployment workflow",
+    title: "Self-managed & offline deployment",
     detail:
-      "A strict preflight and target-bound deployment workflow exists for customer-operated Kubernetes, but it requires a signed release and customer inputs and has not been run against a customer target.",
-  },
-  {
-    status: "IN QUALIFICATION",
-    title: "Customer trust-state integration",
-    detail:
-      "Kordex-side signed-receipt verification and CAS client tooling have synthetic conformance coverage. No customer backend or durable replay-registry service has been selected or independently verified.",
-  },
-  {
-    status: "IN QUALIFICATION",
-    title: "Private and offline deployment",
-    detail:
-      "Packaging, offline tooling, and a gated deployment controller exist; customer connectivity, enforcement, disconnected operation, and target deployment remain unverified.",
+      "Helm, Kustomize, and signed offline bundle workflows exist; customer target deployment and disconnected operations require site validation.",
   },
   {
     status: "PLANNED",
     title: "Broader lifecycle adapters",
     detail:
-      "Additional operating systems, infrastructure types, and providers need typed implementations and qualification evidence.",
-  },
-  {
-    status: "IN QUALIFICATION",
-    title: "Production upgrade qualification",
-    detail:
-      "M3 requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release verified when the lab is provisioned and 11 on genuine RHEL 9.8 or later. All 22 rows remain NOT RUN, 0/22 are accepted, and execution gates remain off. Tooling implementation is not real-host qualification; no delivery date is published.",
+      "Additional cloud providers (EKS, AKS) and operating systems require typed adapters and qualification evidence.",
   },
 ];
