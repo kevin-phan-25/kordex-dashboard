@@ -264,8 +264,8 @@ test("desktop navigation stays available above 767px and mobile navigation start
 
     if (width >= 768) {
       await expect(desktop, `desktop nav visible at ${width}px`).toBeVisible();
-      await expect(mobileToggle, `hamburger hidden at ${width}px`).toBeHidden();
-      await expect(page.locator("#mobile-navigation")).toBeHidden();
+      await expect(mobileToggle, `hamburger omitted on desktop at ${width}px`).toHaveCount(0);
+      await expect(page.locator("#mobile-navigation")).toHaveCount(0);
       await expect(desktop.locator("details, summary")).toHaveCount(0);
       await expect(page.locator(".nav-dropdown, .nav-menu")).toHaveCount(0);
       const desktopLinks = await desktop.locator("a").evaluateAll((links) =>

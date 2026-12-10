@@ -58,6 +58,7 @@ export function MarketingNavbar({
   brandIcon?: ManagedBrandImage | null;
 }) {
   const pathname = usePathname();
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
   const [mobileOpenState, setMobileOpenState] = useState(false);
   const mobileOpen = useRef(false);
   const header = useRef<HTMLElement>(null);
@@ -114,6 +115,23 @@ export function MarketingNavbar({
   }, [mobileOpenState]);
 
   useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const syncViewport = (matches: boolean) => {
+      setIsMobileViewport(matches);
+      if (!matches && mobileOpen.current) {
+        closeMobileMenu();
+      }
+    };
+
+    syncViewport(mediaQuery.matches);
+    const onMediaChange = (event: MediaQueryListEvent) => syncViewport(event.matches);
+    mediaQuery.addEventListener("change", onMediaChange);
+    return () => {
+      mediaQuery.removeEventListener("change", onMediaChange);
+    };
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
 
@@ -128,19 +146,11 @@ export function MarketingNavbar({
       if (mobileOpen.current) closeMobileMenu();
     };
 
-    const onResize = () => {
-      if (window.matchMedia("(min-width: 768px)").matches && mobileOpen.current) {
-        closeMobileMenu();
-      }
-    };
-
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -205,62 +215,66 @@ export function MarketingNavbar({
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="mobile-menu-toggle"
-          ref={mobileToggle}
-          aria-label={mobileOpenState ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={mobileOpenState}
-          aria-controls="mobile-navigation"
-          onClick={() => {
-            const nextOpen = !mobileOpen.current;
-            mobileOpen.current = nextOpen;
-            setMobileOpenState(nextOpen);
-          }}
-        >
-          {mobileOpenState ? (
-            <X size={21} aria-hidden="true" />
-          ) : (
-            <Menu size={21} aria-hidden="true" />
-          )}
-        </button>
+        {isMobileViewport && (
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            ref={mobileToggle}
+            aria-label={mobileOpenState ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpenState}
+            aria-controls="mobile-navigation"
+            onClick={() => {
+              const nextOpen = !mobileOpen.current;
+              mobileOpen.current = nextOpen;
+              setMobileOpenState(nextOpen);
+            }}
+          >
+            {mobileOpenState ? (
+              <X size={21} aria-hidden="true" />
+            ) : (
+              <Menu size={21} aria-hidden="true" />
+            )}
+          </button>
+        )}
       </div>
-      <nav
-        id="mobile-navigation"
-        ref={mobileNavigation}
-        className="mobile-navigation"
-        aria-label="Mobile navigation"
-        hidden={!mobileOpenState}
-      >
-        <div className="mobile-nav-inner">
-          <div className="mobile-nav-links">
-            {mobileLinks.map(({ href, label }) => (
-              <Link href={href} key={href} onClick={() => closeMobileMenu()}>
-                {label}
+      {isMobileViewport && (
+        <nav
+          id="mobile-navigation"
+          ref={mobileNavigation}
+          className="mobile-navigation"
+          aria-label="Mobile navigation"
+          hidden={!mobileOpenState}
+        >
+          <div className="mobile-nav-inner">
+            <div className="mobile-nav-links">
+              {mobileLinks.map(({ href, label }) => (
+                <Link href={href} key={href} onClick={() => closeMobileMenu()}>
+                  {label}
+                </Link>
+              ))}
+              <MobileLinkGroup
+                label="Platform pages"
+                links={platformLinks.slice(1)}
+                onNavigate={() => closeMobileMenu()}
+              />
+              <MobileLinkGroup
+                label="Solutions pages"
+                links={solutionLinks.slice(1)}
+                onNavigate={() => closeMobileMenu()}
+              />
+            </div>
+            <div className="mobile-nav-ctas">
+              <Link
+                className="button button-primary"
+                href="/contact"
+                onClick={() => closeMobileMenu()}
+              >
+                Request Evaluation <ArrowRight size={15} aria-hidden="true" />
               </Link>
-            ))}
-            <MobileLinkGroup
-              label="Platform pages"
-              links={platformLinks.slice(1)}
-              onNavigate={() => closeMobileMenu()}
-            />
-            <MobileLinkGroup
-              label="Solutions pages"
-              links={solutionLinks.slice(1)}
-              onNavigate={() => closeMobileMenu()}
-            />
+            </div>
           </div>
-          <div className="mobile-nav-ctas">
-            <Link
-              className="button button-primary"
-              href="/contact"
-              onClick={() => closeMobileMenu()}
-            >
-              Request Evaluation <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </nav>
+        </nav>
+      )}
       <noscript>
         <nav
           className="mobile-navigation mobile-navigation-nojs"

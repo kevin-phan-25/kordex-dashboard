@@ -87,7 +87,7 @@ a {
   position: sticky;
   z-index: 40;
   top: 0;
-  height: auto;
+  height: 72px;
   min-height: 72px;
   overflow: visible;
   border-bottom: 1px solid rgba(148, 163, 184, 0.11);
@@ -95,13 +95,14 @@ a {
   backdrop-filter: blur(14px);
 }
 .nav-inner {
+  height: 72px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "brand toggle";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "brand nav actions";
   align-items: center;
-  gap: 2px 12px;
+  gap: 10px;
   min-height: 72px;
-  padding-block: 8px;
+  padding-block: 0;
 }
 .brand {
   grid-area: brand;
@@ -171,17 +172,17 @@ a {
 .desktop-nav {
   grid-area: nav;
   min-width: 0;
-  display: none;
+  display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 4px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0 2px;
 }
 .nav-link {
   color: #bdc9d6;
   flex: 0 0 auto;
   padding: 5px 4px;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -197,10 +198,10 @@ a {
 }
 .nav-actions {
   grid-area: actions;
-  display: none;
+  display: flex;
   align-items: center;
   flex: 0 0 auto;
-  gap: 12px;
+  gap: 0;
   margin-left: 0;
 }
 .button {
@@ -253,19 +254,7 @@ a {
   padding-inline: 12px;
   font-size: 11px;
 }
-.mobile-menu-toggle {
-  grid-area: toggle;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  color: #d7e3ee;
-  background: #111b2b;
-  cursor: pointer;
-}
+.mobile-menu-toggle,
 .mobile-navigation {
   display: none;
 }
@@ -396,10 +385,12 @@ a {
 
 @media (max-width: 767px) {
   .site-header {
+    height: auto;
     min-height: 64px;
   }
   .nav-inner {
     height: 64px;
+    min-height: 64px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "brand toggle";
@@ -410,6 +401,19 @@ a {
   .desktop-nav,
   .nav-actions {
     display: none;
+  }
+  .mobile-menu-toggle {
+    grid-area: toggle;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: #d7e3ee;
+    background: #111b2b;
+    cursor: pointer;
   }
   .mobile-navigation {
     position: static;
