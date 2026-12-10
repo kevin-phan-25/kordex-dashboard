@@ -115,7 +115,7 @@ export function MarketingNavbar({
   }, [mobileOpenState]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const mediaQuery = window.matchMedia("(max-width: 767px) and (pointer: coarse)");
     const syncViewport = (matches: boolean) => {
       setIsMobileViewport(matches);
       if (!matches && mobileOpen.current) {

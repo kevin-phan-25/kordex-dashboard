@@ -218,7 +218,7 @@ test("desktop and mobile navigation expose working links", async ({ page }, test
 
 test("desktop navigation stays available above 767px and mobile navigation starts below it", async ({
   page,
-}) => {
+}, testInfo) => {
   test.setTimeout(90000);
   await page.goto("/");
   const desktopDestinations = [
@@ -262,7 +262,7 @@ test("desktop navigation stays available above 767px and mobile navigation start
       layout.viewport,
     );
 
-    if (width >= 768) {
+    if (testInfo.project.name === "desktop" || width >= 768) {
       await expect(desktop, `desktop nav visible at ${width}px`).toBeVisible();
       await expect(mobileToggle, `hamburger omitted on desktop at ${width}px`).toHaveCount(0);
       await expect(page.locator("#mobile-navigation")).toHaveCount(0);
@@ -426,6 +426,8 @@ test("native disclosures preserve desktop and mobile navigation without JavaScri
   const context = await browser.newContext({
     javaScriptEnabled: false,
     viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
   });
   const page = await context.newPage();
   await page.goto("/");
@@ -769,7 +771,8 @@ test("Enterprise evaluation links appear in the header and approved page context
   ]);
 });
 
-test("mobile navigation Escape restores focus to its trigger", async ({ page }) => {
+test("mobile navigation Escape restores focus to its trigger", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "desktop");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
