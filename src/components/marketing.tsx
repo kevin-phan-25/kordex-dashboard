@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   Activity,
   Database,
   Network,
@@ -14,7 +13,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import { capabilityCards, type DetailPage } from "@/lib/content";
+import { capabilityCards } from "@/lib/content";
 import { ArchitectureDiagram } from "./visuals";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
@@ -154,72 +153,6 @@ export function FeatureCard({
         Explore capability <ArrowUpRight size={14} />
       </span>
     </Link>
-  );
-}
-
-export function DetailPageContent({ page }: { page: DetailPage }) {
-  return (
-    <>
-      <PageHero
-        eyebrow={page.eyebrow}
-        title={page.title}
-        description={page.description}
-        actions={
-          <>
-            <Link className="button button-primary" href="/product-tour">
-              Explore the product tour
-              <ArrowRight size={15} />
-            </Link>
-            <Link className="button button-secondary" href="/docs">
-              Read documentation
-              <ArrowUpRight size={15} />
-            </Link>
-          </>
-        }
-      />
-      {page.status && (
-        <div className="shell">
-          <div className="qualification-note">
-            <span className="status-dot" />
-            {page.status}
-          </div>
-        </div>
-      )}
-      <section className="shell content-section">
-        {page.audience && (
-          <div className="detail-audience">
-            <span>FOR</span>
-            <p>{page.audience}</p>
-          </div>
-        )}
-        <div className="summary-panel">
-          <div className="summary-label">
-            <Check size={15} /> What Kordex supports
-          </div>
-          <p>{page.summary}</p>
-        </div>
-        <div className="detail-section-list">
-          {page.sections.map((section) => (
-            <article className="detail-section" key={section.title}>
-              <div>
-                <h2>{section.title}</h2>
-                <p>{section.body}</p>
-                {section.points && (
-                  <ul className="check-list">
-                    {section.points.map((point) => (
-                      <li key={point}>
-                        <Check size={15} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
   );
 }
 

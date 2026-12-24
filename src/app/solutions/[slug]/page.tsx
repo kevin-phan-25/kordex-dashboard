@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { DetailPageContent } from "@/components/marketing";
+import { DetailPageContent } from "@/components/commercial-presentation";
 import { solutionPages } from "@/lib/content";
 
 export function generateStaticParams() {

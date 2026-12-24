@@ -132,7 +132,15 @@ test("editions explain the shared safety rule and proposed commercial boundary",
 }) => {
   await page.goto("/editions");
   await expect(
-    page.getByRole("heading", { name: /shared operational core.*proposed Enterprise direction/i }),
+    page.getByRole("heading", {
+      name: "Community development is public. Enterprise is in progress.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Public repository · release candidate in preparation"),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Early access · in development · not generally available"),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Production safety is never a paid feature." }),
@@ -141,6 +149,43 @@ test("editions explain the shared safety rule and proposed commercial boundary",
     page.getByText(
       /No pricing, trial, software license, Community release, or orderable Enterprise package is published/,
     ),
+  ).toBeVisible();
+});
+
+test("platform, solutions, and edition pages explain scope and maturity", async ({ page }) => {
+  await page.goto("/platform");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Kubernetes fleets");
+  await expect(page.getByText(/vendor-neutral coordination layer/i)).toBeVisible();
+  await expect(
+    page.getByRole("figure", { name: /One plan\. Local checks at each cluster/i }),
+  ).toContainText("Illustrative architecture view, not a live system connection");
+  await expect(
+    page.getByRole("figure", { name: /One plan\. Local checks at each cluster/i }),
+  ).toContainText("local disruption veto");
+  await expect(
+    page.getByRole("heading", { name: /implemented, demonstrated, and still pending/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/M3 remains NOT COMPLETE, with 0\/22 real-host rows accepted/),
+  ).toBeVisible();
+  await expect(page.getByText(/GKE qualification pending/i)).toBeVisible();
+
+  await page.goto("/solutions");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("teams and environments");
+  await expect(
+    page.getByRole("heading", { name: /Bring Linux hosts into the maintenance plan/i }),
+  ).toBeVisible();
+  await expect(page.locator('main a[href="/solutions/private-infrastructure"]')).toContainText(
+    "site-specific network and disconnected qualification remain open",
+  );
+  await expect(
+    page.getByText(/do not imply provider certification or production qualification/),
+  ).toBeVisible();
+
+  await page.goto("/solutions/kubernetes");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("local safety");
+  await expect(
+    page.getByText(/host and GKE upgrade paths remain opt-in and not production-qualified/i),
   ).toBeVisible();
 });
 
@@ -158,7 +203,7 @@ test("desktop and mobile navigation expose working links", async ({ page }, test
     await mainNav.locator('[data-nav-group="Product"] summary').click();
     await mainNav.getByRole("link", { name: "Platform overview" }).click();
     await expect(page).toHaveURL(/\/platform$/);
-    await expect(page.locator("main h1")).toContainText("maintenance");
+    await expect(page.locator("main h1")).toContainText("Maintenance");
   }
 });
 
@@ -485,7 +530,7 @@ test("editions navigation opens the proposed product model on desktop and mobile
     await mobileNav.getByRole("link", { name: "Edition overview" }).click();
   }
   await expect(page).toHaveURL(/\/editions$/);
-  await expect(page.locator("main h1")).toContainText("proposed Enterprise direction");
+  await expect(page.locator("main h1")).toContainText("Enterprise is in progress");
 });
 
 test("architecture component selection updates its trust boundary details", async ({ page }) => {
@@ -633,6 +678,10 @@ test("key public pages have no critical or serious axe violations", async ({ pag
   test.setTimeout(90000);
   for (const route of [
     "/",
+    "/platform",
+    "/platform/fleet-management",
+    "/solutions",
+    "/solutions/kubernetes",
     "/how-it-works",
     "/deploy",
     "/architecture",
@@ -659,11 +708,15 @@ test("key public pages have no critical or serious axe violations", async ({ pag
 });
 
 test("public pages do not overflow at the selected viewport", async ({ page }) => {
+  test.setTimeout(90000);
   for (const route of [
     "/",
     "/how-it-works",
     "/deploy",
     "/platform",
+    "/platform/fleet-management",
+    "/solutions",
+    "/solutions/private-infrastructure",
     "/architecture",
     "/security",
     "/docs",
@@ -721,6 +774,7 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
 test("Enterprise evaluation links appear in the header and approved page contexts", async ({
   page,
 }) => {
+  test.setTimeout(90000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(0);

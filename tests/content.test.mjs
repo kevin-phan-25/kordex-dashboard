@@ -108,8 +108,8 @@ test("public qualification copy follows the reviewed core evidence snapshot", as
   assert.match(review, /GKE node-pool version upgrades are implemented but disabled by default/);
   assert.match(content, /One disposable Debian 13 package, reboot, and recovery lab demonstration/);
   assert.match(content, /Implemented behind a disabled-by-default gate/);
-  assert.match(platform, /LAB DEMONSTRATED · NOT QUALIFIED/);
-  assert.match(platform, /GKE QUALIFICATION PENDING/);
+  assert.match(platform, /Lab demonstrated · not qualified/i);
+  assert.match(platform, /GKE qualification pending/i);
   assert.match(docs, /GKE ValidateOnly\/drain checks are separate/);
 });
 
@@ -132,7 +132,7 @@ test("enterprise evaluation calls to action stay contextual", async () => {
   for (const page of [howItWorks, security, deploy, about]) {
     assert.doesNotMatch(page, /<CallToAction/);
   }
-  const detailPage = await source("src/components/marketing.tsx");
+  const detailPage = await source("src/components/commercial-presentation.tsx");
   assert.doesNotMatch(
     detailPage.slice(detailPage.indexOf("export function DetailPageContent")),
     /<CallToAction/,
