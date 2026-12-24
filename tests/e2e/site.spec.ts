@@ -329,6 +329,82 @@ test("desktop menu links navigate from their section at wide and compact widths"
   }
 });
 
+test("desktop dropdowns close predictably and remain keyboard navigable", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const product = nav.locator('[data-nav-group="Product"]');
+  const productSummary = product.locator("summary");
+  const platformLink = product.getByRole("link", { name: "Platform overview" });
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("banner").getByRole("link", { name: "KORDEX home" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(productSummary).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(product).toHaveAttribute("open", "");
+  await page.keyboard.press("Tab");
+  await expect(platformLink).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(product).not.toHaveAttribute("open", "");
+  await expect(productSummary).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(product).toHaveAttribute("open", "");
+  await page.keyboard.press("Tab");
+  await expect(platformLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/platform$/);
+
+  await page.goto("/");
+  const solutions = nav.locator('[data-nav-group="Solutions"]');
+  await productSummary.click();
+  await expect(product).toHaveAttribute("open", "");
+  await solutions.locator("summary").click();
+  await expect(solutions).toHaveAttribute("open", "");
+  await expect(product).not.toHaveAttribute("open", "");
+
+  await page.locator("main h1").click();
+  await expect(solutions).not.toHaveAttribute("open", "");
+});
+
+test("editions navigation marks the page without guessing the active section fragment", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop");
+  const editionsGroupSelector = '[data-nav-group="Editions"]';
+
+  for (const route of ["/editions", "/editions#community", "/editions#enterprise"]) {
+    await page.goto(route);
+    const editions = page
+      .getByRole("navigation", { name: "Main navigation" })
+      .locator(editionsGroupSelector);
+    await expect(editions.locator("summary")).toHaveClass(/groupActive/);
+    if (!(await editions.evaluate((element) => (element as HTMLDetailsElement).open))) {
+      await editions.locator("summary").click();
+    }
+    await expect(editions.getByRole("link", { name: "Edition overview" })).toBeVisible();
+    await expect(editions.locator('a[aria-current="page"]')).toHaveCount(1);
+    await expect(editions.getByRole("link", { name: "Edition overview" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(editions.getByRole("link", { name: "Community" })).not.toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    await expect(
+      editions.getByRole("link", { name: "Enterprise", exact: true }),
+    ).not.toHaveAttribute("aria-current", "page");
+  }
+});
+
 test("mobile navigation groups expand, links close the menu, and history remains usable", async ({
   page,
 }, testInfo) => {

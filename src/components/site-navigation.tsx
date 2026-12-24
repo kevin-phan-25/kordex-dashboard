@@ -10,8 +10,8 @@ type NavigationLink = { href: string; label: string };
 type NavigationGroup = { label: string; links: NavigationLink[] };
 
 function isCurrentPath(pathname: string, href: string) {
-  if (!href.startsWith("/")) return false;
-  const path = href.split("#", 1)[0];
+  if (!href.startsWith("/") || href.includes("#")) return false;
+  const path = href;
   return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`));
 }
 
@@ -60,6 +60,7 @@ function NavigationGroup({
       className={
         mobile ? `${styles.mobileNavGroup} mobile-nav-group` : `${styles.navGroup} nav-group`
       }
+      name={mobile ? undefined : "site-desktop-navigation"}
       data-nav-group={group.label}
     >
       <summary className={active ? styles.groupActive : undefined}>{group.label}</summary>
@@ -128,9 +129,11 @@ function NavigationContent({ docsHref, pathname }: { docsHref: string; pathname:
   const navigationRoot = useRef<HTMLDivElement>(null);
   const mobileNavigation = useRef<HTMLElement>(null);
   const mobileToggle = useRef<HTMLButtonElement>(null);
+  const mobileOpen = useRef(false);
   const groups = buildGroups(docsHref);
 
   const closeMobileMenu = useCallback((restoreFocus = false) => {
+    mobileOpen.current = false;
     setMobileOpenState(false);
     mobileNavigation.current
       ?.querySelectorAll<HTMLDetailsElement>("details[open]")
@@ -139,23 +142,47 @@ function NavigationContent({ docsHref, pathname }: { docsHref: string; pathname:
       });
     if (restoreFocus) mobileToggle.current?.focus();
   }, []);
+  const openMobileMenu = useCallback(() => {
+    mobileOpen.current = true;
+    setMobileOpenState(true);
+  }, []);
 
   useEffect(() => {
-    if (!mobileOpenState) return;
-
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMobileMenu(true);
+      if (event.key !== "Escape") return;
+
+      const openDesktopGroups = Array.from(
+        navigationRoot.current?.querySelectorAll<HTMLDetailsElement>(
+          'nav[aria-label="Main navigation"] details[open]',
+        ) ?? [],
+      );
+      const mobileIsOpen = mobileOpen.current;
+      if (!mobileIsOpen && openDesktopGroups.length === 0) return;
+
+      event.preventDefault();
+      if (mobileIsOpen) closeMobileMenu(true);
+      if (openDesktopGroups.length > 0) {
+        const activeElement = document.activeElement;
+        const focusGroup =
+          openDesktopGroups.find((group) => group.contains(activeElement)) ?? openDesktopGroups[0];
+        openDesktopGroups.forEach((group) => {
+          group.open = false;
+        });
+        focusGroup.querySelector("summary")?.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && navigationRoot.current?.contains(event.target)) return;
-      closeMobileMenu();
+      navigationRoot.current
+        ?.querySelectorAll<HTMLDetailsElement>('nav[aria-label="Main navigation"] details[open]')
+        .forEach((group) => {
+          group.open = false;
+        });
+      if (mobileOpen.current) closeMobileMenu();
     };
     const desktopQuery = window.matchMedia("(min-width: 1024px)");
     const onDesktopChange = (event: MediaQueryListEvent) => {
-      if (event.matches) closeMobileMenu();
+      if (event.matches && mobileOpen.current) closeMobileMenu();
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -166,7 +193,7 @@ function NavigationContent({ docsHref, pathname }: { docsHref: string; pathname:
       document.removeEventListener("pointerdown", onPointerDown);
       desktopQuery.removeEventListener("change", onDesktopChange);
     };
-  }, [mobileOpenState, closeMobileMenu]);
+  }, [closeMobileMenu]);
 
   const contactLink = (
     <RouteLink
@@ -204,7 +231,7 @@ function NavigationContent({ docsHref, pathname }: { docsHref: string; pathname:
           aria-controls="mobile-navigation"
           onClick={() => {
             if (mobileOpenState) closeMobileMenu();
-            else setMobileOpenState(true);
+            else openMobileMenu();
           }}
         >
           {mobileOpenState ? (
