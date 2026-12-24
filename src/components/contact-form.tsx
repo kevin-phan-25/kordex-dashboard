@@ -2,59 +2,65 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import { contactEmail } from "@/lib/contact";
+import Link from "next/link";
+import {
+  createContactDraft,
+  submitContactRequest,
+  type ContactDeliveryConfig,
+  type ContactDraftFields,
+} from "@/lib/contact";
 
-export function ContactForm() {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed" | "handoff">("idle");
-  const [notice, setNotice] = useState("");
+export function ContactForm({
+  delivery,
+  fallbackEmail,
+}: {
+  delivery: ContactDeliveryConfig;
+  fallbackEmail: string;
+}) {
+  const [state, setState] = useState<"idle" | "sending" | "accepted" | "failed" | "handoff">(
+    "idle",
+  );
+  const [draftUrl, setDraftUrl] = useState<string | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const endpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
     const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form).entries());
-    if (!endpoint) {
-      const subject = `Kordex ${String(values.inquiry)} request`;
-      const body = [
-        `Name: ${String(values.name)}`,
-        `Work email: ${String(values.email)}`,
-        `Organization: ${String(values.organization)}`,
-        `Role: ${String(values.role)}`,
-        `Approximate infrastructure size: ${String(values.infrastructureSize)}`,
-        `Deployment environment: ${String(values.environment)}`,
-        `Evaluation interest: ${String(values.inquiry)}`,
-        "",
-        String(values.message || "No additional message provided."),
-      ].join("\n");
-      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const formData = new FormData(form);
+    const fields: ContactDraftFields = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      organization: String(formData.get("organization") || ""),
+      role: String(formData.get("role") || ""),
+      infrastructureSize: String(formData.get("infrastructureSize") || ""),
+      environment: String(formData.get("environment") || ""),
+      inquiry: String(formData.get("inquiry") || ""),
+      message: String(formData.get("message") || ""),
+    };
+
+    if (delivery.mode === "email") {
+      setDraftUrl(createContactDraft(fallbackEmail, fields));
       setState("handoff");
-      setNotice(
-        "Your email app should open with this request. Send the email there to contact Kordex.",
-      );
       return;
     }
+
     setState("sending");
-    setNotice("");
+    setDraftUrl(null);
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!response.ok) throw new Error(`The contact service returned ${response.status}.`);
-      setState("sent");
-      setNotice("Your inquiry was sent successfully.");
+      await submitContactRequest(delivery.endpoint, fields);
+      setState("accepted");
       form.reset();
-    } catch (error) {
+    } catch {
       setState("failed");
-      setNotice(
-        error instanceof Error
-          ? `Your inquiry was not sent. ${error.message}`
-          : "Your inquiry was not sent. Please try again.",
-      );
     }
   }
   return (
-    <form className="contact-form" onSubmit={submit}>
+    <form
+      className="contact-form"
+      onSubmit={submit}
+      onChange={() => {
+        if (state !== "idle" && state !== "sending") setState("idle");
+        setDraftUrl(null);
+      }}
+    >
       <div className="form-two-col">
         <label>
           Name
@@ -135,8 +141,8 @@ export function ContactForm() {
         />
       </label>
       <p className="form-privacy">
-        Please do not include credentials, private keys, enrollment tokens, or sensitive
-        infrastructure details.
+        Do not include credentials, private keys, enrollment tokens, or sensitive infrastructure
+        details. See the <Link href="/privacy">Privacy notice</Link> for contact data handling.
       </p>
       <button className="button button-primary" type="submit" disabled={state === "sending"}>
         {state === "sending" ? (
@@ -145,15 +151,32 @@ export function ContactForm() {
           </>
         ) : (
           <>
-            Send inquiry <ArrowRight size={15} />
+            {delivery.mode === "service" ? "Send inquiry" : "Prepare email draft"}{" "}
+            <ArrowRight size={15} />
           </>
         )}
       </button>
-      {notice && (
-        <div className={`form-notice ${state}`} role="status" aria-live="polite">
-          {state === "sent" ? <CircleCheck size={17} /> : <CircleAlert size={17} />}
-          {notice}
+      {state !== "idle" && state !== "sending" && (
+        <div
+          className={`form-notice ${state}`}
+          role={state === "failed" ? "alert" : "status"}
+          aria-live={state === "failed" ? "assertive" : "polite"}
+        >
+          {state === "accepted" ? <CircleCheck size={17} /> : <CircleAlert size={17} />}
+          <span>
+            {state === "accepted" &&
+              "The configured contact service accepted your inquiry. This does not confirm email delivery or a reply."}
+            {state === "failed" &&
+              "The configured contact service did not accept your inquiry. Please try again later or use the direct email option."}
+            {state === "handoff" &&
+              "This website has not sent your inquiry. Open the prepared email and send it from your email app."}
+          </span>
         </div>
+      )}
+      {draftUrl && (
+        <a className="contact-draft-link" href={draftUrl}>
+          Open prepared email <ArrowRight size={15} aria-hidden="true" />
+        </a>
       )}
     </form>
   );

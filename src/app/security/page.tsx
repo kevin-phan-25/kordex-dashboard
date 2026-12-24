@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Check,
   CircleAlert,
   Fingerprint,
   KeyRound,
@@ -11,51 +10,75 @@ import {
 } from "lucide-react";
 import { Eyebrow, PageHero, SectionHeading } from "@/components/marketing";
 import { SiteMediaSlot } from "@/components/site-media";
+import { SourceRevisionNote } from "@/components/source-revision-note";
 
 export const metadata = {
   title: "Security",
   description:
-    "OIDC authentication, organization RBAC, Ed25519 agent identity, verifiable audit exports, and local safety vetoes.",
+    "A clear overview of KORDEX authentication, authorization, machine identity, local safeguards, and qualification limits.",
   alternates: { canonical: "/security" },
   openGraph: { url: "/security" },
 };
 
 const controls = [
   {
-    status: "IMPLEMENTED",
+    status: "Implemented mechanism",
     icon: KeyRound,
-    title: "OIDC user authentication",
-    body: "Authorization-code flow with PKCE, encrypted HTTP-only cookies, ID-token and opt-in RFC 9068 JWT modes, and token revocation.",
+    title: "User authentication and API authorization",
+    body: "The dashboard uses OIDC authorization code flow with PKCE. The API validates tokens and enforces organization membership and roles on protected requests.",
+    limit: "Identity-provider behavior still depends on the configured provider and deployment.",
   },
   {
-    status: "IMPLEMENTED",
-    icon: LockKeyhole,
-    title: "Organization-scoped RBAC",
-    body: "API-enforced viewer, operator, approver, and administrator roles. Unknown roles fail closed; creators cannot approve their own campaigns.",
-  },
-  {
-    status: "IMPLEMENTED",
+    status: "Implemented mechanism",
     icon: Fingerprint,
-    title: "Ed25519 agent identity",
-    body: "Single-use 10-minute enrollment tokens exchange for durable Ed25519 keys signing every outbound HTTPS request.",
+    title: "Separate machine identity",
+    body: "Enrolled agents use per-cluster Ed25519 keys to sign outbound HTTPS requests. Agent identity is separate from a browser user’s OIDC session.",
+    limit:
+      "Optional client-certificate transport is disabled by default and has no live customer PKI qualification.",
   },
   {
-    status: "IMPLEMENTED",
+    status: "Implemented mechanism",
     icon: ShieldCheck,
-    title: "Independent local safeguards",
-    body: "In-cluster operator checks and Kubernetes RBAC remain authoritative. Missing or stale policy evidence blocks admission.",
+    title: "Approval and local safety boundaries",
+    body: "Campaign plans bind targets and approvals. The local Kubernetes operator checks current conditions and may hold work after central approval.",
+    limit:
+      "An approval does not override a local safety check or qualify every target and operation.",
   },
   {
-    status: "IMPLEMENTED",
-    icon: Fingerprint,
-    title: "Verifiable audit & trust tooling",
-    body: "Append-only audit chains, signed tenant exports (kordex-audit-verify), and standalone trust-state/witness verifier services.",
+    status: "Implemented mechanism · limits apply",
+    icon: LockKeyhole,
+    title: "Audit and recovery evidence",
+    body: "Operations record checkpoints and recovery observations. Signed exports can be checked with the project verifier and a separately supplied trust bundle.",
+    limit:
+      "The browser checks export digest and tenant binding, not its signature. Key custody and independent immutable retention are not qualified.",
+  },
+];
+
+const trustBoundaries = [
+  {
+    icon: KeyRound,
+    title: "User",
+    identity: "OIDC session",
+    enforcement: "The management API checks token and organization role.",
   },
   {
-    status: "IN QUALIFICATION",
     icon: Network,
-    title: "Private transport & host upgrades",
-    body: "Optional mTLS relay and host/provider upgrade executors are gated off by default pending site validation and M3 qualification.",
+    title: "Management API",
+    identity: "Tenant-scoped authorization",
+    enforcement: "Plans, approvals, and operations are checked and recorded centrally.",
+  },
+  {
+    icon: Fingerprint,
+    title: "Agent",
+    identity: "Per-cluster Ed25519 key",
+    enforcement:
+      "Outbound reports use machine identity; the hub does not hold a cluster kubeconfig.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Local operator",
+    identity: "Kubernetes service account",
+    enforcement: "Local policy checks can hold work and verify recovery against the cluster API.",
   },
 ];
 
@@ -74,139 +97,127 @@ export default function SecurityPage() {
     <>
       <PageHero
         eyebrow="SECURITY"
-        title="Security boundaries you can inspect."
-        description="Separate identities, API-enforced authorization, signed delegation, and an in-cluster safety veto."
+        title="Controls you can inspect. Limits we state clearly."
+        description="KORDEX separates user and machine identities, enforces authorization in the API, and keeps local safety decisions with the cluster operator. These mechanisms do not by themselves establish production qualification."
       />
       <SiteMediaSlot slot="security-illustration" className="shell site-media-secondary" />
-      <section className="section-pad">
+
+      <section className="section-pad security-controls-section">
         <div className="shell">
           <SectionHeading
-            eyebrow="SECURITY CONTROLS"
-            title="Clear enforcement points, no claimed certifications."
+            eyebrow="IMPLEMENTED IN THE CORE"
+            title="Mechanisms and their operating boundaries."
           />
           <div className="security-cards">
-            {controls.map(({ status, icon: Icon, title, body }) => (
+            {controls.map(({ status, icon: Icon, title, body, limit }) => (
               <article className="security-card" key={title}>
                 <div className="security-card-top">
                   <span className="security-card-icon">
-                    <Icon size={18} />
+                    <Icon size={18} aria-hidden="true" />
                   </span>
-                  <span className={`maturity-pill ${status.toLowerCase().replaceAll(" ", "-")}`}>
-                    {status}
-                  </span>
+                  <span className="maturity-pill implemented">{status}</span>
                 </div>
                 <h2>{title}</h2>
                 <p>{body}</p>
+                <p className="security-card-limit">
+                  <CircleAlert size={15} aria-hidden="true" />
+                  <span>{limit}</span>
+                </p>
               </article>
             ))}
           </div>
         </div>
       </section>
+
       <section className="security-boundary-section">
         <div className="shell">
           <SectionHeading
-            eyebrow="TRUST BOUNDARIES"
-            title="Different identities. Different enforcement points."
+            eyebrow="IDENTITY AND ENFORCEMENT"
+            title="Each boundary has a separate job."
           />
-          <div className="security-boundary-map">
-            <div className="security-boundary-item">
-              <KeyRound size={17} />
-              <b>Human user</b>
-              <small>OIDC identity</small>
-              <span>API validates issuer, audience, expiry, and org role</span>
-            </div>
-            <div className="boundary-arrow">
-              Scoped API
-              <ArrowRight size={14} />
-            </div>
-            <div className="security-boundary-item">
-              <LockKeyhole size={17} />
-              <b>Management API</b>
-              <small>Org RBAC &amp; audit</small>
-              <span>Persists plans, approvals, and signed receipts</span>
-            </div>
-            <div className="boundary-arrow">
-              Signed work
-              <ArrowRight size={14} />
-            </div>
-            <div className="security-boundary-item">
-              <Fingerprint size={17} />
-              <b>Agent</b>
-              <small>Enrolled Ed25519 key</small>
-              <span>Outbound HTTPS signatures · no kubeconfig on hub</span>
-            </div>
-            <div className="boundary-arrow">
-              Local policy
-              <ArrowRight size={14} />
-            </div>
-            <div className="security-boundary-item">
-              <ShieldCheck size={17} />
-              <b>Operator</b>
-              <small>Kubernetes RBAC</small>
-              <span>Enforces PDB veto and recovery verification</span>
-            </div>
-          </div>
+          <ol className="security-boundary-map" aria-label="KORDEX trust boundaries">
+            {trustBoundaries.map(({ icon: Icon, title, identity, enforcement }, index) => (
+              <li className="security-boundary-item" key={title}>
+                <span className="security-boundary-index">0{index + 1}</span>
+                <Icon size={18} aria-hidden="true" />
+                <b>{title}</b>
+                <small>{identity}</small>
+                <span className="security-boundary-explanation">{enforcement}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="trust-caption">
+            <CircleAlert size={16} aria-hidden="true" />
+            Central approval cannot bypass local operator checks. Unknown or blocked recovery is not
+            presented as success.
+          </p>
         </div>
       </section>
+
       <section className="section-pad">
-        <div className="shell security-limit-grid">
+        <div className="shell">
+          <div className="security-limit-grid">
+            <div>
+              <Eyebrow>DEPLOYMENT ASSURANCE</Eyebrow>
+              <h2>Controls depend on the environment around them.</h2>
+              <p>
+                The customer-operated deployment owns ingress TLS, certificate and secret custody,
+                database protection and recovery, network-policy enforcement, and external log
+                retention. Those settings require site-specific validation.
+              </p>
+            </div>
+            <aside
+              className="security-limits-list"
+              aria-label="Qualification and certification limits"
+            >
+              <p>
+                <CircleAlert size={16} aria-hidden="true" />
+                M3 real-host qualification is incomplete: 0 of 22 required rows are accepted.
+              </p>
+              <p>
+                <CircleAlert size={16} aria-hidden="true" />
+                Host package and GKE node-pool upgrade gates remain disabled and unqualified.
+              </p>
+              <p>KORDEX does not claim SOC 2, ISO 27001, FedRAMP, or FIPS certification.</p>
+            </aside>
+          </div>
+          <div className="security-qualification-link">
+            <Link className="text-link" href="/roadmap">
+              Review current public qualification status <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell security-source-section">
+        <SourceRevisionNote subject="security" />
+        <div className="security-evidence">
           <div>
-            <Eyebrow>TRANSPARENT SCOPE</Eyebrow>
-            <h2>Honest about what is proven vs. open.</h2>
-            <p>
-              KORDEX does not claim SOC 2, ISO 27001, FedRAMP, or FIPS certification. Deployment
-              hardening—PKI, ingress TLS, secret custody, and external log retention—stays under
-              your operational control.
-            </p>
+            <Eyebrow>CORE SOURCE DOCUMENTATION</Eyebrow>
+            <h2>Review the implementation detail.</h2>
           </div>
-          <div className="security-limits-list">
-            <p>
-              <Check size={15} />
-              Encrypted HTTP-only dashboard sessions
-            </p>
-            <p>
-              <Check size={15} />
-              API-enforced separation of duties for approvals
-            </p>
-            <p>
-              <Check size={15} />
-              Separate Ed25519 machine identity per cluster
-            </p>
-            <p>
-              <CircleAlert size={15} />
-              Upgrade executors remain gated off pending M3
-            </p>
-          </div>
+          <ul>
+            {evidenceLinks.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noreferrer">
+                  {label}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="shell security-evidence">
-        <div>
-          <Eyebrow>SOURCE DOCUMENTATION</Eyebrow>
-          <h2>Inspect the security &amp; threat models.</h2>
-        </div>
-        <ul>
-          {evidenceLinks.map(([label, href]) => (
-            <li key={href}>
-              <a href={href}>
-                {label}
-                <ArrowRight size={14} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+
       <div className="shell security-links">
         <Link href="/architecture">
-          Architecture
-          <ArrowRight size={14} />
+          Architecture <ArrowRight size={14} aria-hidden="true" />
         </Link>
         <Link href="/docs">
-          Documentation
-          <ArrowRight size={14} />
+          Documentation <ArrowRight size={14} aria-hidden="true" />
         </Link>
-        <Link href="/roadmap">
-          Roadmap &amp; maturity
-          <ArrowRight size={14} />
+        <Link href="/contact">
+          Contact the project <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
     </>

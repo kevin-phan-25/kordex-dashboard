@@ -1,6 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { docs } from "../src/lib/docs.ts";
+import { documentationState } from "../src/lib/docs-maturity.ts";
+import {
+  currentCoreDocumentationUrl,
+  reviewedCoreDocumentationSources,
+  reviewedCoreSource,
+} from "../src/lib/product-evidence.ts";
+import {
+  contactEmail,
+  createContactDraft,
+  resolveContactDeliveryConfig,
+  submitContactRequest,
+} from "../src/lib/contact.ts";
 
 const source = async (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -181,10 +194,126 @@ test("contact fallback remains public and honest without a provider endpoint", a
   const form = await source("src/components/contact-form.tsx");
   const contact = await source("src/app/contact/page.tsx");
   assert.match(email, /kordex\.fleet\.platform@gmail\.com/);
-  assert.match(form, /NEXT_PUBLIC_CONTACT_ENDPOINT/);
-  assert.match(form, /window\.location\.href = `mailto:/);
+  assert.match(email, /credentials: "omit"/);
+  assert.match(email, /redirect: "error"/);
+  assert.match(form, /accepted your inquiry/);
+  assert.match(form, /does not confirm email delivery or a reply/);
   assert.match(contact, /mailto:\$\{contactEmail\}/);
-  assert.doesNotMatch(contact, /Contact delivery is not configured/);
+  assert.match(contact, /must send it from your email app/);
+});
+
+test("documentation topics have maturity metadata and reviewed core source references", () => {
+  assert.equal(new Set(docs.map(({ id }) => id)).size, docs.length, "topic IDs are unique");
+  assert.equal(
+    new Set(reviewedCoreDocumentationSources).size,
+    reviewedCoreDocumentationSources.length,
+    "reviewed source paths are unique",
+  );
+  assert.match(reviewedCoreSource.revision, /^[a-f0-9]{40}$/);
+  assert.equal(reviewedCoreSource.checkedOn, "2026-12-24");
+
+  for (const doc of docs) {
+    assert.ok(documentationState[doc.id], `${doc.id} has a maturity entry`);
+    const maturity = documentationState[doc.id];
+    assert.ok(maturity.label.trim(), `${doc.id} has a visible maturity label`);
+    assert.ok(maturity.detail.trim(), `${doc.id} explains the maturity boundary`);
+    assert.ok(
+      ["implemented", "documented", "pending", "site-validation"].includes(maturity.state),
+      `${doc.id} uses a recognized maturity state`,
+    );
+    assert.ok(
+      reviewedCoreDocumentationSources.includes(doc.source),
+      `${doc.id} source exists in the recorded core tree`,
+    );
+    assert.doesNotMatch(doc.source, /(^|\/)\.\.(\/|$)|[?#\s]/, `${doc.id} source path is safe`);
+
+    const sourceUrl = new URL(currentCoreDocumentationUrl(doc.source));
+    assert.equal(sourceUrl.origin, "https://github.com");
+    assert.ok(
+      sourceUrl.pathname.startsWith("/kevin-phan-25/kordex/blob/main/"),
+      `${doc.id} links to the current core documentation path`,
+    );
+    assert.ok(decodeURIComponent(sourceUrl.pathname).endsWith(`/${doc.source}`));
+  }
+});
+
+test("contact delivery config rejects unsafe public endpoints and prepares an explicit email draft", () => {
+  assert.deepEqual(resolveContactDeliveryConfig(undefined), {
+    mode: "email",
+    reason: "unconfigured",
+  });
+  assert.deepEqual(resolveContactDeliveryConfig("http://contact.example.test/submit"), {
+    mode: "email",
+    reason: "invalid",
+  });
+  assert.deepEqual(resolveContactDeliveryConfig("https://user:token@example.test/submit"), {
+    mode: "email",
+    reason: "invalid",
+  });
+  assert.deepEqual(resolveContactDeliveryConfig("https://example.test/submit?token=hidden"), {
+    mode: "email",
+    reason: "invalid",
+  });
+  assert.deepEqual(resolveContactDeliveryConfig("https://example.test/submit#section"), {
+    mode: "email",
+    reason: "invalid",
+  });
+  assert.deepEqual(resolveContactDeliveryConfig("https://example.test/submit"), {
+    mode: "service",
+    endpoint: "https://example.test/submit",
+  });
+
+  const draft = createContactDraft(contactEmail, {
+    name: "Sample Person",
+    email: "sample@example.test",
+    organization: "Example Org",
+    role: "Security",
+    infrastructureSize: "Not sure / prefer to discuss",
+    environment: "Private network",
+    inquiry: "Technical questions",
+    message: "Question about signed campaigns & local vetoes",
+  });
+  assert.ok(draft.startsWith(`mailto:${contactEmail}?subject=`));
+  assert.ok(draft.includes("sample%40example.test"));
+  assert.ok(draft.includes("signed%20campaigns%20%26%20local%20vetoes"));
+});
+
+test("contact submission reports only provider acceptance and rejects unsuccessful responses", async () => {
+  const fields = {
+    name: "Sample Person",
+    email: "sample@example.test",
+    organization: "Example Org",
+    role: "Security",
+    infrastructureSize: "Not sure",
+    environment: "Private network",
+    inquiry: "Technical questions",
+    message: "Question about the site.",
+  };
+  let capturedRequest;
+  await submitContactRequest("https://contact.example.test/submit", fields, async (url, init) => {
+    capturedRequest = { url, init };
+    return new Response(null, { status: 202 });
+  });
+  assert.equal(capturedRequest.url, "https://contact.example.test/submit");
+  assert.equal(capturedRequest.init.method, "POST");
+  assert.equal(capturedRequest.init.credentials, "omit");
+  assert.equal(capturedRequest.init.redirect, "error");
+  assert.deepEqual(JSON.parse(capturedRequest.init.body), fields);
+
+  await assert.rejects(
+    submitContactRequest(
+      "https://contact.example.test/submit",
+      fields,
+      async () => new Response(null, { status: 503 }),
+    ),
+    /did not accept the request/,
+  );
+  await assert.rejects(
+    submitContactRequest("https://contact.example.test/submit", fields, async () => {
+      throw new TypeError("Network request failed");
+    }),
+    /Network request failed/,
+  );
 });
 
 test("product maturity copy keeps upgrade paths unqualified", async () => {

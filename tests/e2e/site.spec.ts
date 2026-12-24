@@ -614,9 +614,11 @@ test("product tour walks an isolated simulated campaign without network calls", 
   expect(externalRequests).toEqual([]);
 });
 
-test("contact page presents an email handoff and documentation path", async ({ page }) => {
+test("contact page presents the configured delivery status, email fallback, and documentation", async ({
+  page,
+}) => {
   await page.goto("/contact");
-  await expect(page.getByText(/Submitting opens your default email application/)).toBeVisible();
+  await expect(page.getByText(/No contact service is configured on this site/)).toBeVisible();
   await expect(page.getByRole("link", { name: "kordex.fleet.platform@gmail.com" })).toHaveAttribute(
     "href",
     "mailto:kordex.fleet.platform@gmail.com",
@@ -625,12 +627,15 @@ test("contact page presents an email handoff and documentation path", async ({ p
     "href",
     "/docs",
   );
-  await expect(page.getByText(/Contact delivery is not configured/)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Privacy notice" })).toHaveAttribute(
+    "href",
+    "/privacy",
+  );
 });
 
 test("contact form requires valid fields before submission", async ({ page }) => {
   await page.goto("/contact");
-  await page.getByRole("button", { name: "Send inquiry" }).click();
+  await page.getByRole("button", { name: "Prepare email draft" }).click();
   await expect(page.getByLabel("Name")).toBeFocused();
   await expect(page.getByLabel("Name")).toHaveAttribute("required", "");
   for (const label of ["Work email", "Inquiry category"]) {
@@ -653,6 +658,82 @@ test("contact form requires valid fields before submission", async ({ page }) =>
         .evaluate((element) => (element as HTMLInputElement).validity.valid),
     )
     .toBe(false);
+});
+
+test("email fallback prepares a draft without claiming delivery or sending a request", async ({
+  page,
+}) => {
+  const postRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") postRequests.push(request.url());
+  });
+  await page.goto("/contact");
+  await page.getByLabel("Name").fill("Sample Person");
+  await page.getByLabel("Work email").fill("sample@example.test");
+  await page.getByLabel("Inquiry category").selectOption("Technical questions");
+  await page.getByLabel("Message Optional").fill("Question about local approval and safety.");
+  await page.getByRole("button", { name: "Prepare email draft" }).click();
+
+  await expect(page.getByRole("status")).toContainText("This website has not sent your inquiry");
+  const preparedEmail = page.getByRole("link", { name: "Open prepared email" });
+  await expect(preparedEmail).toHaveAttribute(
+    "href",
+    /^mailto:kordex\.fleet\.platform@gmail\.com\?/,
+  );
+  const href = await preparedEmail.getAttribute("href");
+  expect(href).toContain("sample%40example.test");
+  expect(href).toContain("Question%20about%20local%20approval%20and%20safety.");
+  expect(postRequests).toEqual([]);
+});
+
+test("security and deployment pages distinguish implemented controls from qualification", async ({
+  page,
+}) => {
+  await page.goto("/security");
+  await expect(page.getByRole("heading", { name: /controls you can inspect/i })).toBeVisible();
+  await expect(page.getByText(/OIDC authorization code flow with PKCE/)).toBeVisible();
+  await expect(page.getByText(/Agent identity is separate from a browser user/)).toBeVisible();
+  await expect(page.getByText(/0 of 22 required rows are accepted/)).toBeVisible();
+  await expect(page.getByText(/does not claim SOC 2, ISO 27001, FedRAMP, or FIPS/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "0e2ec1c56ac7" })).toHaveAttribute(
+    "href",
+    "https://github.com/kevin-phan-25/kordex/commit/0e2ec1c56ac74cfb045a0c33ab288835fb61ee6f",
+  );
+  await expect(page.locator(".source-revision-note")).toContainText(
+    /core documentation links below follow the current main branch and may change/,
+  );
+  await expect(
+    page.locator(".source-revision-note code").filter({ hasText: "main" }),
+  ).toBeVisible();
+
+  await page.goto("/deploy");
+  await expect(
+    page.getByRole("heading", { name: /choose where the coordination plane runs/i }),
+  ).toBeVisible();
+  await expect(page.getByText(/A disconnected cluster cannot report live state/)).toBeVisible();
+  await expect(
+    page.getByText(/GKE node-pool upgrade path remains disabled and unqualified/),
+  ).toBeVisible();
+  await expect(page.getByText(/EKS and AKS node-pool upgrades are unsupported/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /View qualification status/ })).toHaveAttribute(
+    "href",
+    "/roadmap",
+  );
+});
+
+test("privacy and terms pages use navigable, scoped legal presentation", async ({ page }) => {
+  await page.goto("/privacy");
+  await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();
+  await expect(page.locator("#contact-data")).toContainText(/does not send it/i);
+  await expect(page.locator("#website-studio")).toContainText(/owner-only Website Studio/);
+  await expect(page.locator("#hosting")).toContainText(/does not implement analytics/);
+  await expect(page.locator("#contact-data")).toContainText(/does not set a retention period/);
+
+  await page.goto("/terms");
+  await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible();
+  await expect(page.locator("#product-terms")).toContainText(/does not grant a product license/);
+  await expect(page.locator("#product-terms")).toContainText(/No trial or Enterprise purchase/);
+  await expect(page.locator("#sample-tour")).toContainText(/fictional/);
 });
 
 test("homepage share metadata matches the new positioning", async ({ page }) => {
@@ -719,6 +800,8 @@ test("key public pages have no critical or serious axe violations", async ({ pag
     "/docs/architecture",
     "/docs/m3-host-qualification",
     "/contact",
+    "/privacy",
+    "/terms",
     "/product-tour",
     "/editions",
   ]) {
@@ -750,6 +833,8 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
     "/solutions/private-infrastructure",
     "/architecture",
     "/security",
+    "/privacy",
+    "/terms",
     "/docs",
     "/contact",
     "/product-tour",

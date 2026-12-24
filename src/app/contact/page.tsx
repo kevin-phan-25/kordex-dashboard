@@ -2,7 +2,7 @@ import { ArrowUpRight, BookOpen, Boxes, MessagesSquare, ShieldCheck } from "luci
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
 import { Eyebrow, PageHero } from "@/components/marketing";
-import { contactEmail } from "@/lib/contact";
+import { contactEmail, getContactDeliveryConfig } from "@/lib/contact";
 
 export const metadata = {
   title: "Contact",
@@ -40,7 +40,7 @@ const topics = [
 ];
 
 export default function ContactPage() {
-  const contactEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
+  const delivery = getContactDeliveryConfig();
 
   return (
     <>
@@ -80,14 +80,17 @@ export default function ContactPage() {
             <Eyebrow>GET IN TOUCH</Eyebrow>
             <h2>Send an inquiry</h2>
             <p>
-              Share enough context for the right person to respond. We will make delivery clear.
+              Share only the context needed for your question. No response time or Enterprise sales
+              process is promised.
             </p>
           </div>
-          <ContactForm />
-          <div className="contact-config-note">
-            {contactEndpoint
-              ? "Your inquiry is sent through the configured contact service."
-              : "Submitting opens your default email application. Send the prepared message there to complete your inquiry."}
+          <ContactForm delivery={delivery} fallbackEmail={contactEmail} />
+          <div className="contact-config-note" aria-live="polite">
+            {delivery.mode === "service"
+              ? "The form sends these fields directly to the configured HTTPS contact service. A successful response confirms service acceptance only."
+              : delivery.reason === "invalid"
+                ? "No contact endpoint is being used because its configuration is not a safe public HTTPS URL. The form prepares an email draft instead."
+                : "No contact service is configured on this site. The form prepares an email draft; you must send it from your email app."}
           </div>
           {contactEmail && (
             <p className="contact-direct-email">
