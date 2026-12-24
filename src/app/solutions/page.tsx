@@ -1,74 +1,78 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Building2, Cloud, Database, LockKeyhole } from "lucide-react";
-import { CallToAction, PageHero, SectionHeading } from "@/components/marketing";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CallToAction } from "@/components/marketing";
+import { CommercialPageHeader, QualificationNote } from "@/components/commercial-presentation";
+import styles from "@/components/commercial-presentation.module.css";
 import { solutionPages } from "@/lib/content";
 
 export const metadata = {
   title: "Solutions",
   description:
-    "KORDEX for enterprise infrastructure, Kubernetes operations, Linux fleets, and private environments.",
+    "Explore how KORDEX's vendor-neutral coordination layer fits Kubernetes operations, Linux infrastructure, distributed teams, and private environments.",
   alternates: { canonical: "/solutions" },
   openGraph: { url: "/solutions" },
 };
-const solutionIcons = [Building2, Cloud, Database, LockKeyhole];
 
 export default function SolutionsPage() {
   return (
     <>
-      <PageHero
+      <CommercialPageHeader
         eyebrow="SOLUTIONS"
-        title="Operational discipline for the infrastructure you run."
-        description="Coordinate maintenance across cloud, on-premises, and restricted environments—without giving up local safety."
+        title="Coordinate maintenance across teams and environments."
+        description="KORDEX's vendor-neutral coordination layer brings fleet context, reviewed maintenance plans, and operation history together for platform, SRE, and infrastructure teams."
+        actions={
+          <>
+            <Link className="button button-primary" href="/platform">
+              Explore the platform <ArrowRight size={15} />
+            </Link>
+            <Link className="button button-secondary" href="/docs">
+              Read documentation <ArrowUpRight size={15} />
+            </Link>
+          </>
+        }
       />
-      <section className="section-pad">
-        <div className="shell">
-          <SectionHeading
-            eyebrow="OPERATING ENVIRONMENTS"
-            title="One workflow across teams and estates."
-          />
-          <div className="solution-grid">
-            {solutionPages.map((solution, index) => {
-              const Icon = solutionIcons[index];
-              return (
-                <Link
-                  className="solution-card"
-                  href={`/solutions/${solution.slug}`}
-                  key={solution.slug}
-                >
-                  <span className="solution-icon">
-                    <Icon size={19} />
-                  </span>
-                  <span className="solution-eyebrow">{solution.eyebrow}</span>
-                  <h2>{solution.title}</h2>
-                  <p>{solution.description}</p>
-                  <span className="feature-link">
-                    Explore solution <ArrowUpRight size={14} />
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section className="solution-callout">
-        <div className="shell">
+
+      <section className={`shell ${styles.section}`} aria-labelledby="solution-contexts">
+        <div className={styles.sectionHeading}>
           <div>
-            <span className="overline">FOR INFRASTRUCTURE LEADERS</span>
-            <h2>One operational language across teams.</h2>
-            <p>
-              Align platform engineers, SREs, and security reviewers around a single signed plan and
-              auditable outcome.
-            </p>
+            <p className={styles.eyebrow}>OPERATING CONTEXTS</p>
+            <h2 id="solution-contexts">Start with the environment and team you have.</h2>
           </div>
-          <Link className="button button-primary" href="/product-tour">
-            Explore sample workflow
-            <ArrowRight size={15} />
-          </Link>
+          <p>
+            These pages describe intended operating contexts. Review each maturity note; they do not
+            imply provider certification or production qualification.
+          </p>
+        </div>
+        <div className={styles.solutionGrid}>
+          {solutionPages.map((solution) => (
+            <Link
+              className={styles.solutionCard}
+              href={`/solutions/${solution.slug}`}
+              key={solution.slug}
+            >
+              <span className={styles.eyebrow}>{solution.eyebrow}</span>
+              <h2>{solution.title}</h2>
+              <p>{solution.description}</p>
+              {solution.audience && <p className={styles.solutionAudience}>{solution.audience}</p>}
+              {solution.status && <p className={styles.solutionMaturity}>{solution.status}</p>}
+              <span className={styles.solutionCardLink}>
+                Review this context <ArrowUpRight size={14} />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
+
+      <section className={`shell ${styles.section}`} aria-label="Evaluation boundaries">
+        <QualificationNote label="EVALUATION NOTE">
+          Deployment, qualification, and available operations depend on the documented product
+          status. Contact the project to discuss whether your environment is a fit for evaluation.
+        </QualificationNote>
+      </section>
+
       <CallToAction
-        title="Discuss your infrastructure use case."
-        body="Share your deployment model and maintenance goals to plan an evaluation."
+        title="Discuss an infrastructure use case."
+        body="Share your deployment model and maintenance goals through the project contact path."
         secondaryHref="/roadmap"
         secondaryLabel="View roadmap"
       />
