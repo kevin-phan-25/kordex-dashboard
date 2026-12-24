@@ -113,7 +113,8 @@ test("enterprise evaluation calls to action stay contextual", async () => {
   const about = await source("src/app/about/page.tsx");
   const editions = await source("src/app/editions/page.tsx");
   const contact = await source("src/components/contact-form.tsx");
-  assert.match(layout, /Request Evaluation/);
+  const navigation = await source("src/components/site-navigation.tsx");
+  assert.match(navigation, /label="Contact"/);
   assert.match(marketing, /export function CallToAction/);
   assert.match(platform, /<CallToAction/);
   assert.match(solutions, /<CallToAction/);
@@ -128,7 +129,7 @@ test("enterprise evaluation calls to action stay contextual", async () => {
   const overview = await source("src/app/page.tsx");
   assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.equal((editions.match(/Request Enterprise Evaluation/g) || []).length, 1);
-  assert.match(layout, /href="\/editions#enterprise">Enterprise</);
+  assert.match(layout, /href: "\/editions#enterprise", label: "Enterprise"/);
   for (const category of [
     "General inquiry",
     "Community feedback",
