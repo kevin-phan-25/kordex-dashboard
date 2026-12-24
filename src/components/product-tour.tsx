@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -30,6 +30,7 @@ type View =
   | "Overview"
   | "Fleet inventory"
   | "Cluster details"
+  | "Workload safety"
   | "Campaigns"
   | "Approval review"
   | "Execution timeline"
@@ -39,6 +40,7 @@ const menu: { label: View; icon: typeof Layers3 }[] = [
   { label: "Overview", icon: Gauge },
   { label: "Fleet inventory", icon: Network },
   { label: "Cluster details", icon: Layers3 },
+  { label: "Workload safety", icon: ShieldCheck },
   { label: "Campaigns", icon: Workflow },
   { label: "Approval review", icon: ClipboardList },
   { label: "Execution timeline", icon: Activity },
@@ -144,36 +146,43 @@ function DataTable({
   onRow?: (row: string[]) => void;
 }) {
   return (
-    <div className="demo-table-wrap">
+    <div
+      className="demo-table-wrap"
+      role="region"
+      aria-label={`${headings[0]} sample data table`}
+      tabIndex={0}
+    >
       <table className="demo-table">
         <thead>
           <tr>
             {headings.map((heading) => (
-              <th key={heading}>{heading}</th>
+              <th key={heading} scope="col">
+                {heading}
+              </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr
-              key={row.join("-")}
-              onClick={() => onRow?.(row)}
-              tabIndex={onRow ? 0 : undefined}
-              onKeyDown={(event) => {
-                if (onRow && (event.key === "Enter" || event.key === " ")) {
-                  event.preventDefault();
-                  onRow(row);
-                }
-              }}
-            >
+            <tr key={row.join("-")}>
               {row.map((cell, i) => (
                 <td key={`${row[0]}-${i}`}>
-                  {cell === "Ready" ||
-                  cell === "Healthy" ||
-                  cell === "Stale" ||
-                  cell === "Pending" ||
-                  cell === "Running" ||
-                  cell === "Verified" ? (
+                  {onRow && i === 0 ? (
+                    <button
+                      className="demo-table-select"
+                      type="button"
+                      onClick={() => onRow(row)}
+                      aria-label={`Open ${cell} details`}
+                    >
+                      {cell}
+                    </button>
+                  ) : cell === "Ready" ||
+                    cell === "Healthy" ||
+                    cell === "Stale" ||
+                    cell === "Pending" ||
+                    cell === "Running" ||
+                    cell === "Verified" ||
+                    cell === "Blocked" ? (
                     <StatusBadge>{cell}</StatusBadge>
                   ) : (
                     cell
@@ -195,6 +204,21 @@ export function ProductTour() {
   const [selectedCluster, setSelectedCluster] = useState(clusters[0]);
   const [blockerResolved, setBlockerResolved] = useState(false);
   const [mobileNav, setMobileNav] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!mobileNav) return;
+    const firstMenuButton = sidebarRef.current?.querySelector<HTMLButtonElement>("nav button");
+    firstMenuButton?.focus();
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileNav(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileNav]);
   function advance() {
     setPhase((value) => Math.min(value + 1, campaignSteps.length - 1));
   }
@@ -217,6 +241,7 @@ export function ProductTour() {
     Overview: "Fleet overview",
     "Fleet inventory": "Fleet inventory",
     "Cluster details": selectedCluster.name,
+    "Workload safety": "Workload safety observations",
     Campaigns: "Campaigns",
     "Approval review": "Approval review",
     "Execution timeline": "Execution timeline",
@@ -237,17 +262,23 @@ export function ProductTour() {
     <div className="demo-product-shell">
       <div className="demo-legal-banner">
         <div>
-          <span className="demo-live-indicator" />
-          DEMO ENVIRONMENT <span className="demo-banner-divider">/</span> SAMPLE DATA{" "}
-          <span className="demo-banner-divider">/</span> NOT CONNECTED TO LIVE INFRASTRUCTURE
+          <CircleAlert size={16} aria-hidden="true" />
+          <strong>SIMULATED PRODUCT TOUR</strong>
+          <span className="demo-banner-divider">·</span>
+          FICTIONAL SAMPLE DATA · NOT CONNECTED TO LIVE INFRASTRUCTURE
         </div>
-        <button onClick={reset}>
+        <button type="button" onClick={reset}>
           <RotateCcw size={13} />
-          Reset demo
+          Reset simulation
         </button>
       </div>
       <div className="demo-app">
-        <aside className={`demo-sidebar ${mobileNav ? "open" : ""}`}>
+        <aside
+          className={`demo-sidebar ${mobileNav ? "open" : ""}`}
+          id="demo-navigation"
+          aria-label="Product tour navigation"
+          ref={sidebarRef}
+        >
           <Link className="demo-brand" href="/">
             <span className="brand-mark mini">
               <span />
@@ -258,19 +289,22 @@ export function ProductTour() {
             <small>FLEET PLATFORM</small>
           </Link>
           <div className="demo-org-switch">
-            <span>ACTIVE ORGANIZATION</span>
+            <span>SAMPLE ORGANIZATION</span>
             <b>Example Infrastructure</b>
             <ChevronDown size={14} />
           </div>
           <span className="demo-nav-title">OPERATIONS</span>
-          <nav aria-label="Demo navigation">
+          <nav aria-label="Tour sections">
             {menu.map(({ label, icon: Icon }) => (
               <button
                 key={label}
                 className={view === label ? "active" : ""}
+                type="button"
+                aria-pressed={view === label}
                 onClick={() => {
                   setView(label);
                   setMobileNav(false);
+                  menuButtonRef.current?.focus();
                 }}
               >
                 <Icon size={16} />
@@ -292,15 +326,23 @@ export function ProductTour() {
         </aside>
         {mobileNav && (
           <button
+            type="button"
             aria-label="Close demo navigation"
             className="demo-nav-backdrop"
-            onClick={() => setMobileNav(false)}
+            onClick={() => {
+              setMobileNav(false);
+              menuButtonRef.current?.focus();
+            }}
           />
         )}
         <main className="demo-main">
           <div className="demo-topbar">
             <button
+              ref={menuButtonRef}
+              type="button"
               aria-label="Open demo navigation"
+              aria-expanded={mobileNav}
+              aria-controls="demo-navigation"
               className="demo-mobile-menu"
               onClick={() => setMobileNav(!mobileNav)}
             >
@@ -526,6 +568,50 @@ export function ProductTour() {
                     onRow={openNode}
                   />
                 </section>
+              </>
+            )}
+            {view === "Workload safety" && (
+              <>
+                <section className="demo-panel">
+                  <div className="demo-panel-heading">
+                    <div>
+                      <h2>Workload safety observations</h2>
+                      <p>Fictional readiness and disruption-budget reports</p>
+                    </div>
+                    <ShieldCheck size={18} aria-hidden="true" />
+                  </div>
+                  <DataTable
+                    headings={[
+                      "WORKLOAD",
+                      "NAMESPACE",
+                      "READY",
+                      "PDB ALLOWANCE",
+                      "SAMPLE OBSERVATION",
+                    ]}
+                    rows={[
+                      ["payments-api", "commerce", "4 / 4", "0 disruptions", "Blocked"],
+                      ["catalog-api", "commerce", "3 / 3", "1 disruption", "Observed"],
+                      ["metrics-agent", "platform", "2 / 2", "1 disruption", "Observed"],
+                    ]}
+                  />
+                </section>
+                <div className="demo-safety-blocker" role="note">
+                  <div>
+                    <CircleAlert size={17} aria-hidden="true" />
+                    <b>Sample finding: payments-api allows zero disruptions.</b>
+                  </div>
+                  <p>
+                    These fictional observations illustrate why a local operator can hold a
+                    maintenance operation. The tour does not inspect a Kubernetes API.
+                  </p>
+                  <button
+                    className="text-button"
+                    type="button"
+                    onClick={() => setView("Campaigns")}
+                  >
+                    View the related sample campaign
+                  </button>
+                </div>
               </>
             )}
             {view === "Campaigns" && (

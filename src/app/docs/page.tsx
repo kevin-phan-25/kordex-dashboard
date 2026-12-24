@@ -1,4 +1,5 @@
 import { DocsBrowser } from "@/components/docs-browser";
+import { docs } from "@/lib/docs";
 
 export const metadata = {
   title: "Documentation",
@@ -8,5 +9,5 @@ export const metadata = {
   openGraph: { url: "/docs" },
 };
 export default function DocsPage() {
-  return <DocsBrowser />;
+  return <DocsBrowser doc={docs[0]} />;
 }

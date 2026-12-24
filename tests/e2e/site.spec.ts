@@ -17,6 +17,8 @@ const routes = [
   "/architecture",
   "/security",
   "/docs",
+  "/docs/architecture",
+  "/docs/m3-host-qualification",
   "/roadmap",
   "/about",
   "/contact",
@@ -540,16 +542,26 @@ test("architecture component selection updates its trust boundary details", asyn
   await expect(page.getByText("Authenticated service-to-service requests")).toBeVisible();
 });
 
-test("documentation search and topic navigation work", async ({ page }) => {
+test("documentation search, deep links, maturity context, and source navigation work", async ({
+  page,
+}) => {
   await page.goto("/docs");
-  const search = page.getByRole("textbox", { name: "Search documentation" });
+  const search = page.getByRole("searchbox", { name: "Search documentation topics" });
   await search.fill("campaign planning");
-  await page.getByRole("button", { name: /Campaign planning and approvals/ }).click();
+  const campaignTopic = page.getByRole("link", { name: /Campaign planning and approvals/ });
+  await expect(campaignTopic).toHaveAttribute("href", "/docs/campaigns");
+  await campaignTopic.click();
+  await expect(page).toHaveURL(/\/docs\/campaigns$/);
   await expect(page.locator(".docs-article h1")).toHaveText("Campaign planning and approvals");
-  await expect(page.getByRole("link", { name: "Open source documentation" })).toHaveAttribute(
+  await expect(page.getByText("Implemented campaign workflow")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open authoritative core source" })).toHaveAttribute(
     "href",
     /docs\/campaigns\.md$/,
   );
+  await page.goto("/docs/architecture#section-1");
+  await expect(page.locator("#section-1")).toContainText("Agent and operator");
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("searchbox", { name: "Search documentation topics" })).toBeFocused();
 });
 
 test("product tour walks an isolated simulated campaign without network calls", async ({
@@ -562,12 +574,29 @@ test("product tour walks an isolated simulated campaign without network calls", 
       externalRequests.push(request.url());
   });
   await page.goto("/product-tour");
-  await expect(page.getByText("NOT CONNECTED TO LIVE INFRASTRUCTURE")).toBeVisible();
+  await expect(
+    page.getByText("FICTIONAL SAMPLE DATA · NOT CONNECTED TO LIVE INFRASTRUCTURE"),
+  ).toBeVisible();
+  if (testInfo.project.name === "mobile") {
+    const menuButton = page.getByRole("button", { name: "Open demo navigation" });
+    await menuButton.click();
+    await expect(page.getByRole("button", { name: "Overview", exact: true })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menuButton).toBeFocused();
+  }
   const goTo = async (label: string) => {
     if (testInfo.project.name === "mobile")
       await page.getByRole("button", { name: "Open demo navigation" }).click();
     await page.getByRole("button", { name: label, exact: true }).click();
   };
+  await goTo("Workload safety");
+  await expect(page.locator(".demo-page-heading h1")).toHaveText("Workload safety observations");
+  await expect(page.getByRole("table")).toContainText("payments-api");
+  await expect(page.getByRole("table")).toContainText("0 disruptions");
+  const workloadA11y = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(workloadA11y.violations, "simulated workload safety view axe findings").toEqual([]);
   await goTo("Campaigns");
   await expect(page.getByText(/payments-api PDB allows 0 disruptions/)).toBeVisible();
   await page.getByRole("button", { name: /Simulate resolving the blocker/ }).click();
@@ -687,6 +716,8 @@ test("key public pages have no critical or serious axe violations", async ({ pag
     "/architecture",
     "/security",
     "/docs",
+    "/docs/architecture",
+    "/docs/m3-host-qualification",
     "/contact",
     "/product-tour",
     "/editions",
@@ -864,7 +895,9 @@ test("SEO endpoints and canonical metadata are present", async ({ page, request 
   );
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /inventory/i);
   expect((await request.get("/robots.txt")).status()).toBe(200);
-  expect((await request.get("/sitemap.xml")).status()).toBe(200);
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain("/docs/architecture");
 });
 
 test("footer keeps secondary pages and policy routes discoverable", async ({ page }) => {

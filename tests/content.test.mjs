@@ -101,7 +101,7 @@ test("public qualification copy follows the reviewed core evidence snapshot", as
   const review = await source("docs/product-status-review.md");
   const content = await source("src/lib/content.ts");
   const platform = await source("src/app/platform/page.tsx");
-  const docs = await source("src/components/docs-browser.tsx");
+  const docs = await source("src/lib/docs.ts");
   assert.match(review, /against core public `main` at `0e2ec1c/);
   assert.match(review, /bounded Debian 13 package, reboot, and recovery lab demonstration/);
   assert.match(review, /M3 is NOT COMPLETE: 0 of 22 canonical real-host rows are accepted/);
@@ -196,7 +196,7 @@ test("product maturity copy keeps upgrade paths unqualified", async () => {
 
 test("qualification copy keeps real-host evidence and later milestones gated", async () => {
   const roadmap = await source("src/app/roadmap/page.tsx");
-  const docs = await source("src/components/docs-browser.tsx");
+  const docs = await source("src/lib/docs.ts");
   const platform = await source("src/app/platform/page.tsx");
   const about = await source("src/app/about/page.tsx");
   const content = await source("src/lib/content.ts");
@@ -231,4 +231,30 @@ test("qualification copy keeps real-host evidence and later milestones gated", a
   ]) {
     assert.ok(docs.includes(scenario), `${scenario} is listed in the M3 documentation`);
   }
+});
+
+test("documentation maturity labels and static topic routes stay explicit", async () => {
+  const maturity = await source("src/lib/docs-maturity.ts");
+  const indexRoute = await source("src/app/docs/page.tsx");
+  const topicRoute = await source("src/app/docs/[slug]/page.tsx");
+  const navigation = await source("src/components/docs-navigation.tsx");
+  assert.match(maturity, /Qualification pending · M3 not complete/);
+  assert.match(maturity, /Implemented contracts · provider qualification pending/);
+  assert.match(maturity, /customer target unverified/);
+  assert.match(indexRoute, /DocsBrowser doc=\{docs\[0\]\}/);
+  assert.match(topicRoute, /generateStaticParams/);
+  assert.match(topicRoute, /dynamicParams = false/);
+  assert.match(navigation, /aria-current=\{activeId === item\.id \? "page" : undefined\}/);
+  assert.match(navigation, /handleKeydown/);
+});
+
+test("architecture summary distinguishes implemented boundaries and offline validation", async () => {
+  const architecture = await source("src/app/architecture/page.tsx");
+  const diagram = await source("src/components/visuals.tsx");
+  const all = `${architecture}\n${diagram}`;
+  assert.match(all, /signed operations through a durable inbox/);
+  assert.match(all, /local disruption veto/);
+  assert.match(all, /air-gapped environments/i);
+  assert.match(all, /fully disconnected deployment/);
+  assert.match(all, /qualification/i);
 });
