@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
-import { HomePrinciples, ProductAreas } from "@/components/home-sections";
-import { SafetyDemo } from "@/components/safety-demo";
-import { ProductScreenshotFrame } from "@/components/visuals";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { SiteMediaSlot } from "@/components/site-media";
-import { BrandFilmPlayer, KordexHubVisual, KordexSignature } from "@/components/brand-experience";
+import { HomeArchitectureDiagram } from "@/components/home-architecture";
 import { communityDiscussionsUrl, communityGettingStartedUrl } from "@/lib/site";
 import { getPublishedMediaAsset } from "@/lib/studio/local-store";
+import styles from "./home-page.module.css";
 
 const homeShareTitle = "KORDEX | Upgrade infrastructure. Not your risk.";
 const homeDescription =
-  "Kubernetes Orchestrated Reliable Delegation with Enforced eXecution. Coordinate Kubernetes maintenance with signed approvals, local operator safety vetoes, and verified recovery.";
+  "KORDEX coordinates Kubernetes maintenance across self-hosted fleets with shared inventory, workload visibility, signed campaigns, local operator safety checks, and recovery verification.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const social = await getPublishedMediaAsset("social-sharing");
@@ -42,147 +40,174 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+const capabilities = [
+  "Fleet inventory",
+  "Workload visibility",
+  "Signed maintenance campaigns",
+  "Constrained worker drain and recovery",
+];
+
+const maintenanceSteps = [
+  {
+    number: "01",
+    title: "See fleet state",
+    description: "Review cluster inventory, workload signals, and readiness before planning work.",
+  },
+  {
+    number: "02",
+    title: "Review a plan",
+    description: "Scope a signed maintenance campaign and record approval before delegation.",
+  },
+  {
+    number: "03",
+    title: "Enforce locally",
+    description: "The in-cluster operator rechecks live conditions and can hold unsafe work.",
+  },
+  {
+    number: "04",
+    title: "Verify recovery",
+    description: "Review operation status and recovery checks before proceeding to more work.",
+  },
+];
+
 export default function HomePage() {
   return (
-    <>
-      <section className="home-hero shell">
-        <div className="home-hero-copy">
-          <div className="home-hero-brand-lockup">
-            <p className="home-hero-wordmark" aria-label="KORDEX">
-              KORDE<span>X</span>
-            </p>
-            <p className="home-hero-full-acronym">
-              Kubernetes Orchestrated Reliable Delegation with Enforced e
-              <span className="brand-x">X</span>ecution
-            </p>
-          </div>
-          <span className="home-hero-eyebrow">
-            <i aria-hidden="true" /> VENDOR-NEUTRAL FLEET COORDINATION
-          </span>
-          <h1>
-            Upgrade infrastructure.
-            <br />
-            <em>Not your risk.</em>
-          </h1>
-          <p>
-            Coordinate Kubernetes maintenance from a self-hosted hub. Local operators enforce
-            independent local safety and can veto unsafe work.
-          </p>
-          <div className="home-hero-actions">
-            <Link className="button button-primary" href="/product-tour">
-              Explore KORDEX <ArrowRight size={16} />
-            </Link>
-            <Link className="button button-secondary" href="/contact">
-              Request Enterprise Evaluation <ArrowRight size={15} />
-            </Link>
-          </div>
-          <div className="home-hero-secondary-links">
-            <Link className="home-docs-link" href="/how-it-works">
-              How it works <ArrowRight size={13} />
-            </Link>
-            <Link className="home-docs-link" href="/docs">
-              <BookOpen size={15} /> Documentation <ArrowRight size={13} />
-            </Link>
-          </div>
-        </div>
-        <div className="home-hero-visual-stack">
-          <KordexHubVisual />
-          <SiteMediaSlot
-            slot="homepage-hero"
-            className="home-hero-owner-art"
-            sizes="(max-width: 800px) 100vw, 50vw"
-          />
-        </div>
-      </section>
-
-      <HomePrinciples />
-      <KordexSignature />
-      <ProductAreas />
-
-      <section
-        className="home-section home-console-preview"
-        aria-labelledby="home-console-preview-title"
-      >
-        <div className="shell">
-          <div className="home-section-heading">
-            <span className="section-kicker">CONSOLE PREVIEW</span>
-            <h2 id="home-console-preview-title">Review every campaign before it hits a node.</h2>
-            <p>Cluster readiness, workload blockers, approvals, and recovery state in one place.</p>
-          </div>
-          <ProductScreenshotFrame />
-        </div>
-      </section>
-
-      <SafetyDemo />
-
-      <section className="brand-film-section" aria-labelledby="brand-film-title">
-        <div className="shell brand-film-inner">
-          <div className="brand-film-heading">
-            <span className="section-kicker">KORDEX IN MOTION</span>
-            <h2 id="brand-film-title">The meaning behind KORDEX.</h2>
-            <p>A quick overview of centralized delegation and local enforcement.</p>
-          </div>
-          <BrandFilmPlayer />
-        </div>
-      </section>
-
-      <section className="home-maturity">
-        <div className="shell home-maturity-inner">
-          <span>
-            <ShieldCheck size={18} aria-hidden="true" />
-          </span>
-          <p>
-            <b>Status:</b> Fleet inventory, workload visibility, signed campaigns, and constrained
-            worker drain/recovery are implemented. Host package and GKE upgrade paths remain opt-in
-            and not production-qualified.
-          </p>
-          <Link href="/roadmap">
-            Roadmap <ArrowRight size={14} />
-          </Link>
-        </div>
-      </section>
-
-      <section className="home-editions">
-        <div className="shell">
-          <div className="home-editions-heading">
-            <span className="section-kicker">EDITIONS</span>
-            <h2>Self-hosted Community core. Proposed Enterprise direction.</h2>
-            <p>Production safety stays shared across editions.</p>
-          </div>
-          <div className="home-edition-cards">
-            <article id="community" className="home-edition-card community">
-              <span>COMMUNITY · RELEASE CANDIDATE IN PREPARATION</span>
-              <h3>Explore Community</h3>
-              <p>
-                Self-hosted fleet visibility, workload diagnostics, signed campaigns, and PDB-safe
-                worker drains.
+    <div className={styles.homePage}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.container}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>
+                <span aria-hidden="true" /> Vendor-neutral Kubernetes fleet operations
               </p>
-              <small>
-                The current release candidate is being prepared; no verified download is published
-                yet.
-              </small>
-              <a href={communityGettingStartedUrl}>
-                Early-adopter testing guide <ArrowUpRight size={15} />
-              </a>
-              <a href={communityDiscussionsUrl}>
-                GitHub Discussions <ArrowUpRight size={15} />
-              </a>
+              <h1 id="home-title">
+                Coordinate fleet maintenance.
+                <span> Keep safety local.</span>
+              </h1>
+              <p className={styles.intro}>
+                KORDEX gives platform teams a self-hosted view of cluster inventory, workload
+                readiness, and reviewed maintenance. Each cluster&apos;s local operator checks
+                conditions and can hold unsafe work.
+              </p>
+
+              <div className={styles.capabilitySummary}>
+                <h2>Implemented capabilities</h2>
+                <ul aria-label="Implemented capabilities">
+                  {capabilities.map((capability) => (
+                    <li key={capability}>
+                      <Check size={15} aria-hidden="true" /> {capability}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className={styles.actions}>
+                <Link className="button button-primary" href="/product-tour">
+                  Explore the product tour <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <Link className="button button-secondary" href="/docs">
+                  Read the documentation <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+              <p className={styles.tourNote}>
+                Product tour uses fictional sample data and does not connect to live infrastructure.
+              </p>
+            </div>
+
+            <div className={styles.heroVisual}>
+              <SiteMediaSlot
+                slot="homepage-hero"
+                className={styles.ownerArtwork}
+                sizes="(max-width: 800px) 100vw, 50vw"
+                fallback={<HomeArchitectureDiagram />}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.workflow} aria-labelledby="workflow-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.kicker}>A bounded maintenance loop</p>
+              <h2 id="workflow-title">One coordinated workflow. Safety stays with each cluster.</h2>
+            </div>
+            <p>
+              For supported worker maintenance, the hub coordinates the plan while the in-cluster
+              operator makes the final local safety decision.
+            </p>
+          </div>
+
+          <ol className={styles.stepList}>
+            {maintenanceSteps.map(({ number, title, description }) => (
+              <li key={number}>
+                <span className={styles.stepNumber}>{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+
+          <p className={styles.qualificationNote}>
+            <strong>Qualification boundary:</strong> constrained stateless-worker drain and recovery
+            are implemented. Host package and GKE node-pool upgrade paths remain opt-in, disabled by
+            default, and not production-qualified.
+          </p>
+        </div>
+      </section>
+
+      <section className={styles.availability} aria-labelledby="availability-title">
+        <div className={styles.container}>
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.kicker}>Product availability</p>
+              <h2 id="availability-title">The implementation is ahead of the release.</h2>
+            </div>
+            <p>
+              Capabilities, qualification, and distribution status are separate. Here is what is in
+              preparation and what remains a proposed direction.
+            </p>
+          </div>
+
+          <div className={styles.editionGrid}>
+            <article className={styles.editionCard}>
+              <p className={styles.statusLabel}>Community · release candidate in preparation</p>
+              <h3>Community</h3>
+              <p>
+                The Community release candidate is being prepared. No verified public download has
+                been published yet.
+              </p>
+              <div className={styles.editionLinks}>
+                <a href={communityGettingStartedUrl}>
+                  Early-adopter testing guide <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <a href={communityDiscussionsUrl}>
+                  Community discussions <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </div>
             </article>
-            <article id="enterprise" className="home-edition-card enterprise">
-              <span>ENTERPRISE · PLANNED DIRECTION</span>
+
+            <article className={styles.editionCard}>
+              <p className={styles.statusLabel}>Enterprise · development direction</p>
               <h3>Enterprise direction</h3>
               <p>
-                Delegated governance, multi-site administration, and advanced reporting for
-                distributed organizations.
+                Enterprise priorities are under development. There is no generally available
+                commercial package, published pricing, or announced license terms.
               </p>
-              <small>In development — not a generally available commercial package.</small>
-              <Link href="/editions#enterprise">
-                View proposed edition <ArrowRight size={15} />
-              </Link>
+              <div className={styles.editionLinks}>
+                <Link href="/editions">
+                  See the proposed product model <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           </div>
+
+          <p className={styles.sharedSafety}>
+            Production safety is shared across editions; local safety checks are not a paid feature.
+          </p>
         </div>
       </section>
-    </>
+    </div>
   );
 }

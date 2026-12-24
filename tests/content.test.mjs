@@ -66,16 +66,23 @@ test("demo labels isolate it from live infrastructure", async () => {
   assert.doesNotMatch(tour, /fetch\(/);
 });
 
-test("homepage states the commercial value without a qualification report in the hero", async () => {
+test("homepage clearly states current capabilities, safe use, and release status", async () => {
   const overview = await source("src/app/page.tsx");
   const layout = await source("src/app/layout.tsx");
   const image = await source("src/app/opengraph-image.tsx");
-  assert.match(overview, /Upgrade infrastructure\./);
-  assert.match(overview, /Not your risk\./);
-  assert.match(overview, /Explore KORDEX/);
-  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
-  assert.match(overview, /Explore Community/);
-  assert.match(overview, /current release candidate is being prepared/);
+  assert.match(overview, /Coordinate fleet maintenance\./);
+  assert.match(overview, /Keep safety local\./);
+  assert.match(overview, /Vendor-neutral Kubernetes fleet operations/);
+  assert.match(overview, /Implemented capabilities/);
+  assert.match(overview, /Fleet inventory/);
+  assert.match(overview, /Workload visibility/);
+  assert.match(overview, /Signed maintenance campaigns/);
+  assert.match(overview, /Constrained worker drain and recovery/);
+  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 0);
+  assert.match(overview, /release candidate is being prepared/);
+  assert.match(overview, /No verified public download has\s+been published yet/);
+  assert.match(overview, /not production-qualified/);
+  assert.match(overview, /no generally available\s+commercial package/);
   assert.doesNotMatch(overview, /\bRC\d+\b/);
   assert.match(overview, /href="\/product-tour"/);
   assert.match(overview, /href="\/docs"/);
@@ -84,6 +91,10 @@ test("homepage states the commercial value without a qualification report in the
   assert.doesNotMatch(overview, /lifecycle orchestration/i);
   assert.match(layout, /Upgrade infrastructure\. Not your risk\./);
   assert.match(image, /Upgrade infrastructure\./);
+  assert.match(
+    overview,
+    /Product tour uses fictional sample data and does not connect to live infrastructure/,
+  );
 });
 
 test("public qualification copy follows the reviewed core evidence snapshot", async () => {
@@ -127,7 +138,7 @@ test("enterprise evaluation calls to action stay contextual", async () => {
     /<CallToAction/,
   );
   const overview = await source("src/app/page.tsx");
-  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
+  assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 0);
   assert.equal((editions.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.match(layout, /href: "\/editions#enterprise", label: "Enterprise"/);
   for (const category of [
