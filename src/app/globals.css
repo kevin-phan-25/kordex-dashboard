@@ -2599,10 +2599,12 @@ a {
   border-radius: 50%;
   background: var(--success);
 }
-.maturity-group:nth-of-type(2) .maturity-item-dot {
+.maturity-group-lab-demonstrated .maturity-item-dot,
+.maturity-group-in-qualification .maturity-item-dot,
+.maturity-group-qualification-pending .maturity-item-dot {
   background: var(--warning);
 }
-.maturity-group:nth-of-type(3) .maturity-item-dot {
+.maturity-group-planned .maturity-item-dot {
   background: var(--muted);
 }
 .maturity-list h3 {
@@ -2623,10 +2625,12 @@ a {
   font-weight: 700;
   white-space: nowrap;
 }
-.maturity-group:nth-of-type(2) .maturity-state {
+.maturity-group-lab-demonstrated .maturity-state,
+.maturity-group-in-qualification .maturity-state,
+.maturity-group-qualification-pending .maturity-state {
   color: #d8b653;
 }
-.maturity-group:nth-of-type(3) .maturity-state {
+.maturity-group-planned .maturity-state {
   color: #8797a9;
 }
 .roadmap-callout {

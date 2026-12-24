@@ -35,7 +35,8 @@ const letters = [
     letter: "R",
     word: "Reliable",
     line: "Verify before and after",
-    detail: "Check workload health before draining and verify recovery checkpoints before moving on.",
+    detail:
+      "Check workload health before draining and verify recovery checkpoints before moving on.",
     architecture: "Blocked or recovery-required states stay fenced and visible until resolved.",
     visual:
       "A maintenance path gated by workload readiness, disruption checks, and recovery verification.",

@@ -75,7 +75,8 @@ test("homepage states the commercial value without a qualification report in the
   assert.match(overview, /Explore KORDEX/);
   assert.equal((overview.match(/Request Enterprise Evaluation/g) || []).length, 1);
   assert.match(overview, /Explore Community/);
-  assert.match(overview, /RC2 artifacts are not available to download yet/);
+  assert.match(overview, /current release candidate is being prepared/);
+  assert.doesNotMatch(overview, /\bRC\d+\b/);
   assert.match(overview, /href="\/product-tour"/);
   assert.match(overview, /href="\/docs"/);
   assert.match(overview, /local safety/);
@@ -83,6 +84,22 @@ test("homepage states the commercial value without a qualification report in the
   assert.doesNotMatch(overview, /lifecycle orchestration/i);
   assert.match(layout, /Upgrade infrastructure\. Not your risk\./);
   assert.match(image, /Upgrade infrastructure\./);
+});
+
+test("public qualification copy follows the reviewed core evidence snapshot", async () => {
+  const review = await source("docs/product-status-review.md");
+  const content = await source("src/lib/content.ts");
+  const platform = await source("src/app/platform/page.tsx");
+  const docs = await source("src/components/docs-browser.tsx");
+  assert.match(review, /against core public `main` at `0e2ec1c/);
+  assert.match(review, /bounded Debian 13 package, reboot, and recovery lab demonstration/);
+  assert.match(review, /M3 is NOT COMPLETE: 0 of 22 canonical real-host rows are accepted/);
+  assert.match(review, /GKE node-pool version upgrades are implemented but disabled by default/);
+  assert.match(content, /One disposable Debian 13 package, reboot, and recovery lab demonstration/);
+  assert.match(content, /Implemented behind a disabled-by-default gate/);
+  assert.match(platform, /LAB DEMONSTRATED · NOT QUALIFIED/);
+  assert.match(platform, /GKE QUALIFICATION PENDING/);
+  assert.match(docs, /GKE ValidateOnly\/drain checks are separate/);
 });
 
 test("enterprise evaluation calls to action stay contextual", async () => {

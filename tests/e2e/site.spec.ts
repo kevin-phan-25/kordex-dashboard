@@ -568,7 +568,7 @@ test("interactive safety illustration distinguishes eligible and blocked cases",
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Central authority does not mean unlimited authority." }),
+    page.getByRole("heading", { name: "Central approval cannot override local safety." }),
   ).toBeVisible();
   for (const step of ["Discover", "Evaluate", "Authorize", "Delegate", "Enforce", "Verify"])
     await expect(page.locator(".safety-demo-sequence")).toContainText(step);
@@ -577,7 +577,7 @@ test("interactive safety illustration distinguishes eligible and blocked cases",
   await eligible.click();
   await expect(eligible).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("ELIGIBLE", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Eligibility is not a guarantee/)).toBeVisible();
+  await expect(page.locator(".safety-demo-foot")).toContainText("Sample scenario");
   await blocked.click();
   await expect(blocked).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("BLOCKED", { exact: true })).toBeVisible();
@@ -616,6 +616,32 @@ test("homepage share metadata matches the new positioning", async ({ page }) => 
     "content",
     /images\/brand\/kordex-social\.webp/,
   );
+});
+
+test("release and qualification labels match reviewed public core evidence", async ({ page }) => {
+  await page.goto("/");
+  const community = page.locator("#community");
+  await expect(community).toContainText("RELEASE CANDIDATE IN PREPARATION");
+  await expect(community).toContainText("no verified download is published yet");
+  await expect(community).not.toContainText(/\bRC\d+\b/);
+
+  await page.goto("/roadmap");
+  const labDemo = page
+    .locator(".maturity-group")
+    .filter({ hasText: "Linux host package & reboot (M3)" });
+  await expect(labDemo.getByRole("heading", { name: "LAB DEMONSTRATED" })).toBeVisible();
+  await expect(labDemo).toContainText("2026-12-03");
+  await expect(labDemo).toContainText("0/22 accepted");
+  await expect(labDemo).toContainText("NOT COMPLETE");
+
+  const gke = page.locator(".maturity-group").filter({ hasText: "GKE node-pool upgrades" });
+  await expect(gke.getByRole("heading", { name: "QUALIFICATION PENDING" })).toBeVisible();
+  await expect(gke).toContainText("disabled-by-default gate");
+  await expect(gke).toContainText("pending until Debian 13 and genuine RHEL 9.8+");
+  await expect(gke).toContainText(
+    "ValidateOnly/drain checks do not perform a node-pool version upgrade",
+  );
+  await expect(gke.locator(".maturity-state")).toHaveCSS("color", "rgb(216, 182, 83)");
 });
 
 test("key public pages have no critical or serious axe violations", async ({ page }) => {
@@ -673,6 +699,7 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
 
 test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", async ({ page }) => {
   test.setTimeout(60000);
+  const hasCoarsePointer = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
   for (const width of [1440, 1280, 768, 390, 375]) {
     await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
     await page.goto("/");
@@ -689,10 +716,16 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       "/product-tour",
     );
     await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
-    if (width >= 768) {
+    if (width >= 768 || !hasCoarsePointer) {
       await expect(
         page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
       ).toBeVisible();
+      await expect(
+        page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", {
+          name: "Platform",
+          exact: true,
+        }),
+      ).toHaveAttribute("href", "/platform");
     } else {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
     }
@@ -700,9 +733,10 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       "href",
       "/editions#enterprise",
     );
-    await expect(
-      page.getByRole("link", { name: /Discover How KORDEX Works/ }).first(),
-    ).toHaveAttribute("href", "/how-it-works");
+    await expect(page.getByRole("link", { name: "How it works" }).first()).toHaveAttribute(
+      "href",
+      "/how-it-works",
+    );
     await expect(page.locator(".home-docs-link").last()).toHaveAttribute("href", "/docs");
     await expect(page.locator(".kordex-hub-visual")).toBeVisible();
     await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toBeVisible();
@@ -745,10 +779,18 @@ test("Enterprise evaluation links appear in the header and approved page context
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Open navigation menu" }).click();
-  await expect(
-    page.locator(".mobile-nav-ctas").getByRole("link", { name: /Request evaluation/i }),
-  ).toBeVisible();
+  const hasCoarsePointer = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
+  if (hasCoarsePointer) {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await expect(
+      page.locator(".mobile-nav-ctas").getByRole("link", { name: /Request evaluation/i }),
+    ).toBeVisible();
+  } else {
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+    await expect(
+      page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
+    ).toBeVisible();
+  }
 
   await page.goto("/editions");
   const enterprise = page.locator("#enterprise");
@@ -756,8 +798,8 @@ test("Enterprise evaluation links appear in the header and approved page context
     enterprise.getByRole("link", { name: "Request Enterprise Evaluation" }),
   ).toHaveAttribute("href", "/contact");
   await expect(
-    page.locator("#community").getByRole("link", { name: /Browse the Community repository/ }),
-  ).toBeVisible();
+    page.locator("#community").getByRole("link", { name: "Browse Community repository" }),
+  ).toHaveAttribute("href", "https://github.com/kevin-phan-25/kordex");
 
   await page.goto("/contact");
   const category = page.getByLabel("Inquiry category");

@@ -10,41 +10,70 @@ export const metadata = {
   openGraph: { url: "/roadmap" },
 };
 
-const icons = { IMPLEMENTED: Check, "IN QUALIFICATION": Clock3, PLANNED: Compass };
+const icons = {
+  IMPLEMENTED: Check,
+  "LAB DEMONSTRATED": Check,
+  "IN QUALIFICATION": Clock3,
+  "QUALIFICATION PENDING": Clock3,
+  PLANNED: Compass,
+};
+const groups = [
+  "IMPLEMENTED",
+  "LAB DEMONSTRATED",
+  "IN QUALIFICATION",
+  "QUALIFICATION PENDING",
+  "PLANNED",
+] as const;
+const groupClass = {
+  IMPLEMENTED: "implemented",
+  "LAB DEMONSTRATED": "in-qualification",
+  "IN QUALIFICATION": "in-qualification",
+  "QUALIFICATION PENDING": "in-qualification",
+  PLANNED: "planned",
+};
+const groupType = {
+  IMPLEMENTED: "implemented",
+  "LAB DEMONSTRATED": "lab-demonstrated",
+  "IN QUALIFICATION": "in-qualification",
+  "QUALIFICATION PENDING": "qualification-pending",
+  PLANNED: "planned",
+};
+const groupDescription = {
+  IMPLEMENTED: "Available in source with documented operational boundaries.",
+  "LAB DEMONSTRATED":
+    "A bounded lab demonstration is evidence of that scenario only; it does not accept qualification rows.",
+  "IN QUALIFICATION": "Code exists; real-infrastructure qualification evidence is still open.",
+  "QUALIFICATION PENDING":
+    "Implemented capabilities await their stated prerequisite evidence before qualification begins.",
+  PLANNED: "Future direction without a published release date.",
+};
 
 export default function RoadmapPage() {
-  const groups = ["IMPLEMENTED", "IN QUALIFICATION", "PLANNED"] as const;
   return (
     <>
       <PageHero
         eyebrow="ROADMAP & MATURITY"
         title="Clear status. No implied delivery dates."
-        description="The single canonical record of what is implemented, what is in M3 qualification, and what comes next."
+        description="A reviewed record of implemented capabilities, bounded demonstrations, qualification status, and planned work."
       />
       <section className="section-pad">
         <div className="shell">
           <SectionHeading
             eyebrow="CAPABILITY MATRIX"
-            title="Implemented vs. in qualification."
+            title="Implementation, demonstrations, and qualification are distinct."
             description="Execution gates stay off until required real-host evidence is accepted."
           />
           {groups.map((group) => {
             const Icon = icons[group];
             return (
-              <section className="maturity-group" key={group}>
-                <div className={`maturity-heading ${group.toLowerCase().replaceAll(" ", "-")}`}>
+              <section className={`maturity-group maturity-group-${groupType[group]}`} key={group}>
+                <div className={`maturity-heading ${groupClass[group]}`}>
                   <span>
                     <Icon size={16} />
                   </span>
                   <div>
                     <h2>{group}</h2>
-                    <p>
-                      {group === "IMPLEMENTED"
-                        ? "Available in source with documented operational boundaries."
-                        : group === "IN QUALIFICATION"
-                          ? "Code exists; real-infrastructure qualification evidence is still open."
-                          : "Future direction without a published release date."}
-                    </p>
+                    <p>{groupDescription[group]}</p>
                   </div>
                   <span className="maturity-count">
                     {maturityItems

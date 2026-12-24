@@ -45,7 +45,7 @@ const docs: Doc[] = [
       },
       {
         title: "Current qualification",
-        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. M3 host qualification requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release verified when the lab is provisioned, plus 11 on genuine RHEL 9.8 or later. All 22 rows remain NOT RUN, 0/22 are accepted, and M3 is NOT COMPLETE. Ubuntu is supplemental only; GKE node-pool upgrades remain separately gated and unqualified.",
+        body: "Inventory, signed approval-driven campaigns, and constrained stateless-worker drain/recovery are implemented. One disposable Debian 13 package/reboot/recovery lab demonstration completed on 2026-12-03; it is not workload-drain or zero-downtime evidence and accepts no M3 rows. M3 remains NOT COMPLETE with 0/22 accepted and all 22 canonical rows NOT RUN. Ubuntu is supplemental only. GKE node-pool version upgrades are implemented behind a disabled gate, not production-qualified, and qualification is pending until M3 evidence is accepted. GKE ValidateOnly/drain checks are separate and do not upgrade a node pool.",
       },
     ],
   },
