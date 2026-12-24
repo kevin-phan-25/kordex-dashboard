@@ -49,8 +49,8 @@ export default function PlatformPage() {
             <h2>Clear capability boundaries.</h2>
             <p>
               Fleet inventory, signed campaigns, and constrained worker drain/recovery are
-              implemented. Host package and provider upgrade paths remain opt-in and not
-              production-qualified while M3 is NOT COMPLETE.
+              implemented. Upgrade execution remains disabled by default and is not
+              production-qualified.
             </p>
             <Link className="text-link" href="/roadmap">
               View maturity record
@@ -65,9 +65,20 @@ export default function PlatformPage() {
             <p>Inventory · workloads · signed campaigns · PDB-safe worker drain</p>
             <div>
               <span className="status-pip amber" />
-              IN QUALIFICATION
+              LAB DEMONSTRATED · NOT QUALIFIED
             </div>
-            <p>Host package/reboot (M3) · GKE node-pool upgrades</p>
+            <p>
+              One Debian 13 package/reboot/recovery lab demo; M3 remains NOT COMPLETE with 0/22 rows
+              accepted.
+            </p>
+            <div>
+              <span className="status-pip amber" />
+              GKE QUALIFICATION PENDING
+            </div>
+            <p>
+              Provider node-pool version upgrades are implemented but disabled by default; their
+              qualification follows M3.
+            </p>
             <div>
               <span className="status-pip gray" />
               PLANNED

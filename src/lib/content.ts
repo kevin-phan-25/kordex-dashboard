@@ -233,8 +233,7 @@ export const solutionPages: DetailPage[] = [
     slug: "private-infrastructure",
     title: "Coordinate maintenance inside your own network.",
     eyebrow: "PRIVATE INFRASTRUCTURE",
-    description:
-      "For private cloud, on-premises, restricted-egress, and air-gapped environments.",
+    description: "For private cloud, on-premises, restricted-egress, and air-gapped environments.",
     summary:
       "Self-hosted hub-and-spoke architecture with outbound-only agent connections and signed offline bundle tooling.",
     audience: "Private cloud, hybrid, restricted-egress, and on-premises teams",
@@ -316,20 +315,19 @@ export const maturityItems = [
   {
     status: "IMPLEMENTED",
     title: "Agent request identity",
-    detail:
-      "Single-use 10-minute enrollment tokens and Ed25519-signed agent requests over HTTPS.",
+    detail: "Single-use 10-minute enrollment tokens and Ed25519-signed agent requests over HTTPS.",
   },
   {
-    status: "IN QUALIFICATION",
+    status: "LAB DEMONSTRATED",
     title: "Linux host package & reboot (M3)",
     detail:
-      "Opt-in and disabled by default. M3 requires 11 real-host scenarios on Debian 13 Trixie at the current stable point release and 11 on genuine RHEL 9.8 or later. All 22 canonical rows remain NOT RUN (0/22 accepted) and M3 is NOT COMPLETE; Ubuntu is supplemental only. Tooling implementation is not real-host qualification.",
+      "One disposable Debian 13 package, reboot, and recovery lab demonstration completed on 2026-12-03. It is not workload-drain or zero-downtime evidence and accepts no M3 rows: M3 is NOT COMPLETE, with 0/22 accepted and all 22 canonical rows NOT RUN. Host execution remains disabled; Ubuntu is supplemental only.",
   },
   {
-    status: "IN QUALIFICATION",
+    status: "QUALIFICATION PENDING",
     title: "GKE node-pool upgrades",
     detail:
-      "Separately gated and not production-qualified; deferred until Debian 13 and genuine RHEL 9.8+ M3 evidence is accepted.",
+      "Implemented behind a disabled-by-default gate, but not production-qualified; provider-upgrade qualification is pending until Debian 13 and genuine RHEL 9.8+ M3 evidence is accepted. GKE ValidateOnly/drain checks do not perform a node-pool version upgrade.",
   },
   {
     status: "IN QUALIFICATION",

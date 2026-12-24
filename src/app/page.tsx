@@ -107,9 +107,7 @@ export default function HomePage() {
           <div className="home-section-heading">
             <span className="section-kicker">CONSOLE PREVIEW</span>
             <h2 id="home-console-preview-title">Review every campaign before it hits a node.</h2>
-            <p>
-              Cluster readiness, workload blockers, approvals, and recovery state in one place.
-            </p>
+            <p>Cluster readiness, workload blockers, approvals, and recovery state in one place.</p>
           </div>
           <ProductScreenshotFrame />
         </div>
@@ -153,13 +151,16 @@ export default function HomePage() {
           </div>
           <div className="home-edition-cards">
             <article id="community" className="home-edition-card community">
-              <span>COMMUNITY · RELEASE CANDIDATE PREP</span>
+              <span>COMMUNITY · RELEASE CANDIDATE IN PREPARATION</span>
               <h3>Explore Community</h3>
               <p>
                 Self-hosted fleet visibility, workload diagnostics, signed campaigns, and PDB-safe
                 worker drains.
               </p>
-              <small>RC2 artifacts are not available to download yet.</small>
+              <small>
+                The current release candidate is being prepared; no verified download is published
+                yet.
+              </small>
               <a href={communityGettingStartedUrl}>
                 Early-adopter testing guide <ArrowUpRight size={15} />
               </a>
