@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
 import { platformPages, solutionPages } from "@/lib/content";
+import { docs } from "@/lib/docs";
 
 const fixedRoutes = [
   "",
@@ -22,6 +23,7 @@ const fixedRoutes = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...fixedRoutes,
+    ...docs.slice(1).map(({ id }) => `/docs/${id}`),
     ...platformPages.map(({ slug }) => `/platform/${slug}`),
     ...solutionPages.map(({ slug }) => `/solutions/${slug}`),
   ];

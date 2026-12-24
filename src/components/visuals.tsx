@@ -329,6 +329,7 @@ const architectureComponents = [
     title: "Kordex console",
     icon: Layers3,
     boundary: "User and browser boundary",
+    maturity: "Implemented component · identity provider setup varies",
     description:
       "A server-rendered web dashboard uses OIDC authentication and organization-scoped API access. It holds no Kubernetes credentials; session tokens stay in an encrypted, HTTP-only cookie.",
     flow: "User session → same-origin dashboard API proxy",
@@ -339,8 +340,9 @@ const architectureComponents = [
     title: "Management plane",
     icon: Database,
     boundary: "Control plane and persistent state",
+    maturity: "Implemented mechanisms · release status is separate",
     description:
-      "The API verifies user identity and organization membership. PostgreSQL stores inventory, campaigns, approvals, scheduler reservations, operation state, and audit records.",
+      "The management API verifies user identity and organization membership. PostgreSQL stores inventory, campaign plans, approvals, reservations, operation state, and audit records; signed operation delivery is a separate machine-identity path.",
     flow: "API ↔ PostgreSQL · scheduler coordinates durable work",
     link: "/platform/orchestration",
   },
@@ -349,6 +351,7 @@ const architectureComponents = [
     title: "Communication layer",
     icon: Fingerprint,
     boundary: "Authenticated service-to-service requests",
+    maturity: "Implemented agent identity · transport paths remain distinct",
     description:
       "Agents report outbound using enrolled Ed25519 request signatures over HTTPS. The hub delivers signed operations through a durable inbox; optional client-certificate relay modes have separate configuration and trust boundaries.",
     flow: "Agent → API reports · API → durable inbox → agent/operator",
@@ -359,6 +362,7 @@ const architectureComponents = [
     title: "Execution layer",
     icon: ShieldCheck,
     boundary: "Customer cluster and local policy",
+    maturity: "Local safety implemented · broader upgrade gates disabled",
     description:
       "The Kubernetes operator reconciles maintenance resources and owns the local disruption veto and recovery checks. Fixed Ansible execution paths and provider adapters are separately gated.",
     flow: "Operator → Kubernetes API · allowlisted execution paths",
@@ -369,6 +373,7 @@ const architectureComponents = [
     title: "Customer infrastructure",
     icon: Boxes,
     boundary: "Customer-controlled environment",
+    maturity: "Customer-controlled · compatibility does not mean qualification",
     description:
       "Kubernetes clusters and reported Linux nodes remain in customer-controlled environments. Compatibility discovery is advisory and does not establish upgrade qualification.",
     flow: "Inventory and operation evidence return through the agent",
@@ -477,6 +482,7 @@ export function ArchitectureDiagram() {
           <SelectedIcon size={19} />
         </div>
         <h3>{selected.title}</h3>
+        <span className="architecture-maturity">{selected.maturity}</span>
         <span className="trust-boundary">
           <LockKeyhole size={12} />
           {selected.boundary}

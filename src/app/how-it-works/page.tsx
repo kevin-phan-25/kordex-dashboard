@@ -19,15 +19,21 @@ const steps = [
   },
   {
     icon: ShieldCheck,
-    title: "Govern",
-    body: "Select explicit targets, bind current local policy, and collect independent approval.",
-    detail: "Approvers are separate from campaign creators and starters.",
+    title: "Plan & approve",
+    body: "Review explicit targets, current policy, and operation limits before a separate actor approves.",
+    detail: "The management API enforces roles and approval separation.",
   },
   {
     icon: Workflow,
-    title: "Execute & verify",
-    body: "The in-cluster operator checks live disruption budgets, runs or holds the work, and reports recovery.",
-    detail: "Central approval can never bypass a local operator veto.",
+    title: "Execute locally",
+    body: "The hub delivers signed work while the in-cluster operator checks live disruption conditions.",
+    detail: "The operator can hold work even after central approval.",
+  },
+  {
+    icon: Check,
+    title: "Verify recovery",
+    body: "Follow operation checkpoints and review node and workload recovery observations.",
+    detail: "Blocked or unknown outcomes remain visible until uncertainty is resolved.",
   },
 ];
 
@@ -46,13 +52,16 @@ export default function HowItWorksPage() {
             <Link className="button button-secondary" href="/docs">
               Read documentation
             </Link>
+            <Link className="button button-secondary" href="/product-tour">
+              Explore sample tour <ArrowRight size={15} />
+            </Link>
           </>
         }
       />
 
       <section className="section-pad how-it-works-section">
         <div className="shell">
-          <SectionHeading eyebrow="THREE STEPS" title="Discover. Govern. Execute & verify." />
+          <SectionHeading eyebrow="FOUR STAGES" title="Discover. Approve. Execute. Verify." />
           <ol className="how-it-works-steps">
             {steps.map(({ icon: Icon, title, body, detail }) => (
               <li key={title}>
@@ -79,12 +88,12 @@ export default function HowItWorksPage() {
             </p>
           </div>
           <div className="how-it-works-local-flow" aria-label="Local safety decision flow">
-            <span>Signed request</span>
+            <span>Approved signed work</span>
             <ArrowRight size={16} aria-hidden="true" />
             <span>Local operator check</span>
             <ArrowRight size={16} aria-hidden="true" />
             <span className="how-it-works-decision">
-              <Check size={14} aria-hidden="true" /> Proceed or veto
+              <Check size={14} aria-hidden="true" /> Proceed or hold
             </span>
           </div>
         </div>
@@ -101,6 +110,12 @@ export default function HowItWorksPage() {
           </Link>
           <Link className="text-link" href="/roadmap">
             Roadmap &amp; maturity <ArrowRight size={15} />
+          </Link>
+          <Link className="text-link" href="/docs/maintenance-workflow">
+            Maintenance workflow reference <ArrowRight size={15} />
+          </Link>
+          <Link className="text-link" href="/product-tour">
+            View the fictional product tour <ArrowRight size={15} />
           </Link>
         </div>
       </section>
