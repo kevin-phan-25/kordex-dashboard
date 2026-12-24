@@ -195,63 +195,41 @@ test("editions explain the shared safety rule and proposed commercial boundary",
 
 test("desktop and mobile navigation expose working links", async ({ page }, testInfo) => {
   await page.goto("/");
-  if (testInfo.project.name === "mobile") {
+  if (testInfo.project.name !== "desktop") {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(mobileNav).toBeVisible();
-    await mobileNav.getByRole("link", { name: "Platform", exact: true }).click();
+    await mobileNav.locator('[data-nav-group="Product"] summary').click();
+    await mobileNav.getByRole("link", { name: "Platform overview" }).click();
     await expect(page).toHaveURL(/\/platform$/);
   } else {
-    await expect(
-      page
-        .getByRole("navigation", { name: "Main navigation" })
-        .getByRole("link", { name: "Platform", exact: true }),
-    ).toBeVisible();
-    await page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Platform", exact: true })
-      .click();
+    const mainNav = page.getByRole("navigation", { name: "Main navigation" });
+    await mainNav.locator('[data-nav-group="Product"] summary').click();
+    await mainNav.getByRole("link", { name: "Platform overview" }).click();
     await expect(page).toHaveURL(/\/platform$/);
     await expect(page.locator("main h1")).toContainText("maintenance");
   }
 });
 
-test("desktop navigation stays available above 767px and mobile navigation starts below it", async ({
+test("navigation stays clear and reachable across desktop, tablet, and mobile widths", async ({
   page,
-}, testInfo) => {
+}) => {
   test.setTimeout(90000);
   await page.goto("/");
-  const desktopDestinations = [
-    ["Platform", "/platform"],
-    ["Solutions", "/solutions"],
-    ["How It Works", "/how-it-works"],
-    ["Security", "/security"],
-    ["Deploy", "/deploy"],
-    ["Editions", "/editions"],
-    ["Docs", "/docs"],
-  ];
-  const mobileDestinations = [
-    ["Home", "/"],
-    ["Platform", "/platform"],
-    ["Solutions", "/solutions"],
-    ["How it works", "/how-it-works"],
-    ["Architecture", "/architecture"],
-    ["Security", "/security"],
-    ["Deploy", "/deploy"],
-    ["Editions", "/editions"],
-    ["Product Tour", "/product-tour"],
-    ["Documentation", "/docs"],
-    ["Roadmap", "/roadmap"],
-    ["About", "/about"],
-    ["Contact", "/contact"],
+  const navigationGroups = ["Product", "Solutions", "Editions", "Resources"];
+  const mobileGroupDestinations = [
+    ["Product", ["Platform overview", "Fleet management", "Product tour"]],
+    ["Solutions", ["Solutions overview", "Kubernetes operations"]],
+    ["Editions", ["Edition overview", "Community", "Enterprise"]],
+    ["Resources", ["Documentation", "Deployment", "Security", "Roadmap"]],
   ];
 
   for (const width of [
     1920, 1440, 1366, 1280, 1024, 1023, 980, 900, 800, 768, 767, 430, 390, 375,
   ]) {
     await page.setViewportSize({ width, height: 900 });
-    const desktop = page.locator(".desktop-nav");
-    const mobileToggle = page.locator(".mobile-menu-toggle");
+    const desktop = page.getByRole("navigation", { name: "Main navigation" });
+    const mobileToggle = page.locator('button[aria-controls="mobile-navigation"]');
     const layout = await page.evaluate(() => ({
       document: document.documentElement.scrollWidth,
       viewport: innerWidth,
@@ -262,45 +240,15 @@ test("desktop navigation stays available above 767px and mobile navigation start
       layout.viewport,
     );
 
-    if (testInfo.project.name === "desktop" || width >= 768) {
+    if (width >= 1024) {
       await expect(desktop, `desktop nav visible at ${width}px`).toBeVisible();
-      await expect(mobileToggle, `hamburger omitted on desktop at ${width}px`).toHaveCount(0);
-      await expect(page.locator("#mobile-navigation")).toHaveCount(0);
-      await expect(desktop.locator("details, summary")).toHaveCount(0);
-      await expect(page.locator(".nav-dropdown, .nav-menu")).toHaveCount(0);
-      const desktopLinks = await desktop.locator("a").evaluateAll((links) =>
-        links.map((element) => {
-          const link = element as HTMLAnchorElement;
-          const rect = link.getBoundingClientRect();
-          const hit = document.elementFromPoint(
-            rect.left + rect.width / 2,
-            rect.top + rect.height / 2,
-          );
-          return {
-            label: link.textContent?.trim(),
-            href: link.getAttribute("href"),
-            width: rect.width,
-            height: rect.height,
-            visible: getComputedStyle(link).visibility === "visible",
-            reachable: hit === link || link.contains(hit),
-          };
-        }),
-      );
-      expect(desktopLinks).toHaveLength(desktopDestinations.length);
-      for (const [index, [label, href]] of desktopDestinations.entries()) {
-        const link = desktopLinks[index];
-        expect(link, `${label} has a rendered link at ${width}px`).toMatchObject({
-          label,
-          href,
-          visible: true,
-          reachable: true,
-        });
-        expect(link.width, `${label} has a clickable box at ${width}px`).toBeGreaterThan(0);
-        expect(link.height, `${label} has a clickable box at ${width}px`).toBeGreaterThan(0);
+      await expect(mobileToggle, `hamburger omitted on desktop at ${width}px`).toBeHidden();
+      await expect(desktop.locator("[data-nav-group]")).toHaveCount(4);
+      for (const group of navigationGroups) {
+        await expect(desktop.locator(`[data-nav-group="${group}"] summary`)).toBeVisible();
       }
-      await expect(
-        page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
-      ).toBeVisible();
+      await expect(desktop.getByRole("link", { name: "About", exact: true })).toBeVisible();
+      await expect(desktop.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
       expect(layout.main.y).toBeGreaterThanOrEqual(layout.header.height - 1);
       expect(layout.header.height, `header stays compact at ${width}px`).toBeLessThanOrEqual(136);
       continue;
@@ -312,10 +260,22 @@ test("desktop navigation stays available above 767px and mobile navigation start
     await mobileToggle.click();
     const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
     await expect(mobileNav).toBeVisible();
-    for (const [label, href] of mobileDestinations) {
-      const link = mobileNav.locator(`a[href="${href}"]`).first();
-      await expect(link, `${label} is visible in the mobile menu at ${width}px`).toBeVisible();
+    for (const [group, links] of mobileGroupDestinations) {
+      const detail = mobileNav.locator(`[data-nav-group="${group}"]`);
+      await expect(
+        detail.locator("summary"),
+        `${group} group is available at ${width}px`,
+      ).toBeVisible();
+      await detail.locator("summary").click();
+      for (const label of links) {
+        await expect(
+          detail.getByRole("link", { name: label, exact: true }),
+          `${label} is available under ${group} at ${width}px`,
+        ).toBeVisible();
+      }
     }
+    await expect(mobileNav.getByRole("link", { name: "About", exact: true })).toBeVisible();
+    await expect(mobileNav.getByRole("link", { name: "Contact", exact: true })).toBeVisible();
     const menuBox = await mobileNav.boundingBox();
     expect(menuBox?.height).toBeGreaterThan(0);
     expect((menuBox?.x ?? 0) + (menuBox?.width ?? 0)).toBeLessThanOrEqual(width);
@@ -323,34 +283,42 @@ test("desktop navigation stays available above 767px and mobile navigation start
       headerBottom: document.querySelector(".site-header")!.getBoundingClientRect().bottom,
       mainTop: document.querySelector("main")!.getBoundingClientRect().top,
     }));
-    expect(flow.mainTop, `mobile menu stays in flow at ${width}px`).toBeGreaterThanOrEqual(
+    expect(menuBox!.y, `mobile menu begins below the header at ${width}px`).toBeGreaterThanOrEqual(
       flow.headerBottom - 1,
     );
+    expect(
+      flow.mainTop,
+      `mobile menu overlays without shifting the page at ${width}px`,
+    ).toBeGreaterThanOrEqual(flow.headerBottom - 1);
     await mobileToggle.click();
     await expect(mobileNav).toBeHidden();
   }
 });
 
-test("every desktop link navigates directly at wide and compact widths", async ({
+test("desktop menu links navigate from their section at wide and compact widths", async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop");
   test.setTimeout(120000);
   const destinations = [
-    { label: "Platform", href: "/platform" },
-    { label: "Solutions", href: "/solutions" },
-    { label: "How It Works", href: "/how-it-works" },
-    { label: "Security", href: "/security" },
-    { label: "Deploy", href: "/deploy" },
-    { label: "Editions", href: "/editions" },
-    { label: "Docs", href: "/docs" },
+    { group: "Product", label: "Platform overview", href: "/platform" },
+    { group: "Solutions", label: "Solutions overview", href: "/solutions" },
+    { group: "Product", label: "How it works", href: "/how-it-works" },
+    { group: "Resources", label: "Security", href: "/security" },
+    { group: "Resources", label: "Deployment", href: "/deploy" },
+    { group: "Editions", label: "Edition overview", href: "/editions" },
+    { group: "Resources", label: "Documentation", href: "/docs" },
   ];
 
-  for (const width of [1440, 1024, 768]) {
+  for (const width of [1440, 1280, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     for (const destination of destinations) {
       await page.goto("/");
-      const link = page.locator(`.desktop-nav a[href="${destination.href}"]`);
+      const detail = page
+        .getByRole("navigation", { name: "Main navigation" })
+        .locator(`[data-nav-group="${destination.group}"]`);
+      await detail.locator("summary").click();
+      const link = detail.getByRole("link", { name: destination.label, exact: true });
       await expect(link).toBeVisible();
       await link.click();
       await expect(page).toHaveURL(
@@ -378,6 +346,7 @@ test("mobile navigation groups expand, links close the menu, and history remains
   await expect(nav).toBeVisible();
 
   const docsLink = nav.getByRole("link", { name: "Documentation" });
+  await nav.locator('[data-nav-group="Resources"] summary').click();
   await expect(docsLink).toBeVisible();
   await docsLink.click();
   await expect(page).toHaveURL(/\/docs$/);
@@ -412,11 +381,11 @@ test("mobile navigation groups expand, links close the menu, and history remains
   await aboutLink.scrollIntoViewIfNeeded();
   await expect(aboutLink).toBeInViewport();
 
-  await page.locator(".mobile-menu-toggle").click();
+  await page.locator('button[aria-controls="mobile-navigation"]').click();
   await expect(nav).toBeHidden();
-  await page.locator(".mobile-menu-toggle").click();
+  await page.locator('button[aria-controls="mobile-navigation"]').click();
   await expect(nav).toBeVisible();
-  await page.locator("main").click({ position: { x: 16, y: 16 } });
+  await page.mouse.click(4, 200);
   await expect(nav).toBeHidden();
 });
 
@@ -435,16 +404,40 @@ test("native disclosures preserve desktop and mobile navigation without JavaScri
     name: "Navigation links without JavaScript",
   });
   await expect(mobileNav).toBeVisible();
+  const fallbackHrefs = await mobileNav
+    .locator("a")
+    .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
+  for (const href of [
+    "/platform",
+    "/platform/fleet-management",
+    "/platform/orchestration",
+    "/platform/execution-safety",
+    "/platform/recovery",
+    "/solutions",
+    "/solutions/enterprise",
+    "/solutions/kubernetes",
+    "/solutions/linux",
+    "/solutions/private-infrastructure",
+    "/editions#community",
+    "/editions#enterprise",
+    "/docs",
+    "/deploy",
+    "/security",
+    "/roadmap",
+    "/about",
+    "/contact",
+  ]) {
+    expect(fallbackHrefs, `no-JavaScript navigation includes ${href}`).toContain(href);
+  }
   await mobileNav.getByRole("link", { name: "Fleet management" }).click();
   await expect(page).toHaveURL(/\/platform\/fleet-management$/);
   await expect(page.locator("main h1")).toBeVisible();
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page
-    .getByRole("navigation", { name: "Main navigation" })
-    .getByRole("link", { name: "Platform", exact: true })
-    .click();
+  const desktopNav = page.getByRole("navigation", { name: "Main navigation" });
+  await desktopNav.locator('[data-nav-group="Product"] summary').click();
+  await desktopNav.getByRole("link", { name: "Platform overview" }).click();
   await expect(page).toHaveURL(/\/platform$/);
   await expect(page.locator("main h1")).toBeVisible();
   await context.close();
@@ -454,17 +447,15 @@ test("editions navigation opens the proposed product model on desktop and mobile
   page,
 }, testInfo) => {
   await page.goto("/");
-  if (testInfo.project.name !== "mobile") {
-    await page
-      .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Editions", exact: true })
-      .click();
+  if (testInfo.project.name === "desktop") {
+    const desktopNav = page.getByRole("navigation", { name: "Main navigation" });
+    await desktopNav.locator('[data-nav-group="Editions"] summary').click();
+    await desktopNav.getByRole("link", { name: "Edition overview" }).click();
   } else {
     await page.getByRole("button", { name: "Open navigation menu" }).click();
-    await page
-      .getByRole("navigation", { name: "Mobile navigation" })
-      .getByRole("link", { name: "Editions", exact: true })
-      .click();
+    const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+    await mobileNav.locator('[data-nav-group="Editions"] summary').click();
+    await mobileNav.getByRole("link", { name: "Edition overview" }).click();
   }
   await expect(page).toHaveURL(/\/editions$/);
   await expect(page.locator("main h1")).toContainText("proposed Enterprise direction");
@@ -699,7 +690,6 @@ test("public pages do not overflow at the selected viewport", async ({ page }) =
 
 test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", async ({ page }) => {
   test.setTimeout(60000);
-  const hasCoarsePointer = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
   for (const width of [1440, 1280, 768, 390, 375]) {
     await page.setViewportSize({ width, height: width < 600 ? 812 : 900 });
     await page.goto("/");
@@ -716,16 +706,10 @@ test("homepage fits 1440, laptop, tablet, 390px, and narrow 375px viewports", as
       "/product-tour",
     );
     await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
-    if (width >= 768 || !hasCoarsePointer) {
-      await expect(
-        page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", {
-          name: "Platform",
-          exact: true,
-        }),
-      ).toHaveAttribute("href", "/platform");
+    if (width >= 1024) {
+      const mainNav = page.getByRole("navigation", { name: "Main navigation" });
+      await expect(mainNav.getByRole("link", { name: "Contact" })).toBeVisible();
+      await expect(mainNav.locator('[data-nav-group="Product"] summary')).toBeVisible();
     } else {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
     }
@@ -750,13 +734,15 @@ test("Enterprise evaluation links appear in the header and approved page context
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Request Enterprise Evaluation" })).toHaveCount(1);
   await expect(
-    page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
+    page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Contact" }),
   ).toBeVisible();
   await expect(page.locator(".site-footer").getByRole("heading")).toHaveText([
-    "Platform",
+    "Product",
+    "Solutions",
     "Resources",
-    "Trust",
-    "Company",
+    "Project",
   ]);
   await expect(
     page.locator(".site-footer").getByRole("link", { name: "Enterprise", exact: true }),
@@ -779,18 +765,12 @@ test("Enterprise evaluation links appear in the header and approved page context
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const hasCoarsePointer = await page.evaluate(() => matchMedia("(pointer: coarse)").matches);
-  if (hasCoarsePointer) {
-    await page.getByRole("button", { name: "Open navigation menu" }).click();
-    await expect(
-      page.locator(".mobile-nav-ctas").getByRole("link", { name: /Request evaluation/i }),
-    ).toBeVisible();
-  } else {
-    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
-    await expect(
-      page.locator(".nav-actions").getByRole("link", { name: /Request evaluation/i }),
-    ).toBeVisible();
-  }
+  await page.getByRole("button", { name: "Open navigation menu" }).click();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Mobile navigation" })
+      .getByRole("link", { name: "Contact" }),
+  ).toBeVisible();
 
   await page.goto("/editions");
   const enterprise = page.locator("#enterprise");
@@ -819,10 +799,10 @@ test("mobile navigation Escape restores focus to its trigger", async ({ page }, 
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
-  await page.setViewportSize({ width: 768, height: 900 });
+  await page.setViewportSize({ width: 1024, height: 900 });
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
-  await page.setViewportSize({ width: 767, height: 844 });
+  await page.setViewportSize({ width: 1023, height: 844 });
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeHidden();
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
@@ -846,10 +826,10 @@ test("footer keeps secondary pages and policy routes discoverable", async ({ pag
   await page.goto("/");
   const footer = page.locator(".site-footer");
   await expect(footer.getByRole("heading")).toHaveText([
-    "Platform",
+    "Product",
+    "Solutions",
     "Resources",
-    "Trust",
-    "Company",
+    "Project",
   ]);
   for (const [label, href] of [
     ["Architecture", "/architecture"],
