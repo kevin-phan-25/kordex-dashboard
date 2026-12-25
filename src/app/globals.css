@@ -3018,7 +3018,8 @@ a {
 .form-notice.handoff svg {
   color: var(--accent);
 }
-.form-notice.failed svg {
+.form-notice.http-error svg,
+.form-notice.unknown svg {
   color: var(--warning);
 }
 .contact-draft-link {

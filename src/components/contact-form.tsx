@@ -5,6 +5,7 @@ import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react
 import Link from "next/link";
 import {
   createContactDraft,
+  ContactSubmissionError,
   submitContactRequest,
   type ContactDeliveryConfig,
   type ContactDraftFields,
@@ -17,9 +18,9 @@ export function ContactForm({
   delivery: ContactDeliveryConfig;
   fallbackEmail: string;
 }) {
-  const [state, setState] = useState<"idle" | "sending" | "accepted" | "failed" | "handoff">(
-    "idle",
-  );
+  const [state, setState] = useState<
+    "idle" | "sending" | "accepted" | "http-error" | "unknown" | "handoff"
+  >("idle");
   const [draftUrl, setDraftUrl] = useState<string | null>(null);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,8 +49,9 @@ export function ContactForm({
       await submitContactRequest(delivery.endpoint, fields);
       setState("accepted");
       form.reset();
-    } catch {
-      setState("failed");
+    } catch (error) {
+      setDraftUrl(createContactDraft(fallbackEmail, fields));
+      setState(error instanceof ContactSubmissionError ? error.kind : "unknown");
     }
   }
   return (
@@ -159,15 +161,17 @@ export function ContactForm({
       {state !== "idle" && state !== "sending" && (
         <div
           className={`form-notice ${state}`}
-          role={state === "failed" ? "alert" : "status"}
-          aria-live={state === "failed" ? "assertive" : "polite"}
+          role={state === "http-error" || state === "unknown" ? "alert" : "status"}
+          aria-live={state === "http-error" || state === "unknown" ? "assertive" : "polite"}
         >
           {state === "accepted" ? <CircleCheck size={17} /> : <CircleAlert size={17} />}
           <span>
             {state === "accepted" &&
               "The configured contact service accepted your inquiry. This does not confirm email delivery or a reply."}
-            {state === "failed" &&
-              "The configured contact service did not accept your inquiry. Please try again later or use the direct email option."}
+            {state === "http-error" &&
+              "The contact service returned an error response and did not confirm acceptance. Processing may have occurred. If you email the project, mention this web-form attempt."}
+            {state === "unknown" &&
+              "We could not determine whether the contact service accepted your inquiry. It may have received the request before the connection failed. If you email the project, mention this web-form attempt."}
             {state === "handoff" &&
               "This website has not sent your inquiry. Open the prepared email and send it from your email app."}
           </span>

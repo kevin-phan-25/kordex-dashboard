@@ -9,6 +9,7 @@ import {
   reviewedCoreSource,
 } from "../src/lib/product-evidence.ts";
 import {
+  ContactSubmissionError,
   contactEmail,
   createContactDraft,
   resolveContactDeliveryConfig,
@@ -278,7 +279,7 @@ test("contact delivery config rejects unsafe public endpoints and prepares an ex
   assert.ok(draft.includes("signed%20campaigns%20%26%20local%20vetoes"));
 });
 
-test("contact submission reports only provider acceptance and rejects unsuccessful responses", async () => {
+test("contact submission preserves safeguards and distinguishes HTTP errors from transport uncertainty", async () => {
   const fields = {
     name: "Sample Person",
     email: "sample@example.test",
@@ -306,13 +307,13 @@ test("contact submission reports only provider acceptance and rejects unsuccessf
       fields,
       async () => new Response(null, { status: 503 }),
     ),
-    /did not accept the request/,
+    (error) => error instanceof ContactSubmissionError && error.kind === "http-error",
   );
   await assert.rejects(
     submitContactRequest("https://contact.example.test/submit", fields, async () => {
       throw new TypeError("Network request failed");
     }),
-    /Network request failed/,
+    (error) => error instanceof ContactSubmissionError && error.kind === "unknown",
   );
 });
 

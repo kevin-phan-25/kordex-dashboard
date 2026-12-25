@@ -47,6 +47,22 @@ export type ContactDraftFields = {
   message: string;
 };
 
+export type ContactSubmissionFailureKind = "http-error" | "unknown";
+
+export class ContactSubmissionError extends Error {
+  readonly kind: ContactSubmissionFailureKind;
+
+  constructor(kind: ContactSubmissionFailureKind) {
+    super(
+      kind === "http-error"
+        ? "The contact service returned an error response."
+        : "The contact service outcome could not be determined.",
+    );
+    this.name = "ContactSubmissionError";
+    this.kind = kind;
+  }
+}
+
 export function createContactDraft(email: string, fields: ContactDraftFields): string {
   const subject = `KORDEX ${fields.inquiry} request`;
   const body = [
@@ -68,12 +84,17 @@ export async function submitContactRequest(
   fields: ContactDraftFields,
   fetcher: typeof fetch = fetch,
 ): Promise<void> {
-  const response = await fetcher(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(fields),
-    credentials: "omit",
-    redirect: "error",
-  });
-  if (!response.ok) throw new Error("The contact service did not accept the request.");
+  let response: Response;
+  try {
+    response = await fetcher(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(fields),
+      credentials: "omit",
+      redirect: "error",
+    });
+  } catch {
+    throw new ContactSubmissionError("unknown");
+  }
+  if (!response.ok) throw new ContactSubmissionError("http-error");
 }

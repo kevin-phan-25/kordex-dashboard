@@ -48,7 +48,19 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Build contact-service browser test site
+        env:
+          NEXT_PUBLIC_CONTACT_ENDPOINT: https://contact.example.test/submit
+        run: npm run build
+
+      - name: Test contact-service outcomes in the browser
+        env:
+          CONTACT_SERVICE_E2E: "1"
+        run: npx playwright test --grep "configured contact endpoint"
+
       - name: Build production site
+        env:
+          NEXT_PUBLIC_CONTACT_ENDPOINT: ""
         run: npm run build
 
       - name: Run browser and axe tests

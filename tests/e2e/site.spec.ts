@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page, type Route } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const routes = [
@@ -28,6 +28,58 @@ const routes = [
   "/deploy",
   "/how-it-works",
 ];
+
+const contactEndpoint = "https://contact.example.test/submit";
+const contactCorsHeaders = {
+  "access-control-allow-origin": "http://127.0.0.1:3100",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "accept,content-type",
+};
+
+async function mockContactEndpoint(page: Page, handlePost: (route: Route) => Promise<void>) {
+  let postCount = 0;
+  await page.route(contactEndpoint, async (route) => {
+    if (route.request().method() === "OPTIONS") {
+      await route.fulfill({ status: 204, headers: contactCorsHeaders });
+      return;
+    }
+    postCount += 1;
+    await handlePost(route);
+  });
+  return () => postCount;
+}
+
+async function fillContactInquiry(page: Page) {
+  await page.getByLabel("Name").fill("Sample Person");
+  await page.getByLabel("Work email").fill("sample@example.test");
+  await page.getByLabel("Organization Optional").fill("Example Org");
+  await page.getByLabel("Role Optional").selectOption({ label: "Security" });
+  await page
+    .getByLabel("Approximate infrastructure size Optional")
+    .selectOption({ label: "Not sure / prefer to discuss" });
+  await page
+    .getByLabel("Deployment environment Optional")
+    .selectOption({ label: "Restricted network" });
+  await page.getByLabel("Inquiry category").selectOption("Technical questions");
+  await page.getByLabel("Message Optional").fill("Question about local approval and safety.");
+}
+
+async function expectContactInquiryPreserved(page: Page) {
+  await expect(page.getByLabel("Name")).toHaveValue("Sample Person");
+  await expect(page.getByLabel("Work email")).toHaveValue("sample@example.test");
+  await expect(page.getByLabel("Organization Optional")).toHaveValue("Example Org");
+  await expect(page.getByLabel("Role Optional")).toHaveValue("Security");
+  await expect(page.getByLabel("Approximate infrastructure size Optional")).toHaveValue(
+    "Not sure / prefer to discuss",
+  );
+  await expect(page.getByLabel("Deployment environment Optional")).toHaveValue(
+    "Restricted network",
+  );
+  await expect(page.getByLabel("Inquiry category")).toHaveValue("Technical questions");
+  await expect(page.getByLabel("Message Optional")).toHaveValue(
+    "Question about local approval and safety.",
+  );
+}
 
 test("all public routes render meaningful page content", async ({ page }) => {
   test.setTimeout(120000);
@@ -684,6 +736,110 @@ test("email fallback prepares a draft without claiming delivery or sending a req
   expect(href).toContain("sample%40example.test");
   expect(href).toContain("Question%20about%20local%20approval%20and%20safety.");
   expect(postRequests).toEqual([]);
+});
+
+test("configured contact endpoint reports service acceptance without claiming email delivery", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.CONTACT_SERVICE_E2E !== "1",
+    "requires a build with the test contact endpoint configured",
+  );
+  let submittedBody: Record<string, string> | undefined;
+  const postCount = await mockContactEndpoint(page, async (route) => {
+    submittedBody = route.request().postDataJSON() as Record<string, string>;
+    await route.fulfill({
+      status: 202,
+      headers: { ...contactCorsHeaders, "content-type": "application/json" },
+      body: "{}",
+    });
+  });
+
+  await page.goto("/contact");
+  await expect(page.getByRole("button", { name: "Send inquiry" })).toBeVisible();
+  await fillContactInquiry(page);
+  await page.getByRole("button", { name: "Send inquiry" }).click();
+
+  await expect(page.getByRole("status")).toContainText(
+    "The configured contact service accepted your inquiry.",
+  );
+  await expect(page.getByRole("status")).toContainText(
+    "does not confirm email delivery or a reply",
+  );
+  await expect(page.getByRole("link", { name: "Open prepared email" })).toHaveCount(0);
+  await expect(page.getByLabel("Name")).toHaveValue("");
+  expect(postCount()).toBe(1);
+  expect(submittedBody).toMatchObject({
+    name: "Sample Person",
+    email: "sample@example.test",
+    organization: "Example Org",
+    inquiry: "Technical questions",
+    message: "Question about local approval and safety.",
+  });
+});
+
+test("configured contact endpoint HTTP errors preserve values and offer email without claiming rejection", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.CONTACT_SERVICE_E2E !== "1",
+    "requires a build with the test contact endpoint configured",
+  );
+  const postCount = await mockContactEndpoint(page, async (route) => {
+    await route.fulfill({
+      status: 503,
+      headers: { ...contactCorsHeaders, "content-type": "application/json" },
+      body: "{}",
+    });
+  });
+
+  await page.goto("/contact");
+  await fillContactInquiry(page);
+  await page.getByRole("button", { name: "Send inquiry" }).click();
+
+  const errorNotice = page.locator(".contact-form").getByRole("alert");
+  await expect(errorNotice).toContainText(
+    "returned an error response and did not confirm acceptance",
+  );
+  await expect(errorNotice).toContainText("Processing may have occurred");
+  await expect(errorNotice).not.toContainText("did not accept your inquiry");
+  await expectContactInquiryPreserved(page);
+  const preparedEmail = page.getByRole("link", { name: "Open prepared email" });
+  await expect(preparedEmail).toHaveAttribute(
+    "href",
+    /^mailto:kordex\.fleet\.platform@gmail\.com\?/,
+  );
+  await expect(preparedEmail).toHaveAttribute("href", /sample%40example\.test/);
+  expect(postCount()).toBe(1);
+});
+
+test("configured contact endpoint network errors preserve values and report unknown outcome", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.CONTACT_SERVICE_E2E !== "1",
+    "requires a build with the test contact endpoint configured",
+  );
+  const postCount = await mockContactEndpoint(page, async (route) => {
+    await route.abort("failed");
+  });
+
+  await page.goto("/contact");
+  await fillContactInquiry(page);
+  await page.getByRole("button", { name: "Send inquiry" }).click();
+
+  const errorNotice = page.locator(".contact-form").getByRole("alert");
+  await expect(errorNotice).toContainText(
+    "could not determine whether the contact service accepted",
+  );
+  await expect(errorNotice).toContainText(
+    "may have received the request before the connection failed",
+  );
+  await expect(errorNotice).not.toContainText("did not accept your inquiry");
+  await expectContactInquiryPreserved(page);
+  const preparedEmail = page.getByRole("link", { name: "Open prepared email" });
+  await expect(preparedEmail).toHaveAttribute("href", /sample%40example\.test/);
+  expect(postCount()).toBe(1);
 });
 
 test("security and deployment pages distinguish implemented controls from qualification", async ({
