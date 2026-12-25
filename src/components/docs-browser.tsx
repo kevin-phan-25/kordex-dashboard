@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ExternalLink, Shield } from "lucide-react";
 import { docCategories, docs, type Doc } from "@/lib/docs";
 import { docsReviewedOn, documentationState } from "@/lib/docs-maturity";
+import { currentCoreDocumentationUrl, reviewedCoreSource } from "@/lib/product-evidence";
 import { DocsNavigation, type DocumentationNavigationItem } from "./docs-navigation";
 import { DocsSourceReference } from "./docs-source-reference";
 
-const sourceRoot = "https://github.com/kevin-phan-25/kordex/blob/main/";
 const commonSearchTerms = new Set([
   "about",
   "after",
@@ -94,9 +94,16 @@ export function DocsBrowser({ doc }: { doc: Doc }) {
             <p>{state.detail}</p>
           </aside>
           <p className="docs-source-context">
-            Summary reviewed {docsReviewedOn}. KORDEX does not assign a product release version on
-            this page. The linked core document is the reference for implementation detail and can
-            change independently.
+            Summary reviewed {docsReviewedOn} against core revision{" "}
+            <a
+              href={`https://github.com/kevin-phan-25/kordex/commit/${reviewedCoreSource.revision}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {reviewedCoreSource.revision.slice(0, 12)}
+            </a>
+            . The linked core document follows current <code>main</code> and may change separately.
+            KORDEX does not assign a product release version on this page.
           </p>
           <div className="docs-article-content">
             {doc.sections.map((section, index) => (
@@ -113,7 +120,7 @@ export function DocsBrowser({ doc }: { doc: Doc }) {
           <DocsSourceReference path={doc.source} />
           <a
             className="docs-source-link"
-            href={`${sourceRoot}${doc.source}`}
+            href={currentCoreDocumentationUrl(doc.source)}
             target="_blank"
             rel="noreferrer"
           >

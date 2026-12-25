@@ -1,55 +1,74 @@
+import Link from "next/link";
 import { PageHero } from "@/components/marketing";
+import { PolicyNavigation } from "@/components/policy-navigation";
 
 export const metadata = {
   title: "Terms",
-  description:
-    "Scope and limitations of this Kordex Fleet Platform website and sample product tour.",
+  description: "Scope and limitations of the public KORDEX website and its fictional product tour.",
   alternates: { canonical: "/terms" },
   openGraph: { url: "/terms" },
 };
+
+const sections = [
+  { href: "#website-information", label: "Website information" },
+  { href: "#sample-tour", label: "Sample product tour" },
+  { href: "#operations", label: "Operational boundaries" },
+  { href: "#product-terms", label: "Product terms" },
+];
+
 export default function TermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="TERMS"
-        title="Website and demonstration scope."
-        description="These notes describe the public website and sample tour. They are not a product subscription, service-level, or customer deployment agreement."
+        eyebrow="TERMS AND SCOPE"
+        title="Website information and demonstration limits."
+        description="This page describes the public KORDEX website. It is not a product subscription, customer deployment, support, or service-level agreement."
       />
-      <article className="shell policy-content">
-        <div className="policy-updated">Website scope · reviewed November 2026</div>
-        <section>
-          <h2>Public information</h2>
-          <p>
-            Website content describes the Kordex Fleet Platform implementation based on available
-            project documentation. Capability status and qualification can change as the product
-            evolves; consult the current documentation and qualification record before making
-            deployment decisions.
-          </p>
-        </section>
-        <section>
-          <h2>Sample demonstration</h2>
-          <p>
-            The interactive tour is a simulated, browser-only experience using fictional
-            organization, cluster, node, and campaign data. It does not operate infrastructure,
-            create a real approval, or represent evidence from a customer system.
-          </p>
-        </section>
-        <section>
-          <h2>No operational authorization</h2>
-          <p>
-            Website content and the sample tour do not authorize a production operation. Real Kordex
-            deployments enforce authentication, organization authorization, signed operation
-            controls, and local safety boundaries as configured in the product.
-          </p>
-        </section>
-        <section>
-          <h2>Customer agreements</h2>
-          <p>
-            Use the applicable written customer agreement and deployment documentation for any
-            product use. This website page does not establish service availability, security
-            certification, support coverage, or production qualification.
-          </p>
-        </section>
+      <article className="shell policy-layout">
+        <PolicyNavigation items={sections} />
+        <div className="policy-content">
+          <p className="policy-updated">Website scope reviewed December 24, 2026</p>
+          <section id="website-information">
+            <h2>Website information</h2>
+            <p>
+              Product descriptions summarize the project’s implementation and current public
+              qualification record. Capabilities and qualification status can change. Review the
+              <Link href="/docs"> documentation</Link> and{" "}
+              <Link href="/roadmap">status record</Link>
+              before making deployment decisions.
+            </p>
+          </section>
+          <section id="sample-tour">
+            <h2>Sample product tour</h2>
+            <p>
+              The interactive tour uses fictional organization, cluster, node, and campaign data in
+              the browser. It does not access infrastructure, create real approvals, or provide
+              customer or qualification evidence.
+            </p>
+          </section>
+          <section id="operations">
+            <h2>Operational boundaries</h2>
+            <p>
+              Website text and the sample tour do not authorize an infrastructure operation. Actual
+              product use depends on its configured authentication, API authorization, signed
+              operation controls, local safety checks, and the target environment’s qualification.
+            </p>
+          </section>
+          <section id="product-terms">
+            <h2>Product terms are not established here</h2>
+            <p>
+              This page does not grant a product license or define a contracting entity, governing
+              law, warranty, support commitment, price, service level, or customer data-retention
+              period. Any future commercial offer requires separate terms approved by the project
+              owner and legal counsel. No trial or Enterprise purchase is offered through this
+              website.
+            </p>
+            <p>
+              See the <Link href="/privacy">website privacy notice</Link> or{" "}
+              <Link href="/contact">contact the project</Link> with a question about this page.
+            </p>
+          </section>
+        </div>
       </article>
     </>
   );
